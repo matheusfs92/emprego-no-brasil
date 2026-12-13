@@ -1,0 +1,16 @@
+name: Atualizar IBGE
+on:
+  schedule: [{cron: '0 12 * * 1'}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  ibge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 atualizar_ibge.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add ibge.json
+          git diff --cached --quiet || git commit -m "IBGE automatico" && git push

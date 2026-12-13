@@ -519,5 +519,71 @@
     "argentina_desemprego_pct": 7.9,
     "brasil_pobreza_oficial_pct": 24.8,
     "brasil_desemprego_pct": 5.1
+  },
+  "reduflacao": {
+    "perda_poder_compra_2023_pct": 3.78,
+    "produtos_que_encolheram_pct": 40,
+    "exemplos": [
+      {
+        "produto": "Chocolate em barra",
+        "antes": "200g",
+        "agora": "90–120g",
+        "reducao": "-40% a -55%"
+      },
+      {
+        "produto": "Biscoito recheado",
+        "antes": "200g",
+        "agora": "140–170g",
+        "reducao": "-15% a -30%"
+      },
+      {
+        "produto": "Sabão em pó",
+        "antes": "1kg",
+        "agora": "800g",
+        "reducao": "-20%"
+      },
+      {
+        "produto": "Óleo de soja",
+        "antes": "1L",
+        "agora": "900ml",
+        "reducao": "-10%"
+      },
+      {
+        "produto": "Ovos (bandeja)",
+        "antes": "12 un.",
+        "agora": "10 un.",
+        "reducao": "-17%"
+      },
+      {
+        "produto": "Papel higiênico",
+        "antes": "40m",
+        "agora": "30m",
+        "reducao": "-25%"
+      },
+      {
+        "produto": "Sorvete",
+        "antes": "2L",
+        "agora": "1,5L",
+        "reducao": "-25%"
+      },
+      {
+        "produto": "Margarina",
+        "antes": "500g",
+        "agora": "400g",
+        "reducao": "-20%"
+      },
+      {
+        "produto": "Café torrado",
+        "antes": "500g",
+        "agora": "450g",
+        "reducao": "-10%"
+      },
+      {
+        "produto": "Leite condensado",
+        "antes": "395g",
+        "agora": "380g",
+        "reducao": "-3,8%"
+      }
+    ]
   }
 }

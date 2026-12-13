@@ -334,5 +334,13 @@
     "x": "https://x.com/matheusfs1992",
     "youtube": "https://youtube.com/shorts/hljdHqzMoOM",
     "instagram": "@matheusfs1992"
+  },
+  "fontes": {
+    "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",
+    "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook, varredura diária até 12/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original",
+    "rotatividade": "Método DIEESE a partir do Novo CAGED (movimentação total, incluindo pedidos de demissão)",
+    "moradores_de_rua": "OBPopRua/UFMG a partir do CadÚnico (cadastro, não censo; parte da alta é melhor registro)",
+    "volume_servicos": "PMS/IBGE, variação anual; outubro/2026 -1,3% ano contra ano",
+    "observacao": "Números de vagas são os divulgados pelas fontes; onde a empresa não confirmou, o valor é estimativa da reportagem/sindicato. Fechamentos e cortes são notícias ruins."
   }
 }

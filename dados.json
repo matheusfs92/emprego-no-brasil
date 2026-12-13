@@ -499,5 +499,13 @@
       "titulo": "Próximo CAGED: novembro/2026",
       "detalhe": "Divulgação prevista do Ministério do Trabalho."
     }
-  ]
+  ],
+  "cenario_impostos_divida": {
+    "tendencia": "impostos e dívida subindo em 2027",
+    "cide_digital": "5% grandes plataformas, prevista abr/2027",
+    "cbs": "cobrança a partir de 01/01/2027",
+    "divida_bruta_pib_pct": 83.7,
+    "juros_12m_trilhoes_brl": 1.2,
+    "selic_pct": 13.75
+  }
 }

@@ -423,12 +423,12 @@
   "empresas_por_estado": {
     "SP": 13,
     "MG": 10,
-    "Brasil (vários)": 10,
     "SC": 6,
     "PR": 3,
     "GO": 3,
     "RS": 2,
-    "MS": 2
+    "MS": 2,
+    "Casos nacionais": 10
   },
   "noticias_relevantes": [
     {

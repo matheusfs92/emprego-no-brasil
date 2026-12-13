@@ -507,5 +507,17 @@
     "divida_bruta_pib_pct": 83.7,
     "juros_12m_trilhoes_brl": 1.2,
     "selic_pct": 13.75
+  },
+  "milei_x_lula": {
+    "pobreza_mesma_regua_2024": {
+      "argentina_pct": 15.2,
+      "brasil_pct": 20.6,
+      "linha": "Banco Mundial US$ 8,30/dia"
+    },
+    "argentina_inflacao_out2026_pct": 33.1,
+    "argentina_pobreza_1sem2026_pct": 32.3,
+    "argentina_desemprego_pct": 7.9,
+    "brasil_pobreza_oficial_pct": 24.8,
+    "brasil_desemprego_pct": 5.1
   }
 }

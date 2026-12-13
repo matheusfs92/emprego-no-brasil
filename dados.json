@@ -429,5 +429,37 @@
     "GO": 3,
     "RS": 2,
     "MS": 2
-  }
+  },
+  "noticias_relevantes": [
+    {
+      "data": "2026-12-16",
+      "titulo": "Fim da escala 6x1 começa: 42h semanais e 2 folgas",
+      "detalhe": "EC 141/2026 passa a valer; em 16/12/2027 cai para 40h."
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Mangels para a produção em Três Corações/MG",
+      "detalhe": "Cerca de 400 vagas afetadas."
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "SBT registra 164 desligamentos",
+      "detalhe": "Cortes na emissora em São Paulo."
+    },
+    {
+      "data": "2026-12-12",
+      "titulo": "49 empresas fechando ou cortando no Brasil",
+      "detalhe": "Atualização completa com ~17.850 vagas afetadas."
+    },
+    {
+      "data": "2026-12-10",
+      "titulo": "CIDE-Digital aprovada no Senado (47 a 25)",
+      "detalhe": "Taxa de 5% sobre grandes plataformas; volta à Câmara."
+    },
+    {
+      "data": "2026-12-30",
+      "titulo": "Próximo CAGED: novembro/2026",
+      "detalhe": "Divulgação prevista do Ministério do Trabalho."
+    }
+  ]
 }

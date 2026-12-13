@@ -383,5 +383,41 @@
       "2025": 2.7,
       "2026_12_meses_ate_nov": 3.7
     }
-  }
+  },
+  "salario_minimo_brl": {
+    "2020": 1045,
+    "2021": 1100,
+    "2022": 1212,
+    "2023": 1320,
+    "2024": 1412,
+    "2025": 1518,
+    "2026": 1621
+  },
+  "empresas_que_abriram_investiram": [
+    {
+      "empresa": "Taurus (CITE)",
+      "cidade_uf": "São Leopoldo/RS",
+      "detalhe": "Centro de tecnologia inaugurado em 10/12/2026, investimento de R$ 196 milhões"
+    },
+    {
+      "empresa": "STIHL",
+      "cidade_uf": "São Leopoldo/RS",
+      "detalhe": "Receita recorde de R$ 4 bilhões em 2025 e R$ 101 milhões de investimento planejado para 2026"
+    },
+    {
+      "empresa": "Toyota (nova fábrica)",
+      "cidade_uf": "Sorocaba/SP",
+      "detalhe": "Nova unidade inaugurada em 18/11/2026"
+    },
+    {
+      "empresa": "BYD",
+      "cidade_uf": "Camaçari/BA",
+      "detalhe": "Fábrica inaugurada em 09/10/2025"
+    },
+    {
+      "empresa": "GWM",
+      "cidade_uf": "Iracemápolis/SP",
+      "detalhe": "Fábrica inaugurada em 2025"
+    }
+  ]
 }

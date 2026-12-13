@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-12",
+  "atualizado_em": "2026-12-13",
   "autor": "Matheus Farias (@matheusfs1992)",
-  "total_empresas": 49,
-  "vagas_afetadas_aprox": 17850,
+  "total_empresas": 55,
+  "vagas_afetadas_aprox": 18202,
   "caged": {
     "mes": "2026-10",
     "saldo": 3271,
@@ -171,7 +171,7 @@
       "n": 23,
       "empresa": "Inter",
       "cidade_uf": "Belo Horizonte/MG",
-      "vagas": "200+"
+      "vagas": "~240"
     },
     {
       "n": 24,
@@ -189,7 +189,7 @@
       "n": 26,
       "empresa": "SBT",
       "cidade_uf": "São Paulo/SP",
-      "vagas": "164"
+      "vagas": "217"
     },
     {
       "n": 27,
@@ -207,7 +207,7 @@
       "n": 29,
       "empresa": "Grupo Cativa",
       "cidade_uf": "SC/MS",
-      "vagas": "~200"
+      "vagas": "184"
     },
     {
       "n": 30,
@@ -328,6 +328,42 @@
       "empresa": "Galapagos Capital",
       "cidade_uf": "Brasil",
       "vagas": "45"
+    },
+    {
+      "n": 50,
+      "empresa": "Correio Braziliense",
+      "cidade_uf": "Brasília/DF",
+      "vagas": "até 50"
+    },
+    {
+      "n": 51,
+      "empresa": "+Energia",
+      "cidade_uf": "Ribas do Rio Pardo/MS",
+      "vagas": "~89"
+    },
+    {
+      "n": 52,
+      "empresa": "J. Jacometi",
+      "cidade_uf": "Franca/SP",
+      "vagas": "~80"
+    },
+    {
+      "n": 53,
+      "empresa": "Calçados Q-Sonho",
+      "cidade_uf": "Três Coroas/RS",
+      "vagas": "~56"
+    },
+    {
+      "n": 54,
+      "empresa": "Hélios Coletivos e Cargas",
+      "cidade_uf": "Carazinho/RS",
+      "vagas": "não informado"
+    },
+    {
+      "n": 55,
+      "empresa": "Maré Mansa",
+      "cidade_uf": "Currais Novos/RN",
+      "vagas": "não informado"
     }
   ],
   "redes": {
@@ -421,14 +457,16 @@
     }
   ],
   "empresas_por_estado": {
-    "SP": 13,
+    "SP": 14,
     "MG": 10,
+    "Brasil/outros": 10,
     "SC": 6,
+    "RS": 4,
     "PR": 3,
+    "MS": 3,
     "GO": 3,
-    "RS": 2,
-    "MS": 2,
-    "Casos nacionais": 10
+    "DF": 1,
+    "RN": 1
   },
   "noticias_relevantes": [
     {

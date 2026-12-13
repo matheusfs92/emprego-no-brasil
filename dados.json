@@ -585,5 +585,51 @@
         "reducao": "-3,8%"
       }
     ]
-  }
+  },
+  "cesta_basica_pct_salario_minimo_sp": {
+    "2020": 65.3,
+    "2021": 67.9,
+    "2022": 70.6,
+    "2023": 62.3,
+    "2024": 64.4,
+    "2025": 60.3,
+    "set/2026": 61.5
+  },
+  "pnad": [
+    {
+      "ano": "2020",
+      "desemprego_pct": 13.7,
+      "informalidade_pct": 37.7
+    },
+    {
+      "ano": "2021",
+      "desemprego_pct": 14.0,
+      "informalidade_pct": 39.6
+    },
+    {
+      "ano": "2022",
+      "desemprego_pct": 9.6,
+      "informalidade_pct": 39.5
+    },
+    {
+      "ano": "2023",
+      "desemprego_pct": 7.7,
+      "informalidade_pct": 39.2
+    },
+    {
+      "ano": "2024",
+      "desemprego_pct": 6.6,
+      "informalidade_pct": 39.0
+    },
+    {
+      "ano": "2025",
+      "desemprego_pct": 5.6,
+      "informalidade_pct": 38.1
+    },
+    {
+      "ano": "ago-out/2026",
+      "desemprego_pct": 5.1,
+      "informalidade_pct": 37.5
+    }
+  ]
 }

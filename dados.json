@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "2026-12-13",
+  "atualizado_em": "2026-12-14",
   "autor": "Matheus Farias (@matheusfs1992)",
-  "total_empresas": 55,
-  "vagas_afetadas_aprox": 18202,
+  "total_empresas": 57,
+  "vagas_afetadas_aprox": 18352,
   "caged": {
     "mes": "2026-10",
     "saldo": 3271,
@@ -364,6 +364,18 @@
       "empresa": "Maré Mansa",
       "cidade_uf": "Currais Novos/RN",
       "vagas": "não informado"
+    },
+    {
+      "n": 56,
+      "empresa": "Inonibrás",
+      "cidade_uf": "Pirapora/MG",
+      "vagas": "~150"
+    },
+    {
+      "n": 57,
+      "empresa": "Rotavi Industrial",
+      "cidade_uf": "Várzea da Palma/MG",
+      "vagas": "não informado"
     }
   ],
   "redes": {
@@ -631,5 +643,15 @@
       "desemprego_pct": 5.1,
       "informalidade_pct": 37.5
     }
-  ]
+  ],
+  "focus": {
+    "data": "2026-12-14",
+    "ipca_2026_pct": 5.2,
+    "pib_2026_pct": 1.7,
+    "pib_2027_pct": 0.7,
+    "selic_pct": 13.75,
+    "selic_fim_2027_pct": 13.0,
+    "dolar_fim_2026": 5.6,
+    "fonte": "Boletim Focus/Banco Central"
+  }
 }

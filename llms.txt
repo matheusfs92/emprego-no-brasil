@@ -52,6 +52,11 @@
 - `concorrencia_importados`: casos em que importação/concorrência estrangeira
   pressiona a indústria brasileira (ex.: Mangels/botijão chinês) — contexto,
   empresas podem já estar na lista principal, não é contagem nova
+- `mapa_empresas`: pontos do mapa das empresas (coordenadas aproximadas
+  do município, categoria, vagas, mês do anúncio) + `sem_ponto` com os
+  casos nacionais/sem cidade única, sem coordenada inventada
+- `linha_do_tempo`: empresas e vagas por mês do anúncio/notícia
+  registrada na varredura, com acumulado (não é a data de cada demissão)
 - `noticias_relevantes`: notícias recentes ligadas ao tema
 - `redes`: redes sociais do autor
 - `fontes`: fonte de cada dado

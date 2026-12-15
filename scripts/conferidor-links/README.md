@@ -1,7 +1,9 @@
 # Conferidor de links
 
 Confere os links dos dois sites do Matheus e só avisa se algum link
-**interno** quebrar. Se estiver tudo vivo, silêncio — sem gastar crédito.
+**interno** quebrar — ou se o vídeo do site de emprego estiver
+**desatualizado** em relação ao canal do YouTube. Se estiver tudo vivo
+e atual, silêncio — sem gastar crédito.
 
 Sites conferidos:
 
@@ -31,6 +33,19 @@ Sites conferidos:
   em relação ao último estado; o mesmo link quebrado no dia seguinte não
   repete o aviso. Se quase tudo der erro de rede, considera a conexão
   daqui inconclusiva e fica em silêncio (tenta de novo na hora seguinte).
+- **Vídeo do site x canal (15/12/2026):** baixa a página do site de
+  emprego, extrai os IDs de vídeo do YouTube linkados/embutidos e
+  compara com o vídeo mais recente do canal "Matheus F" (@matheus4424)
+  pelo RSS público do canal
+  (`youtube.com/feeds/videos.xml?channel_id=UCt3vh7PRPcTl9EDextPJZVw`,
+  sem login; o `channel_id` saiu da página pública do canal). Link vivo
+  mas velho também é problema: se o site apontar para vídeo mais antigo
+  que o último do canal — ou não tiver vídeo nenhum — sinaliza
+  `wake: true` **uma vez** (a combinação site/canal fica no estado, sem
+  repetir o aviso) para o agente trocar link/thumbnail/cache-bust,
+  verificar ao vivo e avisar o Matheus. Atualizado ou inconclusivo
+  (falha de rede/RSS): silêncio. O resultado vai no campo `video_site`
+  do JSON/log.
 
 ## Agendamento (no Muse)
 
@@ -38,8 +53,9 @@ Hook `conferidor-links`: chama o script de hora em hora, mas com
 `--janela-diaria` a conferência de verdade roda **uma vez por dia, a
 partir das 06:00 (America/Sao_Paulo)**. Nas outras horas o script sai na
 hora, em silêncio. Só acorda o agente se houver link interno quebrado
-novo; aí o agente avisa o Matheus no chat principal, sem corrigir nem
-publicar nada sem autorização dele.
+novo ou vídeo do site desatualizado em relação ao canal; aí o agente
+avisa o Matheus no chat principal (e, no caso do vídeo, corrige o site
+e verifica ao vivo, como combinado em 15/12/2026).
 
 Estado em `~/hooks/state/` e log (uma linha JSON por conferência) em
 `log.jsonl` ao lado do script.

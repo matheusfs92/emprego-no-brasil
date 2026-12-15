@@ -44,3 +44,24 @@ O campo `fontes` dentro do `dados.json` traz a mesma informação para consulta 
 Campo `saidas_fiscais`: declarações de saída definitiva (Receita Federal via Poder360), 2021-2026.
 
 Campo `obitos`: óbitos ocorridos no ano (IBGE, Estatísticas do Registro Civil) 2021-2025, perfil de 2025 e saldo natural (nascimentos − óbitos; 944.427 em 2025). Campo `nascimentos`: nascimentos IBGE 2021-2025.
+
+## Páginas do site (estrutura dividida, 15/12/2026)
+
+O site foi dividido: a página principal mostra o essencial (termômetro,
+mapa + linha do tempo, as empresas, CAGED e vídeo) com cartões de
+entrada, e cada tema tem sua página:
+
+- Principal: https://matheusfs92.github.io/emprego-no-brasil/
+- Estabelecimentos que fecharam: https://matheusfs92.github.io/emprego-no-brasil/estabelecimentos.html
+- Quem investiu: https://matheusfs92.github.io/emprego-no-brasil/quem-investiu.html
+- Arquivo de promessas: https://matheusfs92.github.io/emprego-no-brasil/promessas.html
+- Concorrência dos importados: https://matheusfs92.github.io/emprego-no-brasil/importados.html
+- Brasil x Argentina x México: https://matheusfs92.github.io/emprego-no-brasil/comparador.html
+- Custo de vida e vagas na região: https://matheusfs92.github.io/emprego-no-brasil/custo-de-vida-e-vagas.html
+- Quanto custará empregar em 2027: https://matheusfs92.github.io/emprego-no-brasil/custo-empregar-2027.html
+- Saídas fiscais, nascimentos e óbitos: https://matheusfs92.github.io/emprego-no-brasil/saidas-fiscais.html
+- Economia em números: https://matheusfs92.github.io/emprego-no-brasil/economia.html
+
+O script que gera a divisão (idempotente, sem perder conteúdo) fica em
+`scripts/divisao-paginas/dividir_paginas.py`. Os dados continuam todos
+no `dados.json`.

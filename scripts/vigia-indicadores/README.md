@@ -42,3 +42,7 @@ Variáveis opcionais: `VIGIA_DADOS` (caminho do `dados.json`) e
 `VIGIA_STATE` (caminho do arquivo de estado).
 
 Projeto de Matheus Farias (@matheusfs1992). Uso livre com crédito.
+
+## Estrutura dividida do site (15/12/2026)
+
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **principal (CAGED/termômetro), economia.html (IPCA/Selic), comparador.html (Argentina), saidas-fiscais.html (saídas fiscais/Registro Civil)**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.

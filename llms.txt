@@ -46,6 +46,9 @@
 - `custo_empregar_2027`: reoneração da folha (Lei 14.973/2024), fim da 6x1
   (EC 141/2026), setores impactados e simulação de custo
 - `focus`: projeções do Boletim Focus/BCB (IPCA, PIB, Selic, dólar)
+- `saidas_fiscais`: declarações de saída definitiva (Receita Federal) 2021-2026
+- `nascimentos`: nascimentos IBGE Registro Civil 2021-2025
+- `obitos`: óbitos ocorridos IBGE Registro Civil 2021-2025 e saldo natural
 - `noticias_relevantes`: notícias recentes ligadas ao tema
 - `redes`: redes sociais do autor
 - `fontes`: fonte de cada dado
@@ -64,3 +67,4 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 (@matheusfs1992) e link para o site.
 
 - `saidas_fiscais`: declarações de saída definitiva da Receita Federal 2021-2026, destinos e ressalva.
+- `obitos`: óbitos ocorridos no ano (IBGE Registro Civil) 2021-2025, perfil de 2025 (72,6% com 60+ anos, 91,1% causas naturais) e saldo natural (nascimentos − óbitos; 944.427 em 2025).

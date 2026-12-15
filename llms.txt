@@ -3,7 +3,7 @@
 > Projeto do Matheus Farias (@matheusfs1992) que acompanha o emprego no Brasil:
 > Novo CAGED, empresas fechando ou cortando vagas, estabelecimentos pequenos
 > que fecharam, rotatividade, pessoas em situação de rua, volume de serviços,
-> inflação, cesta básica, PNAD, custo de empregar em 2027 e cenário econômico.
+> inflação, cesta básica, PNAD, custo de empregar em 2027, concorrência dos importados e cenário econômico.
 > Atualizado diariamente quando há novidade. Uso livre com crédito ao autor.
 
 ## Endpoints (JSON, sem chave, sem login)
@@ -49,6 +49,9 @@
 - `saidas_fiscais`: declarações de saída definitiva (Receita Federal) 2021-2026
 - `nascimentos`: nascimentos IBGE Registro Civil 2021-2025
 - `obitos`: óbitos ocorridos IBGE Registro Civil 2021-2025 e saldo natural
+- `concorrencia_importados`: casos em que importação/concorrência estrangeira
+  pressiona a indústria brasileira (ex.: Mangels/botijão chinês) — contexto,
+  empresas podem já estar na lista principal, não é contagem nova
 - `noticias_relevantes`: notícias recentes ligadas ao tema
 - `redes`: redes sociais do autor
 - `fontes`: fonte de cada dado

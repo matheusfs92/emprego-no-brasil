@@ -110,13 +110,19 @@ def conferir(local):
 
 
 def enviar(local, caminho_repo, mensagem):
-    r = subprocess.run(
-        [sys.executable, str(HELPER), "put-file", REPO, caminho_repo,
-         str(local), mensagem],
-        capture_output=True, text=True, timeout=180,
-    )
-    primeira = (r.stdout.strip().splitlines() or [""])[0]
-    return r.returncode == 0 and primeira.startswith("2"), primeira, r.stderr.strip()
+    # 409 = conflito passageiro (outro commit entrou no meio); tenta de novo.
+    for tentativa in range(3):
+        r = subprocess.run(
+            [sys.executable, str(HELPER), "put-file", REPO, caminho_repo,
+             str(local), mensagem],
+            capture_output=True, text=True, timeout=180,
+        )
+        primeira = (r.stdout.strip().splitlines() or [""])[0]
+        if r.returncode == 0 and primeira.startswith("2"):
+            return True, primeira, ""
+        if primeira != "409" or tentativa == 2:
+            return False, primeira, r.stderr.strip()
+        time.sleep(3 * (tentativa + 1))
 
 
 def http_status(url):

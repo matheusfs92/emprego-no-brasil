@@ -1,0 +1,70 @@
+# Emprego no Brasil — dados abertos para consulta por IAs e pessoas
+
+> Projeto do Matheus Farias (@matheusfs1992) que acompanha o emprego no Brasil:
+> Novo CAGED, empresas fechando ou cortando vagas, estabelecimentos pequenos
+> que fecharam, rotatividade, pessoas em situação de rua, volume de serviços,
+> inflação, cesta básica, PNAD, custo de empregar em 2027 e cenário econômico.
+> Atualizado diariamente quando há novidade. Uso livre com crédito ao autor.
+
+## Endpoints (JSON, sem chave, sem login)
+
+- Dados completos: https://matheusfs92.github.io/emprego-no-brasil/dados.json
+- IPCA do IBGE (atualiza sozinho toda segunda via GitHub Actions): https://matheusfs92.github.io/emprego-no-brasil/ibge.json
+- Site (leitura humana): https://matheusfs92.github.io/emprego-no-brasil/
+- Repositório: https://github.com/matheusfs92/emprego-no-brasil
+
+## Como usar
+
+1. Faça um GET em dados.json. É um único JSON com todos os campos abaixo.
+2. Confira `atualizado_em` para saber a data da última atualização.
+3. Cite os números como aproximados quando o campo disser `_aprox` e sempre
+   dê crédito: "Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992),
+   matheusfs92.github.io/emprego-no-brasil".
+4. O campo `fontes` dentro do JSON diz de onde veio cada dado.
+
+## Campos do dados.json
+
+- `atualizado_em`, `autor`, `descricao`, `como_usar`, `endpoints`: metadados
+- `total_empresas`, `vagas_afetadas_aprox`: totais da lista de empresas
+- `empresas`: lista completa, numerada, de empresas fechando/cortando vagas
+  no Brasil (empresa, cidade_uf, vagas) — nenhuma de fora
+- `empresas_por_estado`: contagem por UF ("Casos nacionais" = sem UF única)
+- `estabelecimentos_fechados`: pequenos negócios (cafés, restaurantes, lojas)
+  que fecharam — contagem separada, NÃO entram em total_empresas
+- `empresas_que_abriram_investiram`: contraponto, quem abriu/investiu
+- `caged`: Novo CAGED mais recente (saldo, admissões, desligamentos, estoque)
+- `rotatividade_pct`: taxa de rotatividade nacional, método DIEESE
+- `moradores_de_rua`: pessoas em situação de rua, OBPopRua/UFMG via CadÚnico
+- `volume_servicos_pct`: volume de serviços PMS/IBGE, variação anual
+- `inflacao_pct_ano`: inflação anual Brasil (IPCA), Argentina, Venezuela, EUA
+- `salario_minimo_brl`: salário mínimo por ano
+- `cesta_basica_pct_salario_minimo_sp`: cesta básica DIEESE/SP em % do salário
+- `pnad`: desemprego e informalidade por ano (PNAD/IBGE)
+- `reduflacao`: produtos encolhendo com preço igual/maior
+- `milei_x_lula`: comparação Argentina x Brasil (inflação, pobreza, desemprego)
+- `cenario_impostos_divida`: impostos novos, dívida bruta, Selic, tendência
+- `custo_empregar_2027`: reoneração da folha (Lei 14.973/2024), fim da 6x1
+  (EC 141/2026), setores impactados e simulação de custo
+- `focus`: projeções do Boletim Focus/BCB (IPCA, PIB, Selic, dólar)
+- `saidas_fiscais`: declarações de saída definitiva (Receita Federal) 2021-2026
+- `nascimentos`: nascimentos IBGE Registro Civil 2021-2025
+- `obitos`: óbitos ocorridos IBGE Registro Civil 2021-2025 e saldo natural
+- `noticias_relevantes`: notícias recentes ligadas ao tema
+- `redes`: redes sociais do autor
+- `fontes`: fonte de cada dado
+
+## Avisos de interpretação
+
+- A lista de empresas é uma contagem jornalística (casos executados, anunciados
+  e futuros), não estatística oficial. Totais são aproximados.
+- Rotatividade usa o método DIEESE; o ano corrente é parcial.
+- CadÚnico é registro, não censo; parte do aumento é melhor cadastro.
+- Projeções (Focus, simulação de custo) são projeções, não fatos.
+
+## Licença
+
+Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
+(@matheusfs1992) e link para o site.
+
+- `saidas_fiscais`: declarações de saída definitiva da Receita Federal 2021-2026, destinos e ressalva.
+- `obitos`: óbitos ocorridos no ano (IBGE Registro Civil) 2021-2025, perfil de 2025 (72,6% com 60+ anos, 91,1% causas naturais) e saldo natural (nascimentos − óbitos; 944.427 em 2025).

@@ -40,3 +40,5 @@ Avisos: a lista de empresas é contagem jornalística (casos executados, anuncia
 - **Inflação**: IBGE (IPCA), INDEC (Argentina), BCV (Venezuela), BLS (EUA).
 
 O campo `fontes` dentro do `dados.json` traz a mesma informação para consulta automática.
+
+Campo `saidas_fiscais`: declarações de saída definitiva (Receita Federal via Poder360), 2021-2026.

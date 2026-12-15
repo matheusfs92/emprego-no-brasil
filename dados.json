@@ -1773,5 +1773,707 @@
   ],
   "total_empresas": 60,
   "total_vagas_aprox": 18581
+ },
+ "termometro_emprego": {
+  "nota_0_100": 27,
+  "rotulo": "frio",
+  "atualizado_em": "2026-12-15",
+  "componentes": [
+   {
+    "nome": "CAGED do mês",
+    "valor": "saldo +3.271 em 2026-10",
+    "nota": 25,
+    "fonte": "Novo CAGED/MTE"
+   },
+   {
+    "nome": "Empresas fechando/cortando",
+    "valor": "média de 21.5 casos/mês nos 2 meses mais recentes da lista",
+    "nota": 15,
+    "fonte": "Varredura do projeto (linha do tempo)"
+   },
+   {
+    "nome": "Rotatividade",
+    "valor": "52.9% em 2025",
+    "nota": 35,
+    "fonte": "DIEESE/Novo CAGED"
+   },
+   {
+    "nome": "Volume de serviços",
+    "valor": "-1.3% em 2026-10 (ano)",
+    "nota": 32,
+    "fonte": "PMS/IBGE"
+   }
+  ],
+  "como_calcula": "Média simples de 4 notas em faixas públicas (ver termometro.py). Índice didático do projeto, não é índice oficial nem previsão.",
+  "leitura": "Perto de 0 = emprego fraco (pouca vaga nova, muito fechamento, troca-troca alto, serviços caindo). Perto de 100 = emprego forte."
+ },
+ "quem_investiu": {
+  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 60 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
+  "casos": [
+   {
+    "data": "2026-12-10",
+    "data_fonte": "2026-12-11",
+    "empresa": "Taurus",
+    "fonte_nome": "LRCA Defense Consulting",
+    "fonte_url": "https://www.lrcadefenseconsulting.com/2026/12/taurus-inaugura-o-cerebro-tecnologico.html",
+    "local": "São Leopoldo/RS",
+    "o_que": "Inauguração do Centro Integrado de Tecnologia e Engenharia (CITE) e da Taurus Shooting Academy (TSA)",
+    "status": "inaugurado",
+    "vagas": "não informado (o CITE reúne mais de 200 engenheiros; não é número de vagas novas)",
+    "valor": "R$ 196 milhões no CITE (cerca de R$ 1 bilhão investidos desde 2018, segundo a empresa)"
+   },
+   {
+    "data": "2026-02-26",
+    "data_fonte": "2026-02-26",
+    "empresa": "STIHL Brasil",
+    "fonte_nome": "STIHL Brasil (comunicado oficial)",
+    "fonte_url": "https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/stihl-registra-recorde-de-faturamento",
+    "local": "São Leopoldo/RS (fábrica e Hub Latam)",
+    "o_que": "Investimento previsto em 2026 em tecnologia, automação e capacitação; Hub Latam sediado na unidade de São Leopoldo (em operação desde ago/2025) e abastecimento da fábrica com biometano",
+    "status": "planejado para 2026",
+    "vagas": "não informado (quadro total citado: aprox. 3,4 mil colaboradores no Brasil)",
+    "valor": "R$ 101 milhões previstos para 2026 (plano, não comprovação de gasto executado)"
+   },
+   {
+    "data": "2026-11-18",
+    "data_fonte": "2026-11-18",
+    "empresa": "Toyota do Brasil",
+    "fonte_nome": "Toyota Comunica / Agência SP (Governo de SP)",
+    "fonte_url": "https://www.toyotacomunica.com.br/toyota-inaugura-nova-fabrica-em-sorocaba-sp-e-anuncia-producao-de-novo-modelo-hibrido-flex/",
+    "local": "Sorocaba/SP",
+    "o_que": "Inauguração da segunda fábrica Sorocaba 2 (160 mil m², capacidade inicial de 100 mil veículos/ano; Corolla Sedan transferido de Indaiatuba)",
+    "status": "inaugurado",
+    "vagas": "1.700 empregos diretos no início, com expectativa de 2.000 até 2030",
+    "valor": "parte do plano de R$ 11,5 bilhões no Brasil até 2030 (anunciado em 2024; não é só o custo desta fábrica)"
+   },
+   {
+    "data": "2025-10-09",
+    "data_fonte": "2025-10-09",
+    "empresa": "BYD",
+    "fonte_nome": "ABDI (inauguração) e BYD Brasil/FIEB (atualização 2026)",
+    "fonte_url": "https://www.abdi.com.br/byd-inaugura-fabrica-de-veiculos-eletricos-e-hibridos-na-bahia/",
+    "local": "Camaçari/BA",
+    "o_que": "Complexo industrial no antigo polo da Ford; inauguração oficial da 1ª etapa em out/2025 e, em dez/2026, anúncio de 160 mil veículos produzidos e 10 mil empregos diretos",
+    "status": "em operação e expansão (soldagem/pintura/estamparia)",
+    "vagas": "10 mil empregos diretos anunciados em 02/12/2026; potencial de 20 mil diretos+indiretos em plena operação (meta, ver Arquivo de promessas)",
+    "valor": "R$ 5,5 bilhões (investimento anunciado para o complexo)"
+   },
+   {
+    "data": "2025-08-15",
+    "data_fonte": "2026-08-18",
+    "empresa": "GWM (Great Wall Motor)",
+    "fonte_nome": "GWM Brasil (comunicado oficial, balanço de 1 ano) / Prefeitura de Iracemápolis",
+    "fonte_url": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil",
+    "local": "Iracemápolis/SP",
+    "o_que": "Primeira fábrica nas Américas (antiga planta Mercedes), capacidade de 50 mil veículos/ano; 1 ano depois, mais de 1.800 colaboradores",
+    "status": "inaugurado e em operação",
+    "vagas": "600 no início, meta de 1.000 até fim de 2025; mais de 1.800 em ago/2026 segundo a empresa",
+    "valor": "R$ 10 bilhões em 10 anos no Brasil (R$ 4 bilhões até 2026; R$ 6 bilhões 2027-2032)"
+   },
+   {
+    "data": "2026-07-22",
+    "data_fonte": "2026-07-22",
+    "empresa": "Stellantis (Fiat/Jeep/Peugeot/Citroën)",
+    "fonte_nome": "Planalto / gov.br",
+    "fonte_url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/07/em-reuniao-no-palacio-do-planalto-stellantis-informa-investimento-de-r-30-bilhoes-no-brasil-entre-2025-e-2030-e-ampliacao-de-empregos",
+    "local": "Betim/MG, Porto Real/RJ e Goiana/PE",
+    "o_que": "Plano de investimentos e contratação de 2 mil empregados (1.500 em Betim/MG e 500 no Rio de Janeiro/Porto Real, com 3º turno em Betim e 2º turno no RJ); centro de mobilidade híbrida-flex inaugurado em Betim em mar/2025",
+    "status": "em andamento — parte dos projetos foi reagendada em 30/11/2026 (ver Arquivo de promessas)",
+    "vagas": "2.000 contratações anunciadas em jul/2026; estimativa de 20 mil na cadeia (estimativa da empresa/governo)",
+    "valor": "R$ 30 bilhões no Brasil entre 2025 e 2030 (plano anunciado originalmente em 2024; R$ 14 bilhões só Betim)"
+   },
+   {
+    "data": "2026-06-24",
+    "data_fonte": "2026-06-24",
+    "empresa": "General Motors (Chevrolet)",
+    "fonte_nome": "Planalto / gov.br",
+    "fonte_url": "https://www.gov.br/planalto/pt-br/vice-presidencia/central-de-conteudo/noticias/2026/gm-amplia-para-r-10-5-bilhoes-seu-plano-de-investimentos-no-brasil-ate-2028",
+    "local": "São Caetano do Sul/SP e São José dos Campos/SP (principalmente)",
+    "o_que": "Aporte adicional para híbridos, renovação de portfólio e modernização das fábricas paulistas",
+    "status": "anunciado / em execução até 2028",
+    "vagas": "não informado para o aporte adicional (reportagem cita contratação de 300 em São José dos Campos e intenção de mais 77, sem ligar formalmente ao aporte)",
+    "valor": "R$ 3,5 bilhões adicionais, elevando o plano para R$ 10,5 bilhões até 2028 (R$ 7 bilhões anunciados em 2024 + adicional)"
+   },
+   {
+    "data": "2025-11-18",
+    "data_fonte": "2026-09-28",
+    "empresa": "Renault Geely do Brasil",
+    "fonte_nome": "Planalto / gov.br (novo ciclo de R$ 2 bilhões)",
+    "fonte_url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/09/em-reuniao-com-o-governo-federal-renault-geely-do-brasil-anuncia-novo-ciclo-de-r-2-bilhoes-em-investimentos",
+    "local": "São José dos Pinhais/PR",
+    "o_que": "Geely assume 26,4% da Renault do Brasil (nov/2025) e novo ciclo para produzir veículos eletrificados na plataforma GEA no Complexo Ayrton Senna; produção local do Geely EX2 prevista a partir de dez/2026",
+    "status": "anunciado / em implantação",
+    "vagas": "não informado (complexo emprega aprox. 5 mil colaboradores; não é vaga nova)",
+    "valor": "R$ 3,8 bilhões anunciados em nov/2025; novo ciclo de R$ 2 bilhões anunciado em set/2026 eleva o total 2025-2027 para R$ 5,8 bilhões"
+   },
+   {
+    "data": "2025-09-30",
+    "data_fonte": "2026-10-06",
+    "empresa": "WEG",
+    "fonte_nome": "Observa Mais (obra Guaramirim) e gov.br/BNDES (BESS Itajaí)",
+    "fonte_url": "https://observamais.com.br/weg-da-inicio-a-construcao-do-novo-parque-fabri/",
+    "local": "Guaramirim/SC e Jaraguá do Sul/SC (BESS: Itajaí/SC)",
+    "o_que": "Novo parque fabril de máquinas de grande porte em Guaramirim (terraplenagem iniciada cerca de 1 ano após o anúncio de set/2025) + ampliação em Jaraguá do Sul; separadamente, fábrica BESS em Itajaí anunciada em fev/2026",
+    "status": "em obra / implantação",
+    "vagas": "aprox. 1.000 empregos diretos previstos em Guaramirim; aprox. 90 diretos na BESS de Itajaí (previsões, operação Guaramirim prevista para 2028)",
+    "valor": "aprox. R$ 1,1 bilhão até 2028 (R$ 900 milhões Guaramirim + R$ 160 milhões Jaraguá do Sul); BESS Itajaí com financiamento BNDES de R$ 280 milhões"
+   },
+   {
+    "data": "2025-04-09",
+    "data_fonte": "2025-04-09",
+    "empresa": "Arauco (Projeto Sucuriú)",
+    "fonte_nome": "Agência de Notícias do Governo de MS",
+    "fonte_url": "https://agenciadenoticias.ms.gov.br/com-ambiente-positivo-em-ms-fabrica-de-celulose-vai-gerar-14-mil-empregos-e-levar-boom-economico-a-inocencia/",
+    "local": "Inocência/MS",
+    "o_que": "Fábrica de celulose de 3,5 milhões de toneladas/ano; pedra fundamental em abr/2025, obra com cerca de 81% de execução em out/2026, operação prevista para o fim de 2027",
+    "status": "em obra",
+    "vagas": "até 14 mil trabalhadores no pico da obra; cerca de 6 mil empregos diretos previstos na operação (industrial, florestal e logística)",
+    "valor": "US$ 4,6 bilhões (maior investimento da história da Arauco, segundo governo de MS/empresa)"
+   },
+   {
+    "data": "2026-03-24",
+    "data_fonte": "2026-03-24",
+    "empresa": "Mercado Livre",
+    "fonte_nome": "Reuters",
+    "fonte_url": "https://www.reuters.com/business/finance/mercadolibre-invest-11-billion-brazil-this-year-2026-03-24/",
+    "local": "Brasil (vários estados)",
+    "o_que": "Expansão logística: novos centros de distribuição (fulfillment) e contratações em logística/tecnologia/fintech",
+    "status": "anunciado para 2026",
+    "vagas": "cerca de 10 mil empregos a criar em 2026, para passar de 70 mil funcionários no país (anúncio da empresa)",
+    "valor": "R$ 57 bilhões previstos em 2026 (inclui custos operacionais, segundo a Reuters; alta de 50% sobre 2025)"
+   },
+   {
+    "data": "2025-02-12",
+    "data_fonte": "2025-02-13",
+    "empresa": "Embraer",
+    "fonte_nome": "Secretaria de Comunicação Social / gov.br",
+    "fonte_url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/02/governo-federal-e-embraer-anunciam-r-20-bilhoes-em-investimentos-no-brasil-ate-2030",
+    "local": "Brasil (sede São José dos Campos/SP e outras unidades)",
+    "o_que": "Plano de investimentos no Brasil até 2030 para ampliar produção de aeronaves e desenvolver novos produtos (incl. eVTOL da Eve)",
+    "status": "em andamento até 2030",
+    "vagas": "não informado para o plano (empresa informou mais de 2.500 empregos gerados nos 2 anos anteriores ao anúncio)",
+    "valor": "R$ 20 bilhões até 2030 em conjunto com o Governo Federal (aprox. US$ 3,5 bilhões no comunicado da empresa)"
+   }
+  ]
+ },
+ "arquivo_promessas": {
+  "descricao": "Promessas de investimento/emprego x o que aconteceu, com status e fonte.",
+  "casos": [
+   {
+    "data_fonte": "2026-10-29",
+    "data_promessa": "2025-10-09",
+    "fonte_nome": "FIEB / Observatório da Indústria e BYD Brasil",
+    "fonte_url": "https://www.fieb.org.br/noticias/fieb-atesta-byd-ja-movimenta-r-103-bilhao-por-ano-em-massa-salarial-na-bahia-e-impulsiona-economia-regional/",
+    "o_que_aconteceu": "Fábrica inaugurada e operando: 10 mil empregos diretos anunciados em 02/12/2026; estudo FIEB (out/2026) estima mais de 22 mil diretos+indiretos+induzidos — induzido é estimativa econômica, não vaga na fábrica. Nacionalização completa (estamparia/soldagem/pintura) ainda em implantação, meta início de 2027.",
+    "promessa": "Complexo de R$ 5,5 bilhões com potencial de 20 mil empregos diretos e indiretos em plena operação; capacidade de 150 mil veículos/ano na 1ª fase e 300 mil na 2ª",
+    "quem_prometeu": "BYD / Governo da Bahia",
+    "status": "em andamento",
+    "tema": "BYD Camaçari — empregos prometidos x reais"
+   },
+   {
+    "data_fonte": "2026-08-18",
+    "data_promessa": "2025-08-15",
+    "fonte_nome": "GWM Brasil (comunicado oficial)",
+    "fonte_url": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil",
+    "o_que_aconteceu": "No balanço de 1 ano (ago/2026), a empresa informou mais de 1.800 colaboradores — acima da meta de 1.000, ainda abaixo dos 'mais de 2.000' futuros.",
+    "promessa": "600 trabalhadores na inauguração (15/08/2025), 1.000 empregos diretos até o fim de 2025 e mais de 2.000 no futuro com exportações",
+    "quem_prometeu": "GWM Brasil",
+    "status": "parcial",
+    "tema": "GWM Iracemápolis — 1.000 empregos até fim de 2025"
+   },
+   {
+    "data_fonte": "2026-11-24",
+    "data_promessa": "2025-09-01",
+    "fonte_nome": "Ministério de Minas e Energia / gov.br",
+    "fonte_url": "https://www.gov.br/mme/pt-br/assuntos/noticias/novembro-26/gas-do-povo-completa-um-ano-com-15-milhoes-de-familias-beneficiarias-em-todo-o-brasil",
+    "o_que_aconteceu": "Operação começou em nov/2025 (1 milhão de famílias em 10 capitais), cobertura nacional em mar/2026 e, no balanço de 1 ano (24/11/2026), o governo informou cerca de 15 milhões de famílias beneficiárias, R$ 5,5 bilhões acumulados e utilização de 79,13% dos vales de novembro. Números são do próprio governo.",
+    "promessa": "Triplicar o antigo Auxílio Gás (aprox. 5 milhões de famílias) com recarga gratuita do botijão de 13 kg, chegando a cerca de 15 milhões de famílias",
+    "quem_prometeu": "Governo Federal (MME/MDS)",
+    "status": "cumprida",
+    "tema": "Gás do Povo — recarga gratuita para 15 milhões de famílias"
+   },
+   {
+    "data_fonte": "2025-08-20",
+    "data_promessa": "2023-08-11",
+    "fonte_nome": "Casa Civil / gov.br",
+    "fonte_url": "https://www.gov.br/casacivil/pt-br/assuntos/noticias/2025/agosto/com-r-54-9-bilhoes-em-investimentos-novo-pac-acelera-modernizacao-dos-portos-e-apresenta-resultados-na-camara-dos-deputados",
+    "o_que_aconteceu": "Balanço do governo: até abr/2025, R$ 818 bilhões executados (61,3% do previsto até 2026), sendo R$ 375,9 bilhões concluídos e R$ 759,9 bilhões em execução; 10,3 mil de 22,4 mil empreendimentos concluídos ou em andamento. Não há número oficial único e auditado de 'empregos do PAC' na fonte — não inventar.",
+    "promessa": "Programa de investimentos em infraestrutura lançado em ago/2023, com R$ 1,3 trilhão previstos para 2023-2026 (União, estatais, financiamento e setor privado somados)",
+    "quem_prometeu": "Governo Federal (Casa Civil)",
+    "status": "em andamento",
+    "tema": "Novo PAC — investimento e empregos"
+   },
+   {
+    "data_fonte": "2026-11-30",
+    "data_promessa": "2024-03-06",
+    "fonte_nome": "Times Brasil / CNBC e AutoIndústria",
+    "fonte_url": "https://timesbrasil.com.br/empresas-e-negocios/automotiva/com-avanco-da-china-stellantis-reagenda-projetos-no-brasil-e-relata-panico-entre-fornecedores/",
+    "o_que_aconteceu": "Em 30/11/2026 o presidente da Stellantis América do Sul disse que projetos foram reagendados (não cancelados) e que 3 ou 4 modelos estão sob avaliação entre produzir no Brasil, montar kits da China ou importar. Não informou se o valor do plano muda.",
+    "promessa": "R$ 30 bilhões no Brasil entre 2025 e 2030, 40 novos produtos e, em jul/2026, 2 mil novas contratações",
+    "quem_prometeu": "Stellantis",
+    "status": "atrasada",
+    "tema": "Stellantis — plano de R$ 30 bilhões (2025-2030)"
+   },
+   {
+    "data_fonte": "2026-11-18",
+    "data_promessa": "2024-08-08",
+    "fonte_nome": "Sul de Minas Online / Governo de MG",
+    "fonte_url": "https://www.suldeminasonline.com.br/noticia/19483//cidades/grupo-boticario-suspende-construcao-de-fabrica-de-r-1-8-bilhao-em-pouso-alegre.html",
+    "o_que_aconteceu": "Em 16/11/2026 a empresa suspendeu a construção por tempo indeterminado (terreno comprado e terraplenagem feita), priorizando as fábricas existentes; sem data de retomada e sem anunciar cancelamento definitivo.",
+    "promessa": "Fábrica de R$ 1,8 bilhão anunciada em ago/2024, 800 empregos diretos, +50% de capacidade, operação em 2028",
+    "quem_prometeu": "Grupo Boticário",
+    "status": "atrasada",
+    "tema": "Grupo Boticário — nova fábrica em Pouso Alegre/MG"
+   },
+   {
+    "data_fonte": "2026-12-01",
+    "data_promessa": "2022-05-01",
+    "fonte_nome": "UOL Carros e Prefeitura de Jacareí (via imprensa local)",
+    "fonte_url": "https://www.uol.com.br/carros/colunas/paula-gama/2026/12/01/como-chery-caminha-para-virar-um-conglomerado-com-ate-oito-marcas-no-brasil.htm",
+    "o_que_aconteceu": "Fábrica segue sem produzir; em jul/2026 a Prefeitura de Jacareí avançou com procedimentos de desapropriação/reversão da doação do terreno após prazo de 12 meses sem plano concreto de retomada. Desapropriação não concluída.",
+    "promessa": "Produção interrompida em mai/2022 para adequação a híbridos/elétricos, com expectativa de retomada até 2025 (acordo citado pelo sindicato previa carro elétrico em 2025)",
+    "quem_prometeu": "Caoa Chery",
+    "status": "não cumprida",
+    "tema": "Caoa Chery Jacareí/SP — reabertura para eletrificados"
+   },
+   {
+    "data_fonte": "2023-07-28",
+    "data_promessa": "1996-12-23",
+    "fonte_nome": "STJ (oficial) e Guia do Auto/Estadão (negociação 2026)",
+    "fonte_url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2023/28072023-Segunda-Turma-devolve-a-primeira-instancia-execucao-fiscal-de-R--6-bilhoes-contra-a-Kia-Motors.aspx",
+    "o_que_aconteceu": "Segundo o STJ, o investimento nunca foi feito, embora mais de 20 mil veículos tenham sido importados com redução de alíquota; a execução fiscal da União foi estimada em cerca de R$ 6 bilhões em 2023. Em out/2026 ainda se noticiava negociação, com a Kia dizendo que nenhuma decisão de investimento foi tomada.",
+    "promessa": "Instalar fábrica em Camaçari/BA em troca de incentivos fiscais do regime automotivo dos anos 1990 (investimento anunciado de US$ 500 milhões)",
+    "quem_prometeu": "Asia Motors do Brasil (grupo Kia)",
+    "status": "não cumprida",
+    "tema": "Asia Motors/Kia — fábrica na Bahia dos anos 1990"
+   }
+  ]
+ },
+ "comparador_br_ar_mx": {
+  "desemprego": {
+   "argentina": {
+    "detalhe": "Não cobre o país inteiro, só os 31 aglomerados urbanos da EPH. Informalidade 45% dos ocupados no mesmo trimestre (contexto, via imprensa citando INDEC).",
+    "fonte_oficial": "INDEC, EPH. Mercado de trabajo. Tasas e indicadores socioeconómicos (17/09/2026)",
+    "indicador": "Tasa de desocupación, Encuesta Permanente de Hogares (EPH), 31 aglomerados urbanos",
+    "periodo": "2º trimestre/2026 (último oficial no corte; 3º trimestre sai em 18/12/2026)",
+    "url": "https://www.indec.gob.ar/Nivel4/Tema/4/31/58?utm_source=chatgpt.com",
+    "valor_percentual": 7.9
+   },
+   "brasil": {
+    "detalhe": "5,6 milhões de desocupados; subutilização 12,7%; próxima divulgação (trimestre encerrado em novembro) em 29/12/2026.",
+    "fonte_oficial": "IBGE, PNAD Contínua (divulgada em 27/11/2026)",
+    "indicador": "Taxa de desocupação, PNAD Contínua",
+    "periodo": "trimestre móvel agosto-outubro/2026",
+    "url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro",
+    "valor_percentual": 5.1
+   },
+   "mexico": {
+    "detalhe": "1,9 milhão de desocupados; em out/2025 era 2,6%. Próxima publicação em 24/12/2026.",
+    "fonte_oficial": "INEGI, ENOE, Boletín de indicador 738/26 (26/11/2026)",
+    "indicador": "Tasa de desocupación, ENOE",
+    "periodo": "outubro/2026",
+    "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
+    "valor_percentual": 3.0
+   }
+  },
+  "inflacao_12_meses": {
+   "argentina": {
+    "acumulado_ano_percentual": 26.3,
+    "fonte_oficial": "INDEC, Índice de precios al consumidor. Cobertura nacional. Octubre de 2026 (Informes técnicos Vol. 10, nº 277, 12/11/2026)",
+    "indicador": "IPC cobertura nacional, variação interanual",
+    "periodo": "outubro/2026 (último oficial no corte; novembro/2026 sai 15/12/2026 às 16:00)",
+    "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
+    "url_contexto_divulgacao_novembro": "https://www.bloomberglinea.com/latinoamerica/argentina/indec-publica-el-ipc-de-noviembre-2026-que-numero-de-inflacion-espera-el-mercado/?outputType=amp",
+    "valor_percentual": 33.1,
+    "variacao_mes_percentual": 2.2
+   },
+   "brasil": {
+    "acumulado_ano_percentual": 4.47,
+    "fonte_oficial": "IBGE, Agência de Notícias (IPCA de novembro/2026, divulgado em 11/12/2026)",
+    "indicador": "IPCA acumulado em 12 meses",
+    "periodo": "novembro/2026",
+    "url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49019-ipca-fica-em-0-36-em-novembro",
+    "valor_percentual": 4.82,
+    "variacao_mes_percentual": 0.36
+   },
+   "mexico": {
+    "fonte_oficial": "INEGI, Boletín de indicador 788/26, INPC (09/12/2026)",
+    "indicador": "INPC, inflação geral anual",
+    "periodo": "novembro/2026",
+    "subyacente_anual_percentual": 3.65,
+    "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+    "valor_percentual": 3.88,
+    "variacao_mes_percentual": 0.78
+   }
+  },
+  "leitura_neutra_sugerida": "Inflação 12m: MX 3,88% (nov) e BR 4,82% (nov) em um dígito baixo; AR 33,1% (out) ainda em dois dígitos, com novembro pendente. Desemprego: MX 3,0% (out), BR 5,1% (ago-out), AR 7,9% (2º tri, só aglomerados urbanos) — períodos e coberturas diferentes. Indústria em out/2026 contra out/2025: BR -2,8%, AR manufatura -2,7%, MX total +3,1% dessaz. puxado por construção (manufatura +1,6%).",
+  "producao_industrial_variacao_anual": {
+   "argentina": {
+    "acumulado_ano_percentual": -2.6,
+    "escopo": "Só indústria manufatureira (16 divisões); não inclui extrativa/construção. Nota: a tarefa citou 'EMI', nome antigo; o índice vigente do INDEC é o IPI manufacturero.",
+    "fonte_oficial": "INDEC, Índice de producción industrial manufacturero. Octubre de 2026 (Informes técnicos Vol. 10, nº 302, 09/12/2026); PDF oficial localizado via republicação",
+    "indicador": "IPI manufacturero (Índice de producción industrial manufacturero), variação interanual",
+    "periodo": "outubro/2026",
+    "url": "https://storage.googleapis.com/bloomberg-linea-article-attachments/custom-embeds/uploads/2026/12/b7f8dfe8-a8f1-48da-b9a9-35fef31e5583-ipi_manufacturero_12_265D36F4DD33.pdf",
+    "url_imprensa": "https://www.bloomberglinea.com/latinoamerica/argentina/ipi-e-isac-de-octubre-de-2026-industria-crece-por-tercer-mes-y-la-construccion-cae-43-segun-el-indec/?outputType=amp",
+    "valor_percentual": -2.7,
+    "variacao_mes_dessazonalizada_percentual": 0.7
+   },
+   "brasil": {
+    "acumulado_12_meses_percentual": -0.1,
+    "acumulado_ano_percentual": 0.1,
+    "escopo": "Indústrias extrativas + de transformação.",
+    "fonte_oficial": "IBGE, Pesquisa Industrial Mensal – Produção Física (divulgada em 03/12/2026)",
+    "indicador": "PIM-PF, indústria geral, variação contra o mesmo mês do ano anterior",
+    "periodo": "outubro/2026",
+    "url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48863-producao-industrial-varia-0-2-em-outubro-de2026",
+    "valor_percentual": -2.8,
+    "variacao_mes_dessazonalizada_percentual": -0.2
+   },
+   "mexico": {
+    "acumulado_ano_total_cifras_originais_percentual": 1.3,
+    "escopo": "IMAI inclui mineração, energia/água/gás, construção (+10,6% anual dessaz.) e manufatura; por isso o total não é comparável 1:1 com PIM-BR nem com IPI-AR. Para comparar manufatura: MX +1,6% (dessaz.) contra BR transformação e AR manufatura — escopos ainda distintos.",
+    "fonte_oficial": "INEGI, IMAI, Boletín de indicador 793/26 (11/12/2026)",
+    "indicador": "IMAI, atividade industrial total, variação anual (cifras dessazonalizadas); manufatura à parte",
+    "periodo": "outubro/2026",
+    "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/imai/imai2026_12.pdf",
+    "valor_percentual_manufatura_dessazonalizado": 1.6,
+    "valor_percentual_total_cifras_originais": 2.5,
+    "valor_percentual_total_dessazonalizado": 3.1,
+    "variacao_mes_total_dessazonalizada_percentual": 1.3
+   }
+  },
+  "ressalvas_gerais": [
+   "Períodos nem sempre coincidem: inflação BR/MX é nov/2026 e AR é out/2026 (nov sai 15/12 16h); desemprego BR é trimestre móvel ago-out/2026, AR é 2º trimestre/2026 (31 aglomerados urbanos, não o país inteiro) e MX é out/2026 mensal; indústria é out/2026 nos três, mas os escopos diferem (ver cada item).",
+   "Metodologias de desemprego, cesta de preços e indústria diferem entre países; comparar nível exige cautela, comparar direção/variação é mais seguro.",
+   "Salário mínimo NÃO é comparável diretamente entre moedas sem câmbio e custo de vida; valores vão na moeda local, com a base (mensal/diário/hora) explicitada, sem conversão."
+  ],
+  "salario_minimo": {
+   "argentina": {
+    "fonte": "Resolución 4/2026 do Consejo Nacional del Empleo, la Productividad y el SMVM (Boletín Oficial, 02/09/2026), conforme imprensa; URL oficial direta não localizada na busca — conferir no Boletín Oficial antes de publicar",
+    "url_imprensa": "https://www.bloomberglinea.com/latinoamerica/argentina/salario-minimo-vital-y-movil-diciembre-2026-cuanto-es-por-mes-y-por-hora-segun-el-boletin-oficial/",
+    "valor_hora_ars": 2032,
+    "valor_mensal_ars": 406400,
+    "vigencia": "desde 01/12/2026 (nov/2026: ARS$ 398.800/mês)"
+   },
+   "brasil": {
+    "fonte_oficial": "Presidência da República, Decreto nº 12.797, de 23/12/2025",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm",
+    "valor_diario_brl": 54.04,
+    "valor_hora_brl": 7.37,
+    "valor_mensal_brl": 1621.0,
+    "vigencia": "desde 01/01/2026"
+   },
+   "mexico": {
+    "equivalente_mensal_mxn_zona_geral_30_4_dias": 9582.47,
+    "fonte_oficial": "CONASAMI, resolução publicada no Diario Oficial de la Federación em 09/12/2025 (página gob.mx)",
+    "url": "https://www.gob.mx/conasami/prensa/consejo-de-representantes-de-la-conasami-acuerda-incremento-de-13-al-salario-minimo-general-en-2026",
+    "valor_diario_mxn_fronteira_norte": 440.87,
+    "valor_diario_mxn_zona_geral": 315.04,
+    "vigencia": "desde 01/01/2026 (fixado por jornada diária; equivalente mensal é cálculo da CONASAMI/STPS)"
+   },
+   "ressalva": "Valores na moeda local e na base legal de cada país, SEM conversão cambial. Não ranquear 'quem paga mais' a partir daqui: câmbio, jornada, descontos, informalidade e custo de vida mudam a leitura."
+  },
+  "titulo_sugerido": "Comparador Brasil x Argentina x México"
+ },
+ "custo_vida_sao_leopoldo": {
+  "aluguel": {
+   "explicacao": "O Índice FipeZAP de Locação Residencial cobre 36 cidades (22 capitais) e São Leopoldo não está entre elas ('não medido' para locação). São Leopoldo aparece só no FipeZAP de VENDA (56 cidades): R$ 5.140/m² em out/2026, -1,17% em 12 meses, conforme página que republica o índice — preço de venda não é aluguel e não deve ser apresentado como tal. Médias de anúncios de portais (ex.: ZAP) sem metodologia pública não foram usadas como dado.",
+   "nacional_rotulado": {
+    "cidades": 36,
+    "fonte": "Índice FipeZAP de Locação Residencial, novembro/2026, via imprensa; anúncios de novos contratos, não contratos vigentes",
+    "periodo": "novembro/2026 (divulgado em 15/12/2026)",
+    "preco_medio_anunciado_brl_m2_mes": 55.19,
+    "url": "https://informanahora.com.br/noticia/15945/aluguel-continua-subindo-acima-da-inflacao-e-acumula-alta-de-8-64-mostra-fipezap.html",
+    "url_informe_oficial_exemplo_formato": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202606-residencial-locacao-publico.pdf",
+    "variacao_12_meses_percentual": 8.64,
+    "variacao_ano_percentual": 7.91,
+    "variacao_mes_percentual": 0.25
+   },
+   "porto_alegre_regional_rotulado": {
+    "exemplo_calculo_nosso": "Apartamento de 60 m² a R$ 47,11/m² ≈ R$ 2.826,60/mês de aluguel anunciado, sem condomínio/IPTU (cálculo nosso, só para dimensionar).",
+    "fonte": "Índice FipeZAP de Locação Residencial (FIPE/Grupo OLX), informe de outubro/2026, via republicação",
+    "periodo": "outubro/2026 (último valor de Porto Alegre localizado; o informe de novembro/2026 saiu em 15/12/2026, mas o recorte de Porto Alegre não foi localizado nas buscas)",
+    "preco_medio_anunciado_brl_m2_mes": 47.11,
+    "url": "https://www.brazillines.com.br/blog/morar-em-porto-alegre",
+    "variacao_12_meses_percentual": 9.51
+   },
+   "sao_leopoldo": "sem dado confiável ainda",
+   "url_evidencia_nao_medido": "https://www.brazillines.com.br/blog/morar-no-rio-grande-do-sul"
+  },
+  "aviso_central": "Não há cesta básica DIEESE nem aluguel FipeZAP medidos para São Leopoldo. A capital mais próxima medida é Porto Alegre; tudo abaixo é rotulado como Porto Alegre, regional ou nacional — nunca como 'São Leopoldo'.",
+  "cesta_basica": {
+   "porto_alegre_capital_mais_proxima": {
+    "fonte": "DIEESE/Conab, Pesquisa Nacional da Cesta Básica de Alimentos, novembro/2026 (Tabela 1)",
+    "nota_serie": "Quatro meses seguidos de alta forte em Porto Alegre (ago→nov: R$ 839,34 → R$ 970,48). Percentual é sobre o salário mínimo líquido (após desconto previdenciário), como publica o DIEESE; sobre o bruto de R$ 1.621, nov/2026 equivale a ~59,9% (cálculo nosso: 970,48/1621).",
+    "percentual_salario_minimo_liquido": 64.72,
+    "periodo": "novembro/2026",
+    "salario_minimo_necessario_familia_4_pessoas_brl": 8556.34,
+    "serie_recente_porto_alegre": [
+     {
+      "percentual_salario_minimo_liquido": 55.98,
+      "periodo": "2026-08",
+      "url": "https://www.dieese.org.br/analisecestabasica/2026/202608cestabasica/?page=5",
+      "valor_brl": 839.34,
+      "variacao_mes_percentual": -0.31
+     },
+     {
+      "percentual_salario_minimo_liquido": 59.3,
+      "periodo": "2026-09",
+      "url": "https://www.dieese.org.br/analisecestabasica/2026/202609cestabasica/?page=5",
+      "valor_brl": 889.15,
+      "variacao_mes_percentual": 5.93
+     },
+     {
+      "percentual_salario_minimo_liquido": 61.34,
+      "periodo": "2026-10",
+      "url": "https://www.dieese.org.br/analisecestabasica/2026/202610cestabasica/index.html?page=4",
+      "valor_brl": 919.78,
+      "variacao_mes_percentual": 3.44
+     },
+     {
+      "percentual_salario_minimo_liquido": 64.72,
+      "periodo": "2026-11",
+      "url": "https://www.dieese.org.br/analisecestabasica/2026/202611cestabasica/4.html",
+      "valor_brl": 970.48,
+      "variacao_mes_percentual": 5.51
+     }
+    ],
+    "tempo_trabalho": "131h43m",
+    "url": "https://www.dieese.org.br/analisecestabasica/2026/202611cestabasica/4.html",
+    "valor_brl": 970.48,
+    "variacao_12_meses_percentual": 22.88,
+    "variacao_ano_percentual": 23.75,
+    "variacao_mes_percentual": 5.51
+   },
+   "sao_leopoldo": "sem dado DIEESE para São Leopoldo (a pesquisa cobre 27 capitais)"
+  },
+  "limites": [
+   "Cesta DIEESE é de Porto Alegre, não de São Leopoldo; preços em São Leopoldo podem diferir.",
+   "Aluguel FipeZAP é preço anunciado de apartamento para novo contrato, não o aluguel médio pago nem casas; Porto Alegre (out/2026) e nacional (nov/2026) têm períodos diferentes.",
+   "Para São Leopoldo, o caminho honesto é: publicar 'sem dado confiável ainda' e, se quiser número local, coletar amostra própria de anúncios com metodologia declarada (bairro, m², data) — fora do escopo desta frente."
+  ],
+  "titulo_sugerido": "Custo de vida em São Leopoldo/RS"
+ },
+ "vagas_regiao": {
+  "descricao": "Vagas de indústria/ofício em São Leopoldo e Vale do Sinos coletadas em 15/12/2026. Vaga pode fechar a qualquer momento: confira o link. Nunca pague por seleção.",
+  "coletado_em": "2026-12-15",
+  "vagas": [
+   {
+    "cargo": "Operador de Máquina I",
+    "cidade": "São Leopoldo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Regal Rexnord",
+    "fonte": "LinkedIn (anúncio da empresa)",
+    "obs": "Presencial; operar prensas excêntricas e de fricção, montagem de correntes/esteiras; ensino médio completo, experiência em indústria metalúrgica, cursando técnico em Mecânica ou afins.",
+    "publicado_em": "2026-12-03",
+    "salario": "não informado",
+    "url": "https://br.linkedin.com/jobs/view/operador-de-m%C3%A1quina-i-at-regal-rexnord-4452528471?refId=keZ984oYgx8KAZ%2F8SoEgCw%3D%3D&trackingId=4WUwm7W%2BsFG%2BoIQI2QXk0g%3D%3D"
+   },
+   {
+    "cargo": "Operador de Produção II (UAV1)",
+    "cidade": "São Leopoldo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Gedore Brasil",
+    "fonte": "DameTrabajo (republica vaga da Gupy)",
+    "obs": "Setup e operação de brochadeiras, lixadeiras, retíficas e prensas; ensino médio completo e auxiliar de mecânica básico. Salário estimado por agregadores foi descartado — a vaga original não divulga salário.",
+    "publicado_em": "2026-12-04",
+    "salario": "não informado",
+    "url": "https://dametrabajo.com/aviso/operador-producao-ii-uav1-gedore-brasil-2f19e1a61da7218d"
+   },
+   {
+    "cargo": "Auxiliar de Manutenção / Pintor / Mecânico (50 oportunidades, temporário — parada de manutenção da STIHL)",
+    "cidade": "São Leopoldo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Nexia Engenharia Industrial S/A (para a parada da STIHL)",
+    "fonte": "LinkedIn da Nexia; recrutamento presencial foi no Sine São Leopoldo em 07/12",
+    "obs": "Vaga temporária de parada industrial. O Dia D presencial (07/12, Sine São Leopoldo, Rua Independência, 490) já passou — conferir se ainda aceita cadastro pelo link do anúncio antes de divulgar como aberta.",
+    "publicado_em": "2026-12-04",
+    "salario": "não informado",
+    "url": "https://www.linkedin.com/posts/nexiaengenharia_nexia-trabalheconosco-vagasdeemprego-activity-7534652310388543488-r_yo"
+   },
+   {
+    "cargo": "Eletricista Industrial (vaga 137790)",
+    "cidade": "São Leopoldo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "empresa não divulgada (seleção via Pro-Servi)",
+    "fonte": "Facebook da Pro-Servi",
+    "obs": "Efetiva; experiência como eletricista industrial, curso de eletrotécnica/engenharia elétrica/automação (completo ou cursando), NR-10 e NR-35 válidas; candidatura pelo site da Pro-Servi indicado no anúncio.",
+    "publicado_em": "2026-12-02",
+    "salario": "não informado",
+    "url": "https://www.facebook.com/proservirs/posts/pfbid0bg166FALDktvFTZsNKs3ERBoHkcZDtyUQ9mGnGBLSm5xqWfpHfBayMY8TzoS4ZFel"
+   },
+   {
+    "cargo": "Auxiliar de Produção (indústria eletrônica)",
+    "cidade": "São Leopoldo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "empresa não divulgada",
+    "fonte": "Instagram @empregospoa (fonte citada no anúncio: divulgavagas.com.br)",
+    "obs": "Benefícios anunciados: VT + VR, seguro de vida, plano médico e odontológico, PPR. Empresa não nomeada — confirmar empregador e condições antes de se candidatar; nunca pagar para participar de seleção.",
+    "publicado_em": "2026-12-08",
+    "salario": "R$ 1.776,00/mês",
+    "url": "https://www.instagram.com/reel/DgtCA9pBxPc/"
+   },
+   {
+    "cargo": "Auxiliar de Produção",
+    "cidade": "São Leopoldo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "empresa não divulgada",
+    "fonte": "Instagram @empregospoa (fonte citada no anúncio: divulgavagas.com.br)",
+    "obs": "Benefícios anunciados: Unimed, odontológico, refeitório, cesta básica, transporte ou fretado, PPR. Empresa não nomeada — confirmar empregador e condições antes de se candidatar; nunca pagar para participar de seleção.",
+    "publicado_em": "2026-12-06",
+    "salario": "R$ 1.929,40/mês",
+    "url": "https://www.instagram.com/reel/Dgn4UhtBEXS/"
+   },
+   {
+    "cargo": "Auxiliar de Produção",
+    "cidade": "Novo Hamburgo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Volts Resistências",
+    "fonte": "Jobbol (página pública, sem login para ver)",
+    "obs": "Efetivo, seg–sex 8h–12h e 13h–17h30; ensino médio completo, sem experiência exigida; apoiar produção, operar/monitorar máquinas, montar e ajustar produtos. Página conferida aberta em 15/12/2026.",
+    "publicado_em": "2026-12-03",
+    "salario": "não informado (a combinar)",
+    "url": "https://www.jobbol.com.br/vaga/220705-auxiliar-de-producao"
+   },
+   {
+    "cargo": "Auxiliar de Produção",
+    "cidade": "Novo Hamburgo/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "empresa não divulgada (consultoria de RH, bairro Ideal)",
+    "fonte": "LinkedIn/Jobbol",
+    "obs": "Data aproximada ('há 4 dias' na coleta de 15/12). Corte e fechamento de pacotes de papel seda/bucha, impressão de fita BOPP e papel; ensino fundamental incompleto aceito; candidatos de Estância Velha, Campo Bom, São Leopoldo e Ivoti também considerados.",
+    "publicado_em": "2026-12-11",
+    "salario": "R$ 2.100,00/mês",
+    "url": "https://www.linkedin.com/jobs/view/auxiliar-de-produ%C3%A7%C3%A3o-at-jobbol-4498364062"
+   },
+   {
+    "cargo": "Operador de Produção Industrial (2 posições, temporário)",
+    "cidade": "Canoas/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "empresa não divulgada do setor automotivo (via GP Temporários)",
+    "fonte": "InfoJobs/Pandape — GP Temporários (página pública)",
+    "obs": "Linha de produção de automóveis, montagem e instalação de peças; ensino médio completo e experiência; dois turnos; fretado e refeitório. Página conferida aberta em 15/12/2026.",
+    "publicado_em": "2026-12-08",
+    "salario": "R$ 2.175,00/mês (bruto)",
+    "url": "https://gptemporarios.pandape.infojobs.com.br/Detail/4012206"
+   },
+   {
+    "cargo": "Soldador MIG",
+    "cidade": "Sapucaia do Sul/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "empresa não divulgada (seleção via RH & Ação)",
+    "fonte": "Jobbol (página pública, sem login para ver)",
+    "obs": "Efetivo, 42h semanais, seg–sex 7h30–17h24; corte, preparação e soldagem elétrica/MIG; curso de solda e experiência comprovada; residir preferencialmente em Sapucaia do Sul, Esteio, Cachoeirinha ou Gravataí. Página conferida aberta em 15/12/2026.",
+    "publicado_em": "2026-12-03",
+    "salario": "R$ 3.480,00/mês (base R$ 3.157,00 + 20% de insalubridade)",
+    "url": "https://www.jobbol.com.br/vaga/190538-soldador-mig"
+   },
+   {
+    "cargo": "Mecânico I (mecânica diesel Scania)",
+    "cidade": "Sapucaia do Sul/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Codema / Suvesa Sapucaia do Sul (concessionária Scania)",
+    "fonte": "ApplyTOP (agregador do anúncio da empresa)",
+    "obs": "Manutenção preventiva e corretiva diesel, diagnósticos SDP3; formação técnica em mecânica/mecatrônica/elétrica/eletrônica é diferencial; disponibilidade para turnos e viagens; VA de R$ 500 e refeitório anunciados.",
+    "publicado_em": "2026-12-14",
+    "salario": "não informado",
+    "url": "https://applytop.com/job/mecanico-i-YrfIFmOJea_tyoq4Dd5vx-DXtVokPYQdrhRB"
+   },
+   {
+    "cargo": "Operador de Produção — todos os turnos (escala 5x2)",
+    "cidade": "Esteio/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "InBetta",
+    "fonte": "Employed (página pública)",
+    "obs": "Acabamento, montagem, etiquetagem, embalagem e paletização; ensino fundamental completo, experiência em produção desejável. Página conferida aberta em 15/12/2026. Há anúncio irmão 'turno da noite' da mesma empresa — contado uma vez só para não duplicar.",
+    "publicado_em": "2026-12-07",
+    "salario": "não informado",
+    "url": "https://employed.com.br/vagas/esteio/operacional/operador-de-producao-todos-os-turnos-5x2/949491/"
+   },
+   {
+    "cargo": "Auxiliar de Produção",
+    "cidade": "Campo Bom/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Tholz Wellness Evolution",
+    "fonte": "Facebook da Tholz (grupo de empregos)",
+    "obs": "Presencial em Campo Bom; experiência em produção é diferencial; Unimed, Gympass, auxílio-transporte e PPR anunciados; currículo para o e-mail indicado no anúncio.",
+    "publicado_em": "2026-12-11",
+    "salario": "não informado (salário fixo; vale-alimentação de R$ 743,00 anunciado)",
+    "url": "https://www.facebook.com/groups/3319859754974123/permalink/4245420129084743/"
+   },
+   {
+    "cargo": "Auxiliar de Produção",
+    "cidade": "Campo Bom/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Verallia — Campo Bom (embalagens de vidro)",
+    "fonte": "Jobbol (página pública, sem login para ver)",
+    "obs": "Efetivo, escala 6x2 das 14h40 às 23h; operar paletizadora e linha de embalagem, inspeção visual, empilhadeira eventualmente (se habilitado); ensino médio completo, sem experiência exigida.",
+    "publicado_em": "2026-12-04",
+    "salario": "não informado (a combinar)",
+    "url": "https://www.jobbol.com.br/vaga/176125-auxiliar-de-producao"
+   },
+   {
+    "cargo": "Auxiliar de Produção",
+    "cidade": "Campo Bom/RS",
+    "coletado_em": "2026-12-15",
+    "empresa": "Zanata Comunicação Visual",
+    "fonte": "Jobbol (página pública, sem login para ver)",
+    "obs": "Efetivo; preparo/organização de materiais, abastecimento da linha, separação e conferência; ensino médio completo, experiência necessária, residir na região de Campo Bom.",
+    "publicado_em": "2026-12-09",
+    "salario": "não informado (a combinar)",
+    "url": "https://www.jobbol.com.br/vaga/227635-auxiliar-de-producao"
+   }
+  ],
+  "onde_procurar": [
+   {
+    "como": "Presencial com documento com CPF e foto; as vagas do Sine também podem ser consultadas online pelo portal Emprega Brasil e pelo aplicativo Carteira de Trabalho Digital (login gov.br). Endereço confirmado em anúncio de recrutamento da Nexia no Sine em 04–07/12/2026 e nas páginas da FGTAS/Prefeitura.",
+    "endereco": "Rua Independência, 490 — Centro, São Leopoldo/RS",
+    "horario": "não confirmado em fonte atual de dez/2026 — confirmar antes de ir (lista oficial de agências: fgtas.rs.gov.br/agencias-fgtas-sine)",
+    "nome": "Agência FGTAS/Sine São Leopoldo",
+    "url": "https://www.fgtas.rs.gov.br/agencias-fgtas-sine-oferece-mais-de-5-mil-vagas-de-emprego-no-rs"
+   },
+   {
+    "como": "Presencial com documento com CPF e foto; mesmo cadastro do Emprega Brasil/Carteira de Trabalho Digital vale para qualquer agência.",
+    "endereco": "Rua Tamandaré, 221, Novo Hamburgo/RS",
+    "horario": "não confirmado em fonte atual de dez/2026 — confirmar antes de ir",
+    "nome": "Agência FGTAS/Sine Novo Hamburgo",
+    "url": "https://www.fgtas.rs.gov.br/agencias-fgtas-sine-oferece-mais-de-5-mil-vagas-de-emprego-no-rs"
+   },
+   {
+    "como": "Gratuito, com conta gov.br: completar o perfil profissional (escolaridade, experiência, ocupações e cidades de interesse), consultar vagas compatíveis e se candidatar/acompanhar encaminhamento. É o canal oficial das vagas do Sine — a lista completa por cidade não é pública sem login, por isso não entrou vaga a vaga nesta coleta.",
+    "endereco": "online — empregabrasil.mte.gov.br",
+    "horario": "24h (online)",
+    "nome": "Portal Emprega Brasil / aplicativo Carteira de Trabalho Digital (Sine online)",
+    "url": "empregabrasil.mte.gov.br"
+   },
+   {
+    "como": "Vagas de estágio e jovem aprendiz no RS (ex.: estágio eletrotécnico em Novo Hamburgo anunciado em out/2026). Na coleta de 15/12/2026 não foi achada vaga de indústria/ofício atual do CIEE na região para listar — conferir o portal, que muda toda semana.",
+    "endereco": "online — cieers.org.br/conjuntos",
+    "horario": "24h (online)",
+    "nome": "CIEE-RS (Conjuntos) — estágio e aprendizagem",
+    "url": "https://cieers.org.br/conjuntos/vagas/detalhes?vaga=26623545&numero=1"
+   },
+   {
+    "como": "A Prefeitura divulga feirões de emprego do Sine São Leopoldo (ex.: feirão para mulheres em março/2025 com empresas da região). Não havia feirão atual anunciado na coleta de 15/12/2026.",
+    "endereco": "notícias e feirões divulgados no site da Prefeitura; feiras já ocorreram no Sine (Rua Independência, 490)",
+    "horario": "eventos pontuais — conferir a notícia do dia",
+    "nome": "Prefeitura de São Leopoldo / feirões do Sine",
+    "url": "http://www.saoleopoldo.rs.gov.br/noticia/35539?titulo=Feir%C3%A3o+de+empregos+para+mulheres+acontece+na+sexta-feira+%287%29%2C+em+S%C3%A3o+Leopoldo"
+   },
+   {
+    "como": "Filtrar por cidade (São Leopoldo, Novo Hamburgo, Sapucaia do Sul, Esteio, Canoas, Campo Bom, Sapiranga, Ivoti, Estância Velha) + cargo (auxiliar/operador de produção, soldador, mecânico, eletricista) e por data (últimos 7–14 dias). Desconfiar de salário 'estimado' por agregador e de anúncio sem empresa, sem data ou pedindo pagamento.",
+    "endereco": "online — Jobbol, InfoJobs, Indeed, LinkedIn (vagas)",
+    "horario": "24h (online)",
+    "nome": "Sites de vagas públicos (ver sem login; candidatar pode pedir cadastro gratuito)",
+    "url": "https://www.jobbol.com.br/vaga/220705-auxiliar-de-producao"
+   }
+  ],
+  "notas": [
+   "Critério: só anúncios de indústria/ofício manual publicados em dez/2026 (02–14/12), com cidade na região pedida e URL pública verificável; duplicatas de agregadores e vagas antigas (out/nov) foram descartadas.",
+   "15 anúncios listados. Não foi achada vaga atual verificável com fonte direta em Sapiranga, Ivoti e Estância Velha nesta coleta — só listagens de agregadores sem data/link direto confiável (ex.: auxiliar de produção em Ivoti/Estância Velha), que foram excluídas para não publicar vaga vencida ou duplicada.",
+   "Vaga pode ser preenchida a qualquer momento: conferir o link antes de divulgar e atualizar/remover as vencidas. Salário 'não informado' é o que o anúncio diz — nenhum valor foi estimado.",
+   "As vagas do Sine/FGTAS por cidade não são listadas publicamente sem login (Emprega Brasil/Carteira de Trabalho Digital ou presencial); por isso o Sine entra em 'onde_procurar', não vaga a vaga."
+  ]
  }
 }

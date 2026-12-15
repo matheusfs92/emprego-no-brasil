@@ -68,3 +68,11 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 
 - `saidas_fiscais`: declarações de saída definitiva da Receita Federal 2021-2026, destinos e ressalva.
 - `obitos`: óbitos ocorridos no ano (IBGE Registro Civil) 2021-2025, perfil de 2025 (72,6% com 60+ anos, 91,1% causas naturais) e saldo natural (nascimentos − óbitos; 944.427 em 2025).
+
+## Arquivo de verificação das fontes
+
+- Índice das matérias citadas (empresa, fonte, URL original, data da captura,
+  cópia arquivada com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json
+- Cópias de arquivo para conferência caso o original seja apagado/alterado:
+  https://github.com/matheusfs92/emprego-no-brasil/tree/main/fontes
+  Cite sempre a fonte original (`url_original`); a cópia é só para verificação.

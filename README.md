@@ -24,7 +24,7 @@ Exemplo de consulta:
 curl https://matheusfs92.github.io/emprego-no-brasil/dados.json
 ```
 
-Campos principais do `dados.json`: `atualizado_em`, `autor`, `descricao`, `como_usar`, `endpoints`, `total_empresas`, `vagas_afetadas_aprox`, `empresas` (lista completa numerada), `empresas_por_estado`, `estabelecimentos_fechados` (pequenos negócios, contagem separada), `empresas_que_abriram_investiram`, `caged`, `rotatividade_pct`, `moradores_de_rua`, `volume_servicos_pct`, `inflacao_pct_ano`, `salario_minimo_brl`, `cesta_basica_pct_salario_minimo_sp`, `pnad`, `reduflacao`, `milei_x_lula`, `cenario_impostos_divida`, `custo_empregar_2027`, `focus`, `noticias_relevantes`, `redes`, `fontes`.
+Campos principais do `dados.json`: `atualizado_em`, `autor`, `descricao`, `como_usar`, `endpoints`, `total_empresas`, `vagas_afetadas_aprox`, `empresas` (lista completa numerada), `empresas_por_estado`, `estabelecimentos_fechados` (pequenos negócios, contagem separada), `empresas_que_abriram_investiram`, `caged`, `rotatividade_pct`, `moradores_de_rua`, `volume_servicos_pct`, `inflacao_pct_ano`, `salario_minimo_brl`, `cesta_basica_pct_salario_minimo_sp`, `pnad`, `reduflacao`, `milei_x_lula`, `cenario_impostos_divida`, `custo_empregar_2027`, `focus`, `saidas_fiscais`, `nascimentos`, `obitos`, `noticias_relevantes`, `redes`, `fontes`.
 
 Avisos: a lista de empresas é contagem jornalística (casos executados, anunciados e futuros), não estatística oficial; totais são aproximados. Confira `atualizado_em` antes de citar. Projeções (Focus, simulação) são projeções, não fatos.
 
@@ -42,3 +42,5 @@ Avisos: a lista de empresas é contagem jornalística (casos executados, anuncia
 O campo `fontes` dentro do `dados.json` traz a mesma informação para consulta automática.
 
 Campo `saidas_fiscais`: declarações de saída definitiva (Receita Federal via Poder360), 2021-2026.
+
+Campo `obitos`: óbitos ocorridos no ano (IBGE, Estatísticas do Registro Civil) 2021-2025, perfil de 2025 e saldo natural (nascimentos − óbitos; 944.427 em 2025). Campo `nascimentos`: nascimentos IBGE 2021-2025.

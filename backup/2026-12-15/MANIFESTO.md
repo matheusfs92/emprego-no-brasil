@@ -23,7 +23,7 @@ Matheus, para o projeto sobreviver mesmo sem a Muse. Gerado por
   nao vai para repo publico.
 - Arquivos com cara de segredo: o script recusa e registra aqui.
 
-## Arquivos desta copia (57)
+## Arquivos desta copia (58)
 
 | Arquivo | Bytes | SHA-256 (inicio) |
 |---|---|---|
@@ -46,6 +46,7 @@ Matheus, para o projeto sobreviver mesmo sem a Muse. Gerado por
 | `scripts-imagens-videos/make_empresas_img_2026-12-13.py` | 6916 | `6dae1c3e253ba548` |
 | `scripts-imagens-videos/make_empresas_img_2026-12-14.py` | 7175 | `974a31bea734eeb0` |
 | `scripts-imagens-videos/make_juncao_2partes.py` | 9994 | `00fc758ac646063f` |
+| `scripts-imagens-videos/make_juncao_2partes_2026-12-11.py` | 10136 | `107b2d082958cccb` |
 | `scripts-imagens-videos/make_juncao_2partes_2026-12-12.py` | 10912 | `d9686641edece7b8` |
 | `scripts-imagens-videos/make_juncao_3partes_2026-12-12.py` | 10793 | `ec8ddc1c0198514a` |
 | `scripts-imagens-videos/make_juncao_3partes_2026-12-13.py` | 11019 | `bd3822c75db2d350` |
@@ -82,5 +83,5 @@ Matheus, para o projeto sobreviver mesmo sem a Muse. Gerado por
 | `memorial-neiva-paginas/index.html` | 5037 | `db1dabf9e9efb47a` |
 | `memorial-neiva-paginas/recados.html` | 3976 | `851ace6deeb71016` |
 | `memorial-neiva-paginas/videos.html` | 9798 | `c4ccbf5881aa2e43` |
-| `backup-automatico/backup.py` | 11232 | `2ecf74256c8badb3` |
+| `backup-automatico/backup.py` | 11517 | `f11d946327ff6cac` |
 | `backup-automatico/README.md` | 3422 | `ccfcc52fde7e5503` |

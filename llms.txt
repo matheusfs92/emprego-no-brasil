@@ -62,3 +62,5 @@
 
 Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 (@matheusfs1992) e link para o site.
+
+- `saidas_fiscais`: declarações de saída definitiva da Receita Federal 2021-2026, destinos e ressalva.

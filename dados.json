@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-15",
  "autor": "Matheus Farias (@matheusfs1992)",
  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027 e projeções Focus. Atualizado diariamente quando há novidade.",
  "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
@@ -11,8 +11,8 @@
   "repositorio": "https://github.com/matheusfs92/emprego-no-brasil"
  },
  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
- "total_empresas": 57,
- "vagas_afetadas_aprox": 18352,
+ "total_empresas": 60,
+ "vagas_afetadas_aprox": 18581,
  "caged": {
   "mes": "2026-10",
   "saldo": 3271,
@@ -386,6 +386,24 @@
    "empresa": "Rotavi Industrial",
    "cidade_uf": "Várzea da Palma/MG",
    "vagas": "não informado"
+  },
+  {
+   "n": 58,
+   "empresa": "R2 Injetados Nordeste (RDois)",
+   "cidade_uf": "Nazaré/BA",
+   "vagas": "129"
+  },
+  {
+   "n": 59,
+   "empresa": "Nomad",
+   "cidade_uf": "Brasil",
+   "vagas": "~100 (estimativa de ex-funcionários, não confirmado)"
+  },
+  {
+   "n": 60,
+   "empresa": "Grupo COT / Hospital COT",
+   "cidade_uf": "Salvador/BA",
+   "vagas": "não informado (falência decretada 14/12/2026)"
   }
  ],
  "redes": {
@@ -484,14 +502,15 @@
  "empresas_por_estado": {
   "SP": 14,
   "MG": 12,
-  "Casos nacionais": 10,
+  "Casos nacionais": 11,
   "SC": 6,
   "RS": 4,
   "PR": 3,
   "MS": 3,
   "GO": 3,
   "DF": 1,
-  "RN": 1
+  "RN": 1,
+  "BA": 2
  },
  "noticias_relevantes": [
   {

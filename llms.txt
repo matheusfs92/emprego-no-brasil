@@ -13,6 +13,21 @@
 - Site (leitura humana): https://matheusfs92.github.io/emprego-no-brasil/
 - Repositório: https://github.com/matheusfs92/emprego-no-brasil
 
+## Páginas do site (leitura humana)
+
+O site foi dividido em página principal + páginas temáticas (15/12/2026). A principal tem termômetro, mapa + linha do tempo, as empresas, CAGED e vídeo; cada tema abaixo tem sua página. Os dados continuam todos no dados.json.
+
+- Principal: https://matheusfs92.github.io/emprego-no-brasil/
+- 🏪 Estabelecimentos que fecharam: https://matheusfs92.github.io/emprego-no-brasil/estabelecimentos.html — Cafés, restaurantes e lojas de bairro que fecharam — contagem separada das empresas.
+- 🏭 Quem investiu: o outro lado: https://matheusfs92.github.io/emprego-no-brasil/quem-investiu.html — Empresas que abriram unidade, contrataram ou anunciaram investimento no Brasil.
+- 📜 Arquivo de promessas: https://matheusfs92.github.io/emprego-no-brasil/promessas.html — Prometeu investimento ou emprego? O que aconteceu depois, com fonte.
+- 🌏 Concorrência dos importados: https://matheusfs92.github.io/emprego-no-brasil/importados.html — Quando o produto de fora aperta a fábrica daqui (caso Mangels/botijão chinês).
+- 🌎 Brasil x Argentina x México: https://matheusfs92.github.io/emprego-no-brasil/comparador.html — Inflação, desemprego e indústria dos três países, sem torcida — e Milei x Lula.
+- 🛒 Custo de vida e vagas na região: https://matheusfs92.github.io/emprego-no-brasil/custo-de-vida-e-vagas.html — Cesta básica, custo de vida em São Leopoldo e vagas abertas de verdade no Vale do Sinos.
+- 💼 Quanto custará empregar em 2027: https://matheusfs92.github.io/emprego-no-brasil/custo-empregar-2027.html — Fim da 6x1, reoneração da folha, reforma tributária e juros: a conta de quem emprega.
+- ✈️ Saídas fiscais, nascimentos e óbitos: https://matheusfs92.github.io/emprego-no-brasil/saidas-fiscais.html — Brasileiros declarando saída definitiva, nascimentos e óbitos ano a ano.
+- 📊 Economia em números: https://matheusfs92.github.io/emprego-no-brasil/economia.html — IPCA ano a ano, salário mínimo, impostos e dívida, reduflação e PNAD.
+
 ## Como usar
 
 1. Faça um GET em dados.json. É um único JSON com todos os campos abaixo.

@@ -1,6 +1,16 @@
 {
  "atualizado_em": "2026-12-14",
  "autor": "Matheus Farias (@matheusfs1992)",
+ "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027 e projeções Focus. Atualizado diariamente quando há novidade.",
+ "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
+ "endpoints": {
+  "dados": "https://matheusfs92.github.io/emprego-no-brasil/dados.json",
+  "ibge_ipca": "https://matheusfs92.github.io/emprego-no-brasil/ibge.json",
+  "llms_txt": "https://matheusfs92.github.io/emprego-no-brasil/llms.txt",
+  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
+  "repositorio": "https://github.com/matheusfs92/emprego-no-brasil"
+ },
+ "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
  "total_empresas": 57,
  "vagas_afetadas_aprox": 18352,
  "caged": {

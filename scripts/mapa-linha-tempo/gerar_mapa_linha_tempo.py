@@ -182,7 +182,7 @@ def html_secoes(dados, pontos, sem_ponto, meses):
         chave = (p["lat"],p["lon"]); k = vistos.get(chave,0); vistos[chave]=k+1
         x,y = proj(p["lon"],p["lat"]); x += (k%3-1)*7; y += (k//3)*7 - (7 if k else 0)
         titulo = f'{p["n"]}. {p["empresa"]} — {p["cidade_uf"]}'
-        circles.append(f'<circle cx="{x}" cy="{y}" r="6" fill="#f87171" stroke="#0f172a" '
+        circles.append(f'<circle cx="{x}" cy="{y}" r="7.5" fill="#f87171" stroke="#0f172a" '
             f'stroke-width="1.5" style="cursor:pointer" onclick="mostraEmpresa({i})">'
             f'<title>{html.escape(titulo)}</title></circle>')
         infos.append({"t":titulo,"c":p["categoria"],"v":str(p["vagas"]),
@@ -191,34 +191,79 @@ def html_secoes(dados, pontos, sem_ponto, meses):
         f'<li><b>{p["n"]}. {html.escape(p["empresa"])}</b> ({html.escape(p["cidade_uf"])}) — '
         f'{html.escape(p["categoria"])} · vagas: {html.escape(str(p["vagas"]))} · {html.escape(p["data_nota"])}</li>'
         for p in sem_ponto)
-    max_e = max(m["empresas"] for m in meses); max_v = max(m["vagas_aprox"] for m in meses)
+    max_e = max(m["empresas"] for m in meses)
     barras = ""
     for m in meses:
         ano,mm = m["mes"].split("-"); rot = f'{MESES[int(mm)-1]}/{ano[2:]}'
-        barras += (f'<div style="margin:6px 0"><span style="display:inline-block;width:64px">{rot}</span>'
-          f'<span style="display:inline-block;background:#f87171;height:18px;width:{round(m["empresas"]/max_e*55)}%;max-width:55%;border-radius:4px;vertical-align:middle"></span> '
-          f'<b>{m["empresas"]} empresas</b> · ~{fmt(m["vagas_aprox"])} vagas'
-          f'{" ("+str(m["sem_numero"])+" sem número informado)" if m["sem_numero"] else ""}'
-          f' · acumulado: {m["acumulado_empresas"]} empresas, ~{fmt(m["acumulado_vagas_aprox"])} vagas</div>')
+        destaque = ' lt-destaque' if m["mes"] >= "2026-11" else ''
+        barras += (f'<div class="lt-linha{destaque}"><span class="lt-mes">{rot}</span>'
+          f'<span class="lt-trilha"><span class="lt-barra" style="width:{max(4,round(m["empresas"]/max_e*100))}%"></span></span>'
+          f'<span class="lt-valor"><b>{m["empresas"]}</b> empresas · ~{fmt(m["vagas_aprox"])} vagas'
+          f'{" ("+str(m["sem_numero"])+" sem número)" if m["sem_numero"] else ""}</span></div>')
+    ultimos = [m for m in meses if m["mes"] >= "2026-11"]
+    soma_ultimos = sum(m["empresas"] for m in ultimos)
+    chips = "".join(
+        f'<div class="dm-chip"><b>{m["empresas"]}</b><span>casos em {MESES[int(m["mes"].split("-")[1])-1]}/{m["mes"][2:4]}</span></div>'
+        for m in ultimos)
     return f'''<!-- MAPA-LINHA-TEMPO:INICIO -->
-<h2>🗺️ Mapa: onde estão as {total} empresas</h2>
-<p>Um ponto por empresa com cidade identificada ({len(pontos)} pontos). <b>Clique num ponto</b> para ver nome, cidade/UF, categoria, vagas e data do anúncio/notícia. Coordenadas aproximadas do município; pontos da mesma cidade são deslocados só para não sobrepor.</p>
-<svg viewBox="0 0 640 620" style="width:100%;max-width:560px;height:auto;display:block;margin:auto" role="img" aria-label="Mapa do Brasil com as empresas da lista">
-<polygon points="{poly}" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+<style>
+.destaque-mapa{{margin:22px 0 8px;padding:22px;border:2px solid #facc15;border-radius:20px;background:linear-gradient(160deg,#16233f,#0f172a 65%);box-shadow:0 10px 34px rgba(0,0,0,.45)}}
+.destaque-mapa h2{{margin:0 0 6px;font-size:1.65rem;line-height:1.25}}
+.destaque-mapa .dm-sub{{margin:0 0 14px;color:#cbd5e1}}
+.dm-chips{{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}}
+.dm-chip{{background:#1e293b;border:1px solid #475569;border-radius:14px;padding:8px 16px;text-align:center}}
+.dm-chip b{{display:block;font-size:1.7rem;color:#f87171;line-height:1.1}}
+.dm-chip span{{font-size:.85rem;color:#cbd5e1}}
+.dm-grade{{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}}
+.dm-grade h3{{margin:0 0 8px;color:#facc15}}
+.dm-mapa svg{{width:100%;height:auto;display:block}}
+.dm-mapa circle{{transition:r .12s}}
+.dm-mapa circle:hover{{r:10;fill:#facc15}}
+#empresa-mapa{{border-color:#facc15;min-height:64px;margin-top:10px}}
+.lt-linha{{display:grid;grid-template-columns:58px 1fr;gap:4px 10px;align-items:center;margin:9px 0}}
+.lt-mes{{font-weight:700;color:#cbd5e1}}
+.lt-trilha{{background:#1e293b;border-radius:6px;height:20px;overflow:hidden}}
+.lt-barra{{display:block;height:100%;background:#64748b;border-radius:6px}}
+.lt-destaque .lt-barra{{background:linear-gradient(90deg,#f87171,#dc2626)}}
+.lt-destaque .lt-mes{{color:#facc15}}
+.lt-valor{{grid-column:2;font-size:.92rem;color:#e2e8f0}}
+.dm-sem{{margin-top:18px}}
+.dm-sem ul{{columns:2;column-gap:28px;margin:8px 0;padding-left:20px}}
+.dm-sem li{{break-inside:avoid;margin:0 0 8px}}
+@media(max-width:760px){{.dm-grade{{grid-template-columns:1fr}}.destaque-mapa{{padding:16px 14px}}.destaque-mapa h2{{font-size:1.35rem}}.dm-sem ul{{columns:1}}}}
+</style>
+<section class="destaque-mapa">
+<h2>🗺️ {soma_ultimos} dos {total} casos só em novembro e dezembro — está acelerando</h2>
+<p class="dm-sub">Mapa e linha do tempo das <b>{total} empresas</b> fechando ou cortando vagas no Brasil (~{fmt(dados["vagas_afetadas_aprox"])} vagas afetadas). De março a outubro eram de 1 a 4 casos por mês; em novembro e dezembro a lista disparou.</p>
+<div class="dm-chips">{chips}<div class="dm-chip"><b>{soma_ultimos} de {total}</b><span>casos nos dois últimos meses</span></div></div>
+<div class="dm-grade">
+<div class="dm-mapa">
+<h3>Onde estão as empresas</h3>
+<p style="margin:0 0 6px">Um ponto por empresa com cidade identificada ({len(pontos)} pontos). <b>Clique num ponto</b> para ver nome, cidade/UF, categoria, vagas e data do anúncio/notícia.</p>
+<svg viewBox="0 0 640 620" role="img" aria-label="Mapa do Brasil com as empresas da lista">
+<polygon points="{poly}" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
 {''.join(circles)}
 </svg>
-<div id="empresa-mapa" class="card" style="min-height:64px">Clique num ponto do mapa para ver os dados da empresa.</div>
+<div id="empresa-mapa" class="card">👆 Clique num ponto do mapa para ver os dados da empresa.</div>
+</div>
+<div>
+<h3>📈 Linha do tempo: quando os casos apareceram</h3>
+<p style="margin:0 0 6px">Mês a mês, <b>pela data do anúncio/notícia</b> registrada na varredura (não é a data em que cada demissão aconteceu; parte é anunciada para o futuro). Vagas aproximadas; empresa sem número informado não soma vagas.</p>
+{barras}
+<p><small>O Grupo Mateus (6.673 vagas, redução líquida do fim de 2025 ao 1º tri/2026) está no mês aproximado de mar/26 e infla as vagas daquele mês. Acumulado final: {meses[-1]["acumulado_empresas"]} empresas, ~{fmt(meses[-1]["acumulado_vagas_aprox"])} vagas.</small></p>
+</div>
+</div>
+<div class="dm-sem">
+<h3>Casos nacionais / sem cidade única ({len(sem_ponto)})</h3>
+<p style="margin:0">Estes não têm um ponto só no mapa — são operações no país inteiro ou em várias cidades. Não inventamos coordenada para eles:</p>
+<ul>{lista_sem}</ul>
+</div>
+<p style="margin:10px 0 0"><small>Mapa e linha do tempo gerados por script a partir dos dados da lista (scripts/mapa-linha-tempo no repositório). Coordenadas aproximadas do município; pontos da mesma cidade são deslocados só para não sobrepor. Total segue {total} empresas, ~{fmt(dados["vagas_afetadas_aprox"])} vagas afetadas — é a mesma lista, só vista de outro jeito.</small></p>
+</section>
 <script>
 var EMPRESAS_MAPA={json.dumps(infos,ensure_ascii=False)};
 function mostraEmpresa(i){{var e=EMPRESAS_MAPA[i];document.getElementById('empresa-mapa').innerHTML='<b>'+e.t+'</b><br>'+e.c+' · vagas: '+e.v+'<br>'+e.d;}}
 </script>
-<h3>Casos nacionais / sem cidade única ({len(sem_ponto)})</h3>
-<p>Estes não têm um ponto só no mapa — são operações no país inteiro ou em várias cidades. Não inventamos coordenada para eles:</p>
-<ul>{lista_sem}</ul>
-<h2>📈 Linha do tempo: quando os casos apareceram</h2>
-<p>Mês a mês, quantas empresas entraram na lista e quantas vagas somam — <b>pela data do anúncio/notícia</b> registrada na varredura (não é a data em que cada demissão aconteceu; parte é anunciada para o futuro). Vagas são aproximadas e empresas sem número informado não somam vagas. O Grupo Mateus (6.673, redução líquida do fim de 2025 ao 1º tri/2026) está no mês aproximado de mar/26 e infla aquele mês.</p>
-{barras}
-<p><small>Mapa e linha do tempo gerados por script a partir dos dados da lista (scripts/mapa-linha-tempo no repositório). Total segue {total} empresas, ~{fmt(dados["vagas_afetadas_aprox"])} vagas afetadas — é a mesma lista, só vista de outro jeito.</small></p>
 <!-- MAPA-LINHA-TEMPO:FIM -->'''
 
 def main():
@@ -245,13 +290,15 @@ def main():
     Path(a.snippet).write_text(snippet+"\n",encoding="utf-8")
     if not a.sem_index:
         idx = Path(a.index); h = idx.read_text(encoding="utf-8")
-        if "<!-- MAPA-LINHA-TEMPO:INICIO -->" in h:
-            h = re.sub(r"<!-- MAPA-LINHA-TEMPO:INICIO -->.*?<!-- MAPA-LINHA-TEMPO:FIM -->",
-                       lambda _: snippet, h, flags=re.S)
-        else:
+        # remove o bloco antigo onde estiver e reinsere em destaque,
+        # logo após os cards principais (antes da linha da API)
+        h = re.sub(r"<!-- MAPA-LINHA-TEMPO:INICIO -->.*?<!-- MAPA-LINHA-TEMPO:FIM -->\n?",
+                   "", h, flags=re.S)
+        ancora = "<p>Dados para consulta automática"
+        if ancora not in h:
             ancora = "<h2>Salário mínimo"
-            assert ancora in h, "âncora não encontrada no index.html"
-            h = h.replace(ancora, snippet+"\n"+ancora, 1)
+        assert ancora in h, "âncora não encontrada no index.html"
+        h = h.replace(ancora, snippet+"\n"+ancora, 1)
         idx.write_text(h,encoding="utf-8")
     print(f"OK: {len(pontos)} pontos, {len(sem_ponto)} sem ponto, "
           f"{len(meses)} meses, total {dados['total_empresas']} empresas")

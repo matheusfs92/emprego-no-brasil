@@ -61,3 +61,21 @@ Como as redes são cobertas hoje, de forma legítima:
 - O vigia de hora em hora cobre os jornais (Google News), que é onde
   fechamento de empresa e de comércio tradicional costuma sair com
   fonte verificável.
+
+## Melhoria contínua (regra de 15/12/2026)
+
+Matheus autorizou ir atualizando e melhorando o vigia sempre que ele deixar
+passar um caso que a varredura com IA pegou. Cada caso perdido vira ajuste de
+consulta/filtro, com teste antes de valer.
+
+- 15/12/2026: o vigia não pegou R2 Injetados (Nazaré/BA), Nomad (fintech) e
+  Grupo COT (Salvador/BA). Ajustes: 5 consultas novas ("demite funcionários",
+  "anuncia demissões", layoff/demite em fintech/startup, "decreta falência"
+  em hospital/clínicas/empresa, demissões com manifestação de sindicato no
+  interior) e contexto ampliado (hospital, clínicas, fintech, startup,
+  empregados, colaboradores etc.). Teste ao vivo: Nomad e Grupo COT passaram a
+  ser coletados (já estavam na lista, classe "conhecido"); ruído não subiu
+  (995 itens, só 2 "novos" sem nome, os mesmos de antes). Limite honesto: a
+  R2 saiu em portal regional (Blog do Valente) que o Google News não indexa —
+  nem busca direta pelo nome retorna; esse padrão continua dependendo da
+  varredura diária com IA.

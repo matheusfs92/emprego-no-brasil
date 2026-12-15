@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Vigia de empresas fechando/cortando vagas no Brasil (sem IA, sem login).
+
+Busca RSS público do Google News, filtra por palavras-chave, compara com a
+lista conhecida (dados.json) e com o estado de itens já vistos, e só sinaliza
+itens NOVOS relevantes. Feito para rodar como hook: o wrapper bash lê a última
+linha JSON deste script e decide silent/wake.
+
+Uso:
+  vigia.py --test    # mostra classificação de tudo que pegou hoje, sem gravar estado
+  vigia.py           # modo hook: grava estado; primeira execução só semeia (baseline)
+  vigia.py --dry-run # modo hook sem gravar estado (dry_run do hook não consome detecção)
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import unicodedata
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+HOME = os.path.expanduser("~")
+DADOS = os.path.join(HOME, "workspace/site-emprego/dados.json")
+STATE = os.path.join(HOME, "hooks/state/vigia-empresas-state.json")
+LOG = os.path.join(HOME, "workspace/vigia-empresas/vigia.log")
+
+QUERIES = [
+    '"fechamento de fábrica" Brasil',
+    '"fecha fábrica" demite trabalhadores Brasil',
+    '"encerramento de atividades" empresa trabalhadores Brasil',
+    '"demissão em massa" empresa Brasil',
+    '"demissões" fábrica trabalhadores sindicato Brasil',
+    '"PDV" "demissão voluntária" fábrica Brasil',
+    '"falência decretada" empresa funcionários Brasil',
+    '"paralisação da produção" fábrica demissões Brasil',
+    # monitoramento: ainda fora da lista, entram se confirmarem corte/fechamento
+    'Marcopolo OR Bograntex OR "Engenharia do Corpo" OR AgroGalaxy demissões fechamento',
+]
+
+# Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
+# "Estabelecimentos que fecharam" no final da página. Nunca entram na
+# contagem das empresas principais nem nas vagas.
+ESTAB_QUERIES = [
+    '"fecha as portas" restaurante OR café OR pizzaria OR padaria Brasil',
+    '"encerra atividades" loja OR restaurante OR café "anos de história" Brasil',
+    '"anuncia fechamento" cafeteria OR restaurante OR loja tradicional Brasil',
+    '"último dia" "fecha as portas" comércio Brasil',
+    '"despedida" "fecha as portas" loja OR restaurante Brasil',
+    '"fechamento" "loja tradicional" comércio cidade Brasil',
+]
+
+# Empresas em monitoramento (fora das 57): novidade confirmada aqui DEVE acordar.
+MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
+              "agrogalaxy", "grupo dolly", "tv cultura"]
+
+STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",
+          "demite", "demissoes", "demissao em massa", "desligamentos",
+          "layoff", "lay-off", "pdv", "falencia", "paralisacao",
+          "suspende a producao", "suspensao de contratos", "corte de vagas",
+          "corta vagas", "reducao de quadro", "fechou"]
+CONTEXT = ["fabrica", "trabalhadores", "funcionarios", "empresa", "unidade",
+           "lojas", "empregos", "vagas", "industria", "planta"]
+# Ruído conhecido: esporte, política (pedido de demissão), vagas abertas etc.
+EXCLUDE = ["tecnico", "treinador", "jogador", "futebol", "clube", "selecao",
+           "pede demissao", "pediu demissao", "entrega o cargo", "ministro",
+           "secretario", "concurso", "vagas de emprego", "esta contratando",
+           "abre vagas", "inaugura", "novo investimento", "vai investir",
+           "bbb", "novela", "reality", "e fake", "e falso", "checamos",
+           "fact-check", "boato"]
+# Fechamento fora do Brasil não entra (padrão Casa Americana/Stellantis/Danone).
+FOREIGN = ["na alemanha", "nos estados unidos", "na argentina", "no paraguai",
+           "na china", "no mexico", "no canada", "na europa", "em portugal",
+           "na espanha", "no japao", "na coreia", "america do norte"]
+
+
+STRONG_ESTAB = ["fecha as portas", "fechar as portas", "fechou as portas",
+                "encerra atividades", "encerramento", "anuncia fechamento",
+                "fechamento", "ultimo dia", "despedida", "encerra",
+                "fecha", "fechou"]
+CONTEXT_ESTAB = ["restaurante", "cafe", "cafeteria", "pizzaria", "padaria",
+                 "sorveteria", "lanchonete", "barbearia", "livraria",
+                 "papelaria", "loja", "comercio", "mercado", "bar ",
+                 "anos de historia", "tradicional", "bike shop"]
+# "fecha" em manchete de finanças/esporte/acordo não é estabelecimento.
+EXCLUDE_ESTAB = ["fecha acordo", "fecha contrato", "fecha parceria",
+                 "fecha negocio", "fecha patrocinio", "no vermelho",
+                 "bolsa fecha", "dolar fecha", "mercado fecha",
+                 "fecha a semana", "fecha a rodada", "fecha etapa",
+                 "fecha com vitoria", "fecha com derrota", "fecha o ano",
+                 "fecha o mes", "fecha trimestre", "fecha semestre",
+                 "fecha 20", "fecha em alta", "fecha em baixa",
+                 "fecha aquisicao", "fecha compra", "fecha venda"]
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", s.lower()).strip()
+
+
+def known_names():
+    """Nomes (normalizados) das empresas já na lista, de dados.json."""
+    names = []
+    try:
+        with open(DADOS, encoding="utf-8") as f:
+            data = json.load(f)
+        for e in data.get("empresas", []):
+            raw = e.get("empresa", "")
+            for part in re.split(r"[/()]", raw):
+                p = norm(part)
+                # nomes genéricos/curtos demais geram falso positivo (Inter, Record...)
+                if len(p) >= 4 and p not in ("inter", "record", "globo", "sbt"):
+                    names.append(p)
+        # aliases curtos mas inequívocos
+        names += ["sbt", "tv globo", "jornal extra", "abb"]
+    except Exception as exc:  # sem lista, vigia ainda funciona, só sinaliza mais
+        print(f"aviso: não li {DADOS}: {exc}", file=sys.stderr)
+    return sorted(set(names))
+
+
+ESTAB_CONHECIDOS = ["Oni Coffee House", "Preta Cat Café",
+                   "Turnes Bike Shop (Casa Turnes)", "Babylândia",
+                   "Do'Art Pizzaria"]
+
+
+def known_estab_names():
+    """Nomes dos estabelecimentos já na aba separada (dedupe do sinal)."""
+    raw_names = []
+    try:
+        with open(DADOS, encoding="utf-8") as f:
+            data = json.load(f)
+        for c in data.get("estabelecimentos_fechados", {}).get("casos", []):
+            raw_names.append(c.get("nome", ""))
+    except Exception:
+        pass
+    if not raw_names:
+        raw_names = ESTAB_CONHECIDOS
+    names = []
+    for raw in raw_names:
+        for part in re.split(r"[/()]", raw):
+            p = norm(part)
+            if len(p) >= 4:
+                names.append(p)
+    return sorted(set(names))
+
+
+def fetch(query):
+    url = ("https://news.google.com/rss/search?q=" +
+           urllib.parse.quote(query) + "&hl=pt-BR&gl=BR&ceid=BR:pt-419")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 vigia-empresas"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        root = ET.fromstring(resp.read())
+    items = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        pub = it.findtext("pubDate") or ""
+        source = ""
+        src = it.find("source")
+        if src is not None:
+            source = (src.text or "").strip()
+        try:
+            when = parsedate_to_datetime(pub)
+        except Exception:
+            when = None
+        items.append({"title": title, "link": link, "source": source,
+                      "published": when.isoformat() if when else None,
+                      "query": query})
+    return items
+
+
+def classify(item, known, known_estab=()):
+    """Retorna (classe, motivo): novo | estabelecimento | monitoramento |
+    conhecido | ruido | estrangeiro | antigo"""
+    t = norm(item["title"])
+    # título do Google News vem "Manchete - Veículo"; o veículo não deve filtrar
+    head = t.rsplit(" - ", 1)[0] if " - " in t else t
+    if any(x in head for x in EXCLUDE):
+        return "ruido", "termo excluído"
+    if item.get("kind") == "estabelecimento":
+        if any(x in head for x in EXCLUDE_ESTAB):
+            return "ruido", "fecha de finanças/acordo, não estabelecimento"
+        for name in known_estab:
+            if re.search(r"\b" + re.escape(name) + r"\b", head):
+                return "conhecido", f"já está na aba de estabelecimentos: {name}"
+        for name in known:
+            if re.search(r"\b" + re.escape(name) + r"\b", head):
+                return "conhecido", f"já está na lista principal: {name}"
+        if not any(x in head for x in STRONG_ESTAB):
+            return "ruido", "sem palavra de fechamento (estabelecimento)"
+        if not any(x in head for x in CONTEXT_ESTAB):
+            return "ruido", "sem contexto de comércio (estabelecimento)"
+        if any(x in head for x in FOREIGN) and "brasil" not in head:
+            return "estrangeiro", "fechamento fora do Brasil"
+        return "estabelecimento", ("comércio pequeno fechando: vai para a aba "
+                                    "separada, fora da contagem principal")
+    if not any(x in head for x in STRONG):
+        return "ruido", "sem palavra-chave forte"
+    if not any(x in head for x in CONTEXT):
+        return "ruido", "sem contexto de empresa/emprego"
+    if any(x in head for x in FOREIGN) and "brasil" not in head:
+        return "estrangeiro", "fechamento fora do Brasil"
+    for name in MONITORING:
+        if name in head:
+            return "monitoramento", f"empresa em monitoramento: {name}"
+    for name in known:
+        if re.search(r"\b" + re.escape(name) + r"\b", head):
+            return "conhecido", f"já está na lista: {name}"
+    return "novo", "palavra-chave forte + contexto, empresa fora da lista"
+
+
+def item_id(item):
+    head = norm(item["title"]).rsplit(" - ", 1)[0]
+    return hashlib.sha256(head.encode()).hexdigest()[:16]
+
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def save_state(state):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    tmp = STATE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, STATE)
+
+
+def collect():
+    import time
+    seen, items, errors = set(), [], []
+    all_queries = [(q, "empresa") for q in QUERIES] + \
+                  [(q, "estabelecimento") for q in ESTAB_QUERIES]
+    for i, (q, kind) in enumerate(all_queries):
+        if i:
+            time.sleep(2)  # Google News limita rajada (HTTP 429)
+        try:
+            try:
+                fetched = fetch(q)
+            except Exception:
+                time.sleep(6)
+                fetched = fetch(q)  # uma retentativa
+            for it in fetched:
+                iid = item_id(it)
+                if iid not in seen:
+                    seen.add(iid)
+                    it["id"] = iid
+                    it["kind"] = kind
+                    items.append(it)
+        except Exception as exc:
+            errors.append(f"{q}: {exc}")
+    return items, errors
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--test", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    known = known_names()
+    known_estab = known_estab_names()
+    items, errors = collect()
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=72)
+
+    classified = []
+    for it in items:
+        cls, why = classify(it, known, known_estab)
+        recent = True
+        if it["published"]:
+            recent = datetime.fromisoformat(it["published"]) >= cutoff
+        if cls in ("novo", "monitoramento", "estabelecimento") and not recent:
+            cls, why = "antigo", "publicado há mais de 72h"
+        classified.append({**it, "class": cls, "why": why})
+
+    counts = {}
+    for c in classified:
+        counts[c["class"]] = counts.get(c["class"], 0) + 1
+
+    if args.test:
+        for cls in ("novo", "estabelecimento", "monitoramento", "conhecido"):
+            print(f"\n== {cls.upper()} ({counts.get(cls, 0)}) ==")
+            for c in classified:
+                if c["class"] == cls:
+                    print(f"- [{c['published']}] {c['title']}  ({c['why']})")
+        print(f"\nTotal coletado: {len(classified)} | por classe: {counts}")
+        if errors:
+            print("Erros de coleta:", errors)
+        return
+
+    state = load_state()
+    first_run = state is None
+    seen_ids = set(state.get("seen", [])) if state else set()
+
+    fresh = [c for c in classified
+             if c["class"] in ("novo", "monitoramento", "estabelecimento")
+             and c["id"] not in seen_ids]
+
+    # Baseline: primeira execução só semeia o estado, sem acordar ninguém
+    # (o teste manual já mostrou o que havia hoje).
+    wake = bool(fresh) and not first_run
+
+    if not args.dry_run:
+        new_seen = seen_ids | {c["id"] for c in classified}
+        # mantém o estado enxuto: últimos 3000 ids
+        save_state({"seen": sorted(new_seen)[-3000:],
+                    "updated_at": now.isoformat(),
+                    "known_companies": len(known)})
+        try:
+            with open(LOG, "a", encoding="utf-8") as f:
+                f.write(f"{now.isoformat()} counts={counts} fresh={len(fresh)} "
+                        f"first_run={first_run} errors={errors}\n")
+                for c in fresh:
+                    f.write(f"  SINAL [{c['class']}] {c['title']} {c['link']}\n")
+        except Exception:
+            pass
+
+    payload = {
+        "wake": wake,
+        "first_run_baseline": first_run,
+        "counts": counts,
+        "errors": errors,
+        "items": [{k: c[k] for k in ("title", "link", "source", "published", "class", "why")}
+                  for c in fresh[:10]],
+    }
+    print(json.dumps(payload, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

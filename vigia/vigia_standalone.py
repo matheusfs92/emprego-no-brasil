@@ -34,6 +34,12 @@ QUERIES = [
     '"PDV" "demissão voluntária" fábrica Brasil',
     '"falência decretada" empresa funcionários Brasil',
     '"paralisação da produção" fábrica demissões Brasil',
+    # 15/12/2026: padrões que escaparam (R2, Nomad, Grupo COT)
+    '"demite funcionários" empresa Brasil',
+    '"anuncia demissões" funcionários empresa Brasil',
+    '"layoff" OR "demite" fintech OR startup funcionários Brasil',
+    '"decreta falência" OR "falência decretada" hospital OR clínicas OR empresa Brasil',
+    '"demissões" funcionários fábrica manifestação sindicato interior Brasil',
     # monitoramento: ainda fora da lista, entram se confirmarem corte/fechamento
     'Marcopolo OR Bograntex OR "Engenharia do Corpo" OR AgroGalaxy demissões fechamento',
 ]
@@ -50,17 +56,25 @@ ESTAB_QUERIES = [
     '"fechamento" "loja tradicional" comércio cidade Brasil',
 ]
 
-# Empresas em monitoramento (fora das 57): novidade confirmada aqui DEVE acordar.
+# Empresas em monitoramento (fora das 60): novidade confirmada aqui DEVE acordar.
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura"]
 
 STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",
-          "demite", "demissoes", "demissao em massa", "desligamentos",
-          "layoff", "lay-off", "pdv", "falencia", "paralisacao",
-          "suspende a producao", "suspensao de contratos", "corte de vagas",
-          "corta vagas", "reducao de quadro", "fechou"]
+          "demite", "demissoes", "demissao em massa", "demissao coletiva",
+          "demitidos", "desligamentos", "layoff", "lay-off", "pdv",
+          "falencia", "paralisacao", "suspende a producao",
+          "suspensao de contratos", "corte de vagas", "corta vagas",
+          "corta funcionarios", "reducao de quadro", "reduz quadro",
+          "desliga funcionarios", "fecha unidade", "encerra operacoes",
+          "fechou"]
+# 15/12/2026: hospital/clínicas/fintech entraram (Grupo COT e Nomad escaparam
+# por falta de contexto); empregados/colaboradores são sinônimos comuns.
 CONTEXT = ["fabrica", "trabalhadores", "funcionarios", "empresa", "unidade",
-           "lojas", "empregos", "vagas", "industria", "planta"]
+           "lojas", "empregos", "vagas", "industria", "planta", "hospital",
+           "clinicas", "fintech", "startup", "banco", "varejo",
+           "supermercado", "empregados", "colaboradores", "quadro",
+           "transportadora", "universidade"]
 # Ruído conhecido: esporte, política (pedido de demissão), vagas abertas etc.
 EXCLUDE = ["tecnico", "treinador", "jogador", "futebol", "clube", "selecao",
            "pede demissao", "pediu demissao", "entrega o cargo", "ministro",
@@ -99,7 +113,7 @@ def norm(s):
     return re.sub(r"\s+", " ", s.lower()).strip()
 
 
-EMPRESAS_CONHECIDAS = ['Grupo Bimbo', 'ABB', 'Toyota', 'Kohler', 'Isover', 'Adama', 'Medabil', 'Parker Hannifin', 'Sasazaki', 'Morita Motors', 'Gerdau', 'Cisam', 'JMN Mineração', 'Cabo Verde Mineração', 'Vetorial', 'Nutrien Brasil', 'Yaskawa', 'Mangels', 'Globo / Jornal Extra', 'Grupo Mateus', 'Casas Bahia', 'Banco BV', 'Inter', 'Itaú', 'Fernanda Yamamoto', 'SBT', 'TV Gazeta', 'Lunelli', 'Grupo Cativa', 'Super Barão', 'Metalgráfica Iguaçu / CSN', 'Karsten', 'Haribo', 'Häagen-Dazs / General Mills', 'Mosaic', 'Lavoro Agro Holding', 'Âncora Consórcios', 'Primo Tedesco', 'Pérola Supermercados', 'Cerâmica Incefra', 'Calçados Tabita', 'Móveis Três Irmãos', 'Fredini Alimentos (Grupo Fictor)', 'BrasPine', 'Clicksign', 'Sankhya', 'Record', 'Nubank', 'Galapagos Capital', 'Correio Braziliense', '+Energia', 'J. Jacometi', 'Calçados Q-Sonho', 'Hélios Coletivos e Cargas', 'Maré Mansa', 'Inonibrás', 'Rotavi Industrial']
+EMPRESAS_CONHECIDAS = ['Grupo Bimbo', 'ABB', 'Toyota', 'Kohler', 'Isover', 'Adama', 'Medabil', 'Parker Hannifin', 'Sasazaki', 'Morita Motors', 'Gerdau', 'Cisam', 'JMN Mineração', 'Cabo Verde Mineração', 'Vetorial', 'Nutrien Brasil', 'Yaskawa', 'Mangels', 'Globo / Jornal Extra', 'Grupo Mateus', 'Casas Bahia', 'Banco BV', 'Inter', 'Itaú', 'Fernanda Yamamoto', 'SBT', 'TV Gazeta', 'Lunelli', 'Grupo Cativa', 'Super Barão', 'Metalgráfica Iguaçu / CSN', 'Karsten', 'Haribo', 'Häagen-Dazs / General Mills', 'Mosaic', 'Lavoro Agro Holding', 'Âncora Consórcios', 'Primo Tedesco', 'Pérola Supermercados', 'Cerâmica Incefra', 'Calçados Tabita', 'Móveis Três Irmãos', 'Fredini Alimentos (Grupo Fictor)', 'BrasPine', 'Clicksign', 'Sankhya', 'Record', 'Nubank', 'Galapagos Capital', 'Correio Braziliense', '+Energia', 'J. Jacometi', 'Calçados Q-Sonho', 'Hélios Coletivos e Cargas', 'Maré Mansa', 'Inonibrás', 'Rotavi Industrial', 'R2 Injetados Nordeste (RDois)', 'Nomad', 'Grupo COT / Hospital COT']
 
 def known_names():
     """Nomes (normalizados) das empresas já na lista, de dados.json."""
@@ -129,7 +143,7 @@ def known_names():
 
 ESTAB_CONHECIDOS = ["Oni Coffee House", "Preta Cat Café",
                    "Turnes Bike Shop (Casa Turnes)", "Babylândia",
-                   "Do'Art Pizzaria"]
+                   "Do'Art Pizzaria", "Seu Miyagi Sushi Lounge"]
 
 
 def known_estab_names():

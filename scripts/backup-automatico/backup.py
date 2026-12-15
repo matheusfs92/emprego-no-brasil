@@ -73,7 +73,9 @@ def coletar():
     # Site Emprego no Brasil: dados e fontes
     add(WORKSPACE / "site-emprego/dados.json", "site-emprego/dados.json")
     add_glob("site-emprego", "*.md", "site-emprego")
-    for nome in ("index.html", "llms.txt", "README.md", "atualizar_ibge.py"):
+    # Site dividido (15/12/2026): principal + páginas temáticas .html
+    add_glob("site-emprego/github", "*.html", "site-emprego/github")
+    for nome in ("llms.txt", "README.md", "atualizar_ibge.py"):
         add(WORKSPACE / f"site-emprego/github/{nome}", f"site-emprego/github/{nome}")
 
     # Lista de empresas e posts da varredura
@@ -144,7 +146,7 @@ def manifesto(data, enviados, recusados):
         "",
         "## O que entra",
         "",
-        "- `site-emprego/` — dados.json e fontes do site (index.html, llms.txt, atualizar_ibge.py)",
+        "- `site-emprego/` — dados.json e fontes do site (index.html + páginas temáticas .html, llms.txt, atualizar_ibge.py)",
         "- `listas-empresas/` — lista de empresas da varredura (empresas.md) e posts",
         "- `scripts-imagens-videos/` — scripts make_*.py que geram imagens e videos",
         "- `vigia-empresas/` e `continuidade-emprego/` — scripts e instrucoes de continuidade",
@@ -236,6 +238,7 @@ def main():
     print("\nVerificacao ao vivo (raw.githubusercontent.com):")
     verificacao = {}
     for rel in ("site-emprego/dados.json", "site-emprego/github/index.html",
+                "site-emprego/github/estabelecimentos.html",
                 "listas-empresas/empresas.md", "MANIFESTO.md"):
         codigo, _ = http_status(f"{RAW_BASE}/{pasta}/{rel}?v={args.data.replace('-', '')}")
         verificacao[rel] = codigo

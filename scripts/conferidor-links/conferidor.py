@@ -18,6 +18,15 @@ quebrado novo em relação ao último estado registrado — se o mesmo
 link continuar quebrado no dia seguinte, fica em silêncio para não
 ficar repetindo o aviso.
 
+Também confere se o vídeo do YouTube linkado/embutido no site de
+emprego é o vídeo MAIS RECENTE do canal "Matheus F" (@matheus4424),
+pelo RSS público do canal (sem login). Link vivo mas velho também é
+problema: se o site apontar para vídeo mais antigo que o último do
+canal (ou não tiver vídeo nenhum), sinaliza wake=true uma vez para o
+agente corrigir (trocar link/thumbnail/cache-bust, verificar ao vivo)
+e avisar o Matheus. Atualizado ou inconclusivo (falha de rede/RSS):
+silêncio.
+
 Saída: uma linha JSON no stdout (para o hook) ou resumo com --humano.
 Estado e log em arquivo (--state/--log; padrão: ao lado do script).
 Com --dry-run não grava estado (não consome a detecção).
@@ -39,6 +48,12 @@ SITES = [
     {"nome": "memorial", "url": "https://matheusfs92.github.io/memorial-neiva/"},
 ]
 HOST_INTERNO = "matheusfs92.github.io"
+# Canal do Matheus no YouTube: o vídeo do site de emprego tem que ser
+# sempre o mais recente dele. channel_id tirado da página pública do
+# canal (@matheus4424) em 15/12/2026; o RSS é público, sem login.
+CANAL_YOUTUBE = {"nome": "Matheus F", "handle": "@matheus4424",
+                 "channel_id": "UCt3vh7PRPcTl9EDextPJZVw"}
+SITE_VIDEO = "https://matheusfs92.github.io/emprego-no-brasil/"
 UA = "conferidor-links-matheus/1.0 (+https://matheusfs92.github.io/emprego-no-brasil/)"
 MAX_PAGINAS_POR_SITE = 12
 IGNORAR_ESQUEMAS = ("mailto:", "tel:", "javascript:", "data:", "blob:", "sms:")
@@ -119,6 +134,83 @@ def baixar_pagina(url, timeout):
         bruto = r.read(5_000_000)
         charset = r.headers.get_content_charset() or "utf-8"
     return bruto.decode(charset, errors="replace")
+
+
+RE_VIDEO_YOUTUBE = re.compile(
+    r"(?:youtu\.be/|youtube\.com/(?:watch\?[^\"'\s<>]*[?&]v=|watch\?v=|embed/|shorts/|live/))"
+    r"([A-Za-z0-9_-]{11})"
+)
+
+
+def ultimo_video_canal(timeout):
+    """Vídeo mais recente do canal pelo RSS público. Retorna dict ou levanta."""
+    import xml.etree.ElementTree as ET
+    url = ("https://www.youtube.com/feeds/videos.xml?channel_id="
+           + CANAL_YOUTUBE["channel_id"])
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        bruto = r.read(2_000_000)
+    raiz = ET.fromstring(bruto)
+    ns = {"atom": "http://www.w3.org/2005/Atom",
+          "yt": "http://www.youtube.com/xml/schemas/2015"}
+    videos = []
+    for entrada in raiz.findall("atom:entry", ns):
+        vid = entrada.findtext("yt:videoId", default="", namespaces=ns).strip()
+        if not vid:
+            continue
+        videos.append({
+            "id": vid,
+            "titulo": entrada.findtext("atom:title", default="",
+                                       namespaces=ns).strip(),
+            "publicado_em": entrada.findtext("atom:published", default="",
+                                             namespaces=ns).strip(),
+            "url": f"https://youtu.be/{vid}",
+        })
+    if not videos:
+        raise ValueError("RSS do canal sem vídeos")
+    # O RSS já vem do mais novo para o mais antigo; ordenar pela data
+    # (ISO 8601, comparável como texto) por segurança.
+    videos.sort(key=lambda v: v["publicado_em"], reverse=True)
+    return videos[0]
+
+
+def conferir_video_site(timeout):
+    """O vídeo do site de emprego é o mais recente do canal?
+
+    Retorna dict com status: atualizado | desatualizado | sem_video |
+    inconclusivo (falha ao baixar site ou RSS — não acorda ninguém).
+    """
+    resultado = {"site": SITE_VIDEO, "canal": CANAL_YOUTUBE["handle"]}
+    try:
+        html = baixar_pagina(SITE_VIDEO, timeout)
+    except Exception as e:
+        resultado.update(status="inconclusivo",
+                         detalhe=f"não baixou o site: {type(e).__name__}: {e}")
+        return resultado
+    ids_site = sorted(set(RE_VIDEO_YOUTUBE.findall(html)))
+    resultado["videos_no_site"] = [f"https://youtu.be/{i}" for i in ids_site]
+    try:
+        ultimo = ultimo_video_canal(timeout)
+    except Exception as e:
+        resultado.update(status="inconclusivo",
+                         detalhe=f"não leu o RSS do canal: {type(e).__name__}: {e}")
+        return resultado
+    resultado["ultimo_do_canal"] = ultimo
+    if ultimo["id"] in ids_site:
+        resultado["status"] = "atualizado"
+    elif not ids_site:
+        resultado["status"] = "sem_video"
+        resultado["detalhe"] = "nenhum vídeo do YouTube linkado/embutido no site"
+    else:
+        resultado["status"] = "desatualizado"
+        resultado["detalhe"] = ("site aponta para vídeo mais antigo que o "
+                                "último do canal")
+    if resultado["status"] in ("desatualizado", "sem_video"):
+        resultado["acao_sugerida"] = (
+            "trocar o vídeo do site pelo último do canal "
+            f"({ultimo['url']}), atualizar thumbnail e cache-bust, "
+            "verificar ao vivo e avisar o Matheus")
+    return resultado
 
 
 def eh_pagina_interna(url, prefixo):
@@ -275,14 +367,35 @@ def main():
 
     # Só acorda se houver quebrado interno NOVO vs. último estado.
     atuais = sorted({f'{i["url"]}|{i["status"]}' for i in quebrados_internos})
-    anteriores = []
+    estado_anterior = {}
     try:
         with open(args.state, encoding="utf-8") as f:
-            anteriores = json.load(f).get("quebrados_internos", [])
+            estado_anterior = json.load(f)
     except Exception:
         pass
+    anteriores = estado_anterior.get("quebrados_internos", [])
     novos = [a for a in atuais if a not in anteriores]
     wake = bool(novos) and not rede_fora
+
+    # Vídeo do site x último vídeo do canal: link vivo mas velho também
+    # acorda (uma vez por combinação site/canal, sem repetir o aviso).
+    video_site = conferir_video_site(args.timeout)
+    assinatura_video = None
+    if video_site["status"] in ("desatualizado", "sem_video"):
+        assinatura_video = "|".join(
+            [video_site["status"]]
+            + video_site.get("videos_no_site", [])
+            + [video_site["ultimo_do_canal"]["url"]])
+    assinatura_anterior = estado_anterior.get("video_desatualizado")
+    video_novo = (assinatura_video is not None
+                  and assinatura_video != assinatura_anterior)
+    if video_novo:
+        wake = True
+    # Inconclusivo não apaga a assinatura guardada (falha passageira de
+    # rede não pode rearmar o aviso nem esconder um problema real).
+    assinatura_guardar = (assinatura_anterior
+                          if video_site["status"] == "inconclusivo"
+                          else assinatura_video)
 
     resultado = {
         "quando": inicio,
@@ -301,6 +414,8 @@ def main():
         "erros_rede_internos": len(erros_internos),
         "inconclusivos": inconclusivos[:30],
         "total_inconclusivos": len(inconclusivos),
+        "video_site": video_site,
+        "video_desatualizado_novo": video_novo,
     }
 
     if not args.dry_run:
@@ -308,7 +423,9 @@ def main():
             os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
             tmp = args.state + ".tmp"
             with open(tmp, "w", encoding="utf-8") as f:
-                json.dump({"atualizado_em": inicio, "quebrados_internos": atuais}, f,
+                json.dump({"atualizado_em": inicio,
+                           "quebrados_internos": atuais,
+                           "video_desatualizado": assinatura_guardar}, f,
                           ensure_ascii=False, indent=1)
             os.replace(tmp, args.state)
         except Exception as e:
@@ -335,6 +452,13 @@ def main():
                   f"quebrados {c['quebrado']} | inconclusivos {c['inconclusivo']} | "
                   f"erro de rede {c['erro_rede']}")
         print(f"  total de links únicos testados: {total_testados}")
+        ultimo = video_site.get("ultimo_do_canal") or {}
+        print(f"  vídeo do site: {video_site['status']} "
+              f"(site: {', '.join(video_site.get('videos_no_site', [])) or 'nenhum'}; "
+              f"último do canal: {ultimo.get('url', '?')} "
+              f"\"{ultimo.get('titulo', '')}\")")
+        if video_site.get("detalhe"):
+            print(f"    {video_site['detalhe']}")
         for rotulo, lista in (("QUEBRADO INTERNO", quebrados_internos),
                               ("quebrado externo (só relatório)", quebrados_externos),
                               ("erro de rede", erros_rede),

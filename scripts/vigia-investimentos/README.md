@@ -33,3 +33,7 @@ python3 vigia_investimentos.py --state /caminho/estado.json
   vagas e data (número não confirmado = "não informado").
 - Pode trazer duplicatas com títulos diferentes e notícias antigas reindexadas.
 - Não agenda nada sozinho: quem chama (cron/hook) decide a frequência.
+
+## Estrutura dividida do site (15/12/2026)
+
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **quem-investiu.html (quem investiu) e promessas.html (arquivo de promessas)**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.

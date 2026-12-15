@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-15T10:58:46-03:00",
- "total": 70,
+ "atualizado_em": "2026-12-15T13:54:21-03:00",
+ "total": 71,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -497,6 +497,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Mangels",
+   "cidade_uf": "Três Corações/MG",
+   "tipo": "empresa",
+   "url_original": "https://correio-capital.com/2026/12/05/mangels-paralisa-producao-botijoes-disputa-tarifas/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T13:54:19-03:00",
+   "status": "arquivada",
+   "titulo": "Mangels paralisa produção de botijões e cobra tarifa maior - Correio Capital",
+   "copia": "copias/mangels-96b2f144.md",
+   "http": 200,
+   "detalhe": "3746 caracteres de texto extraídos.",
+   "url_final": "https://correio-capital.com/2026/12/05/mangels-paralisa-producao-botijoes-disputa-tarifas/"
+  },
+  {
    "empresa": "Maré Mansa (móveis/eletrodomésticos)",
    "cidade_uf": "Currais Novos/RN",
    "tipo": "empresa",
@@ -942,7 +956,7 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 21,
+  "arquivada": 22,
   "sem_url_registrada": 40,
   "bloqueada": 3,
   "erro": 2,

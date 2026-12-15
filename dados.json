@@ -1,962 +1,1777 @@
 {
-  "atualizado_em": "2026-12-15",
-  "autor": "Matheus Farias (@matheusfs1992)",
-  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
-  "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
-  "endpoints": {
-    "dados": "https://matheusfs92.github.io/emprego-no-brasil/dados.json",
-    "ibge_ipca": "https://matheusfs92.github.io/emprego-no-brasil/ibge.json",
-    "llms_txt": "https://matheusfs92.github.io/emprego-no-brasil/llms.txt",
-    "site": "https://matheusfs92.github.io/emprego-no-brasil/",
-    "repositorio": "https://github.com/matheusfs92/emprego-no-brasil"
+ "atualizado_em": "2026-12-15",
+ "autor": "Matheus Farias (@matheusfs1992)",
+ "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
+ "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
+ "endpoints": {
+  "dados": "https://matheusfs92.github.io/emprego-no-brasil/dados.json",
+  "ibge_ipca": "https://matheusfs92.github.io/emprego-no-brasil/ibge.json",
+  "llms_txt": "https://matheusfs92.github.io/emprego-no-brasil/llms.txt",
+  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
+  "repositorio": "https://github.com/matheusfs92/emprego-no-brasil"
+ },
+ "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
+ "total_empresas": 60,
+ "vagas_afetadas_aprox": 18581,
+ "caged": {
+  "mes": "2026-10",
+  "saldo": 3271,
+  "admissoes": 2107702,
+  "desligamentos": 2104431,
+  "acumulado_ano": 1263935,
+  "estoque_emprego_formal": 48374598,
+  "fonte": "Novo CAGED/MTE"
+ },
+ "rotatividade_pct": {
+  "2022": 49.4,
+  "2023": 50.3,
+  "2024": 52.4,
+  "2025": 52.9,
+  "2026_jan_out": 44.9
+ },
+ "moradores_de_rua": {
+  "2021": 158191,
+  "2022": 191896,
+  "2023": 261653,
+  "2024": 327925,
+  "2025": 365822
+ },
+ "volume_servicos_pct": {
+  "2021": 10.9,
+  "2022": 8.3,
+  "2023": 2.3,
+  "2024": 3.1,
+  "2025": 2.8,
+  "2026-10": -1.3
+ },
+ "empresas": [
+  {
+   "n": 1,
+   "empresa": "Grupo Bimbo",
+   "cidade_uf": "Guarapuava/PR",
+   "vagas": "100+"
   },
-  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
-  "total_empresas": 60,
-  "vagas_afetadas_aprox": 18581,
-  "caged": {
-    "mes": "2026-10",
-    "saldo": 3271,
-    "admissoes": 2107702,
-    "desligamentos": 2104431,
-    "acumulado_ano": 1263935,
-    "estoque_emprego_formal": 48374598,
-    "fonte": "Novo CAGED/MTE"
+  {
+   "n": 2,
+   "empresa": "ABB",
+   "cidade_uf": "Contagem/MG",
+   "vagas": "~300"
   },
-  "rotatividade_pct": {
-    "2022": 49.4,
-    "2023": 50.3,
-    "2024": 52.4,
-    "2025": 52.9,
-    "2026_jan_out": 44.9
+  {
+   "n": 3,
+   "empresa": "Toyota",
+   "cidade_uf": "Indaiatuba/SP",
+   "vagas": "~1500"
   },
-  "moradores_de_rua": {
-    "2021": 158191,
-    "2022": 191896,
-    "2023": 261653,
-    "2024": 327925,
-    "2025": 365822
+  {
+   "n": 4,
+   "empresa": "Kohler",
+   "cidade_uf": "Andradas/MG",
+   "vagas": "400+"
   },
-  "volume_servicos_pct": {
-    "2021": 10.9,
-    "2022": 8.3,
-    "2023": 2.3,
-    "2024": 3.1,
-    "2025": 2.8,
-    "2026-10": -1.3
+  {
+   "n": 5,
+   "empresa": "Isover",
+   "cidade_uf": "São Paulo/SP",
+   "vagas": "~150"
   },
-  "empresas": [
-    {
-      "n": 1,
-      "empresa": "Grupo Bimbo",
-      "cidade_uf": "Guarapuava/PR",
-      "vagas": "100+"
-    },
-    {
-      "n": 2,
-      "empresa": "ABB",
-      "cidade_uf": "Contagem/MG",
-      "vagas": "~300"
-    },
-    {
-      "n": 3,
-      "empresa": "Toyota",
-      "cidade_uf": "Indaiatuba/SP",
-      "vagas": "~1500"
-    },
-    {
-      "n": 4,
-      "empresa": "Kohler",
-      "cidade_uf": "Andradas/MG",
-      "vagas": "400+"
-    },
-    {
-      "n": 5,
-      "empresa": "Isover",
-      "cidade_uf": "São Paulo/SP",
-      "vagas": "~150"
-    },
-    {
-      "n": 6,
-      "empresa": "Adama",
-      "cidade_uf": "Taquari/RS",
-      "vagas": "62"
-    },
-    {
-      "n": 7,
-      "empresa": "Medabil",
-      "cidade_uf": "Chapecó/SC",
-      "vagas": "70"
-    },
-    {
-      "n": 8,
-      "empresa": "Parker Hannifin",
-      "cidade_uf": "Jacareí/SP",
-      "vagas": "~100"
-    },
-    {
-      "n": 9,
-      "empresa": "Sasazaki",
-      "cidade_uf": "Marília/SP",
-      "vagas": "~60"
-    },
-    {
-      "n": 10,
-      "empresa": "Morita Motors",
-      "cidade_uf": "Schroeder/SC",
-      "vagas": "80+"
-    },
-    {
-      "n": 11,
-      "empresa": "Gerdau",
-      "cidade_uf": "Divinópolis/MG",
-      "vagas": "280"
-    },
-    {
-      "n": 12,
-      "empresa": "Cisam",
-      "cidade_uf": "Pará de Minas/MG",
-      "vagas": "~70"
-    },
-    {
-      "n": 13,
-      "empresa": "JMN Mineração",
-      "cidade_uf": "MG",
-      "vagas": "49"
-    },
-    {
-      "n": 14,
-      "empresa": "Cabo Verde Mineração",
-      "cidade_uf": "MG",
-      "vagas": "~10"
-    },
-    {
-      "n": 15,
-      "empresa": "Vetorial",
-      "cidade_uf": "Ribas do Rio Pardo/MS",
-      "vagas": "220 em risco"
-    },
-    {
-      "n": 16,
-      "empresa": "Nutrien Brasil",
-      "cidade_uf": "Brasil",
-      "vagas": "~800"
-    },
-    {
-      "n": 17,
-      "empresa": "Yaskawa",
-      "cidade_uf": "Diadema/SP",
-      "vagas": "não informado"
-    },
-    {
-      "n": 18,
-      "empresa": "Mangels",
-      "cidade_uf": "Três Corações/MG",
-      "vagas": "~400"
-    },
-    {
-      "n": 19,
-      "empresa": "Globo / Jornal Extra",
-      "cidade_uf": "Brasil",
-      "vagas": "~50"
-    },
-    {
-      "n": 20,
-      "empresa": "Grupo Mateus",
-      "cidade_uf": "Norte/Nordeste",
-      "vagas": "6673"
-    },
-    {
-      "n": 21,
-      "empresa": "Casas Bahia",
-      "cidade_uf": "Brasil",
-      "vagas": "~1900"
-    },
-    {
-      "n": 22,
-      "empresa": "Banco BV",
-      "cidade_uf": "Brasil",
-      "vagas": "275"
-    },
-    {
-      "n": 23,
-      "empresa": "Inter",
-      "cidade_uf": "Belo Horizonte/MG",
-      "vagas": "~240"
-    },
-    {
-      "n": 24,
-      "empresa": "Itaú",
-      "cidade_uf": "Brasil",
-      "vagas": "123"
-    },
-    {
-      "n": 25,
-      "empresa": "Fernanda Yamamoto",
-      "cidade_uf": "SP",
-      "vagas": "não informado"
-    },
-    {
-      "n": 26,
-      "empresa": "SBT",
-      "cidade_uf": "São Paulo/SP",
-      "vagas": "217"
-    },
-    {
-      "n": 27,
-      "empresa": "TV Gazeta",
-      "cidade_uf": "São Paulo/SP",
-      "vagas": "~30"
-    },
-    {
-      "n": 28,
-      "empresa": "Lunelli",
-      "cidade_uf": "Luiz Alves/SC",
-      "vagas": "~100"
-    },
-    {
-      "n": 29,
-      "empresa": "Grupo Cativa",
-      "cidade_uf": "SC/MS",
-      "vagas": "184"
-    },
-    {
-      "n": 30,
-      "empresa": "Super Barão",
-      "cidade_uf": "Goiânia/GO",
-      "vagas": "~800"
-    },
-    {
-      "n": 31,
-      "empresa": "Metalgráfica Iguaçu / CSN",
-      "cidade_uf": "Ponta Grossa/PR",
-      "vagas": "~100"
-    },
-    {
-      "n": 32,
-      "empresa": "Karsten",
-      "cidade_uf": "Ibirama/SC",
-      "vagas": "~75"
-    },
-    {
-      "n": 33,
-      "empresa": "Haribo",
-      "cidade_uf": "Bauru/SP",
-      "vagas": "~150"
-    },
-    {
-      "n": 34,
-      "empresa": "Häagen-Dazs / General Mills",
-      "cidade_uf": "Brasil",
-      "vagas": "não informado"
-    },
-    {
-      "n": 35,
-      "empresa": "Mosaic",
-      "cidade_uf": "Brasil",
-      "vagas": "não informado"
-    },
-    {
-      "n": 36,
-      "empresa": "Lavoro Agro Holding",
-      "cidade_uf": "SP/MG/GO",
-      "vagas": "~265"
-    },
-    {
-      "n": 37,
-      "empresa": "Âncora Consórcios",
-      "cidade_uf": "Franca/SP",
-      "vagas": "120+"
-    },
-    {
-      "n": 38,
-      "empresa": "Primo Tedesco",
-      "cidade_uf": "Lages/SC",
-      "vagas": "~200"
-    },
-    {
-      "n": 39,
-      "empresa": "Pérola Supermercados",
-      "cidade_uf": "Anápolis/GO",
-      "vagas": "~150"
-    },
-    {
-      "n": 40,
-      "empresa": "Cerâmica Incefra",
-      "cidade_uf": "Cordeirópolis/SP",
-      "vagas": "~265"
-    },
-    {
-      "n": 41,
-      "empresa": "Calçados Tabita",
-      "cidade_uf": "Igrejinha/RS",
-      "vagas": "~200"
-    },
-    {
-      "n": 42,
-      "empresa": "Móveis Três Irmãos",
-      "cidade_uf": "Campo Alegre/SC",
-      "vagas": "~301"
-    },
-    {
-      "n": 43,
-      "empresa": "Fredini Alimentos (Grupo Fictor)",
-      "cidade_uf": "Maravilhas/MG",
-      "vagas": "303"
-    },
-    {
-      "n": 44,
-      "empresa": "BrasPine",
-      "cidade_uf": "Jaguariaíva e Telêmaco Borba/PR",
-      "vagas": "~180"
-    },
-    {
-      "n": 45,
-      "empresa": "Clicksign",
-      "cidade_uf": "Brasil",
-      "vagas": "50+"
-    },
-    {
-      "n": 46,
-      "empresa": "Sankhya",
-      "cidade_uf": "Uberlândia/MG",
-      "vagas": "140"
-    },
-    {
-      "n": 47,
-      "empresa": "Record",
-      "cidade_uf": "São Paulo/SP",
-      "vagas": "110"
-    },
-    {
-      "n": 48,
-      "empresa": "Nubank",
-      "cidade_uf": "São Paulo/SP",
-      "vagas": "~30"
-    },
-    {
-      "n": 49,
-      "empresa": "Galapagos Capital",
-      "cidade_uf": "Brasil",
-      "vagas": "45"
-    },
-    {
-      "n": 50,
-      "empresa": "Correio Braziliense",
-      "cidade_uf": "Brasília/DF",
-      "vagas": "até 50"
-    },
-    {
-      "n": 51,
-      "empresa": "+Energia",
-      "cidade_uf": "Ribas do Rio Pardo/MS",
-      "vagas": "~89"
-    },
-    {
-      "n": 52,
-      "empresa": "J. Jacometi",
-      "cidade_uf": "Franca/SP",
-      "vagas": "~80"
-    },
-    {
-      "n": 53,
-      "empresa": "Calçados Q-Sonho",
-      "cidade_uf": "Três Coroas/RS",
-      "vagas": "~56"
-    },
-    {
-      "n": 54,
-      "empresa": "Hélios Coletivos e Cargas",
-      "cidade_uf": "Carazinho/RS",
-      "vagas": "não informado"
-    },
-    {
-      "n": 55,
-      "empresa": "Maré Mansa",
-      "cidade_uf": "Currais Novos/RN",
-      "vagas": "não informado"
-    },
-    {
-      "n": 56,
-      "empresa": "Inonibrás",
-      "cidade_uf": "Pirapora/MG",
-      "vagas": "~150"
-    },
-    {
-      "n": 57,
-      "empresa": "Rotavi Industrial",
-      "cidade_uf": "Várzea da Palma/MG",
-      "vagas": "não informado"
-    },
-    {
-      "n": 58,
-      "empresa": "R2 Injetados Nordeste (RDois)",
-      "cidade_uf": "Nazaré/BA",
-      "vagas": "129"
-    },
-    {
-      "n": 59,
-      "empresa": "Nomad",
-      "cidade_uf": "Brasil",
-      "vagas": "~100 (estimativa de ex-funcionários, não confirmado)"
-    },
-    {
-      "n": 60,
-      "empresa": "Grupo COT / Hospital COT",
-      "cidade_uf": "Salvador/BA",
-      "vagas": "não informado (falência decretada 14/12/2026)"
-    }
+  {
+   "n": 6,
+   "empresa": "Adama",
+   "cidade_uf": "Taquari/RS",
+   "vagas": "62"
+  },
+  {
+   "n": 7,
+   "empresa": "Medabil",
+   "cidade_uf": "Chapecó/SC",
+   "vagas": "70"
+  },
+  {
+   "n": 8,
+   "empresa": "Parker Hannifin",
+   "cidade_uf": "Jacareí/SP",
+   "vagas": "~100"
+  },
+  {
+   "n": 9,
+   "empresa": "Sasazaki",
+   "cidade_uf": "Marília/SP",
+   "vagas": "~60"
+  },
+  {
+   "n": 10,
+   "empresa": "Morita Motors",
+   "cidade_uf": "Schroeder/SC",
+   "vagas": "80+"
+  },
+  {
+   "n": 11,
+   "empresa": "Gerdau",
+   "cidade_uf": "Divinópolis/MG",
+   "vagas": "280"
+  },
+  {
+   "n": 12,
+   "empresa": "Cisam",
+   "cidade_uf": "Pará de Minas/MG",
+   "vagas": "~70"
+  },
+  {
+   "n": 13,
+   "empresa": "JMN Mineração",
+   "cidade_uf": "MG",
+   "vagas": "49"
+  },
+  {
+   "n": 14,
+   "empresa": "Cabo Verde Mineração",
+   "cidade_uf": "MG",
+   "vagas": "~10"
+  },
+  {
+   "n": 15,
+   "empresa": "Vetorial",
+   "cidade_uf": "Ribas do Rio Pardo/MS",
+   "vagas": "220 em risco"
+  },
+  {
+   "n": 16,
+   "empresa": "Nutrien Brasil",
+   "cidade_uf": "Brasil",
+   "vagas": "~800"
+  },
+  {
+   "n": 17,
+   "empresa": "Yaskawa",
+   "cidade_uf": "Diadema/SP",
+   "vagas": "não informado"
+  },
+  {
+   "n": 18,
+   "empresa": "Mangels",
+   "cidade_uf": "Três Corações/MG",
+   "vagas": "~400"
+  },
+  {
+   "n": 19,
+   "empresa": "Globo / Jornal Extra",
+   "cidade_uf": "Brasil",
+   "vagas": "~50"
+  },
+  {
+   "n": 20,
+   "empresa": "Grupo Mateus",
+   "cidade_uf": "Norte/Nordeste",
+   "vagas": "6673"
+  },
+  {
+   "n": 21,
+   "empresa": "Casas Bahia",
+   "cidade_uf": "Brasil",
+   "vagas": "~1900"
+  },
+  {
+   "n": 22,
+   "empresa": "Banco BV",
+   "cidade_uf": "Brasil",
+   "vagas": "275"
+  },
+  {
+   "n": 23,
+   "empresa": "Inter",
+   "cidade_uf": "Belo Horizonte/MG",
+   "vagas": "~240"
+  },
+  {
+   "n": 24,
+   "empresa": "Itaú",
+   "cidade_uf": "Brasil",
+   "vagas": "123"
+  },
+  {
+   "n": 25,
+   "empresa": "Fernanda Yamamoto",
+   "cidade_uf": "SP",
+   "vagas": "não informado"
+  },
+  {
+   "n": 26,
+   "empresa": "SBT",
+   "cidade_uf": "São Paulo/SP",
+   "vagas": "217"
+  },
+  {
+   "n": 27,
+   "empresa": "TV Gazeta",
+   "cidade_uf": "São Paulo/SP",
+   "vagas": "~30"
+  },
+  {
+   "n": 28,
+   "empresa": "Lunelli",
+   "cidade_uf": "Luiz Alves/SC",
+   "vagas": "~100"
+  },
+  {
+   "n": 29,
+   "empresa": "Grupo Cativa",
+   "cidade_uf": "SC/MS",
+   "vagas": "184"
+  },
+  {
+   "n": 30,
+   "empresa": "Super Barão",
+   "cidade_uf": "Goiânia/GO",
+   "vagas": "~800"
+  },
+  {
+   "n": 31,
+   "empresa": "Metalgráfica Iguaçu / CSN",
+   "cidade_uf": "Ponta Grossa/PR",
+   "vagas": "~100"
+  },
+  {
+   "n": 32,
+   "empresa": "Karsten",
+   "cidade_uf": "Ibirama/SC",
+   "vagas": "~75"
+  },
+  {
+   "n": 33,
+   "empresa": "Haribo",
+   "cidade_uf": "Bauru/SP",
+   "vagas": "~150"
+  },
+  {
+   "n": 34,
+   "empresa": "Häagen-Dazs / General Mills",
+   "cidade_uf": "Brasil",
+   "vagas": "não informado"
+  },
+  {
+   "n": 35,
+   "empresa": "Mosaic",
+   "cidade_uf": "Brasil",
+   "vagas": "não informado"
+  },
+  {
+   "n": 36,
+   "empresa": "Lavoro Agro Holding",
+   "cidade_uf": "SP/MG/GO",
+   "vagas": "~265"
+  },
+  {
+   "n": 37,
+   "empresa": "Âncora Consórcios",
+   "cidade_uf": "Franca/SP",
+   "vagas": "120+"
+  },
+  {
+   "n": 38,
+   "empresa": "Primo Tedesco",
+   "cidade_uf": "Lages/SC",
+   "vagas": "~200"
+  },
+  {
+   "n": 39,
+   "empresa": "Pérola Supermercados",
+   "cidade_uf": "Anápolis/GO",
+   "vagas": "~150"
+  },
+  {
+   "n": 40,
+   "empresa": "Cerâmica Incefra",
+   "cidade_uf": "Cordeirópolis/SP",
+   "vagas": "~265"
+  },
+  {
+   "n": 41,
+   "empresa": "Calçados Tabita",
+   "cidade_uf": "Igrejinha/RS",
+   "vagas": "~200"
+  },
+  {
+   "n": 42,
+   "empresa": "Móveis Três Irmãos",
+   "cidade_uf": "Campo Alegre/SC",
+   "vagas": "~301"
+  },
+  {
+   "n": 43,
+   "empresa": "Fredini Alimentos (Grupo Fictor)",
+   "cidade_uf": "Maravilhas/MG",
+   "vagas": "303"
+  },
+  {
+   "n": 44,
+   "empresa": "BrasPine",
+   "cidade_uf": "Jaguariaíva e Telêmaco Borba/PR",
+   "vagas": "~180"
+  },
+  {
+   "n": 45,
+   "empresa": "Clicksign",
+   "cidade_uf": "Brasil",
+   "vagas": "50+"
+  },
+  {
+   "n": 46,
+   "empresa": "Sankhya",
+   "cidade_uf": "Uberlândia/MG",
+   "vagas": "140"
+  },
+  {
+   "n": 47,
+   "empresa": "Record",
+   "cidade_uf": "São Paulo/SP",
+   "vagas": "110"
+  },
+  {
+   "n": 48,
+   "empresa": "Nubank",
+   "cidade_uf": "São Paulo/SP",
+   "vagas": "~30"
+  },
+  {
+   "n": 49,
+   "empresa": "Galapagos Capital",
+   "cidade_uf": "Brasil",
+   "vagas": "45"
+  },
+  {
+   "n": 50,
+   "empresa": "Correio Braziliense",
+   "cidade_uf": "Brasília/DF",
+   "vagas": "até 50"
+  },
+  {
+   "n": 51,
+   "empresa": "+Energia",
+   "cidade_uf": "Ribas do Rio Pardo/MS",
+   "vagas": "~89"
+  },
+  {
+   "n": 52,
+   "empresa": "J. Jacometi",
+   "cidade_uf": "Franca/SP",
+   "vagas": "~80"
+  },
+  {
+   "n": 53,
+   "empresa": "Calçados Q-Sonho",
+   "cidade_uf": "Três Coroas/RS",
+   "vagas": "~56"
+  },
+  {
+   "n": 54,
+   "empresa": "Hélios Coletivos e Cargas",
+   "cidade_uf": "Carazinho/RS",
+   "vagas": "não informado"
+  },
+  {
+   "n": 55,
+   "empresa": "Maré Mansa",
+   "cidade_uf": "Currais Novos/RN",
+   "vagas": "não informado"
+  },
+  {
+   "n": 56,
+   "empresa": "Inonibrás",
+   "cidade_uf": "Pirapora/MG",
+   "vagas": "~150"
+  },
+  {
+   "n": 57,
+   "empresa": "Rotavi Industrial",
+   "cidade_uf": "Várzea da Palma/MG",
+   "vagas": "não informado"
+  },
+  {
+   "n": 58,
+   "empresa": "R2 Injetados Nordeste (RDois)",
+   "cidade_uf": "Nazaré/BA",
+   "vagas": "129"
+  },
+  {
+   "n": 59,
+   "empresa": "Nomad",
+   "cidade_uf": "Brasil",
+   "vagas": "~100 (estimativa de ex-funcionários, não confirmado)"
+  },
+  {
+   "n": 60,
+   "empresa": "Grupo COT / Hospital COT",
+   "cidade_uf": "Salvador/BA",
+   "vagas": "não informado (falência decretada 14/12/2026)"
+  }
+ ],
+ "redes": {
+  "x": "https://x.com/matheusfs1992",
+  "youtube": "https://youtube.com/shorts/hljdHqzMoOM",
+  "instagram": "@matheusfs1992"
+ },
+ "fontes": {
+  "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",
+  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 15/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
+  "rotatividade": "Método DIEESE a partir do Novo CAGED (movimentação total, incluindo pedidos de demissão)",
+  "moradores_de_rua": "OBPopRua/UFMG a partir do CadÚnico (cadastro, não censo; parte da alta é melhor registro)",
+  "volume_servicos": "PMS/IBGE, variação anual; outubro/2026 -1,3% ano contra ano",
+  "observacao": "Números de vagas são os divulgados pelas fontes; onde a empresa não confirmou, o valor é estimativa da reportagem/sindicato. Fechamentos e cortes são notícias ruins.",
+  "inflacao": "Brasil IPCA/IBGE; Argentina IPC/INDEC; Venezuela INPC/BCV (306,8% em 12 meses ate nov/2026); EUA CPI/BLS.",
+  "saidas_fiscais": "Receita Federal (declarações de saída definitiva), via Poder360 14/12/2026; crédito ao post de Paula Schmitt (@schmittpaula)",
+  "nascimentos": "IBGE, Estatísticas do Registro Civil, divulgado 09/12/2026",
+  "obitos": "IBGE, Estatísticas do Registro Civil, divulgado 09/12/2026 (óbitos ocorridos no ano)"
+ },
+ "inflacao_pct_ano": {
+  "nota": "Variacao anual dos precos ao consumidor (dezembro contra dezembro), exceto 2026 que e acumulado/12 meses mais recente disponivel. Somente nos sites; nao entra nas imagens nem no video.",
+  "brasil_ipca": {
+   "2020": 4.52,
+   "2021": 10.06,
+   "2022": 5.79,
+   "2023": 4.62,
+   "2024": 4.83,
+   "2025": 4.26,
+   "2026_ate_nov_acumulado_ano": 4.47,
+   "2026_12_meses_ate_nov": 4.82
+  },
+  "argentina_ipc_indec": {
+   "2020": 36.1,
+   "2021": 50.9,
+   "2022": 94.8,
+   "2023": 211.4,
+   "2024": 117.8,
+   "2025": 31.5,
+   "2026_12_meses_ate_out": 33.1
+  },
+  "venezuela_bcv": {
+   "2020": 2959.8,
+   "2021": 686.4,
+   "2022": 234.0,
+   "2023": 189.8,
+   "2024": 47.9,
+   "2025": 475.3,
+   "2026_12_meses_ate_nov": 306.8
+  },
+  "eua_cpi_bls": {
+   "2020": 1.4,
+   "2021": 7.0,
+   "2022": 6.5,
+   "2023": 3.4,
+   "2024": 2.9,
+   "2025": 2.7,
+   "2026_12_meses_ate_nov": 3.7
+  }
+ },
+ "salario_minimo_brl": {
+  "2020": 1045,
+  "2021": 1100,
+  "2022": 1212,
+  "2023": 1320,
+  "2024": 1412,
+  "2025": 1518,
+  "2026": 1621
+ },
+ "empresas_que_abriram_investiram": [
+  {
+   "empresa": "Taurus (CITE)",
+   "cidade_uf": "São Leopoldo/RS",
+   "detalhe": "Centro de tecnologia inaugurado em 10/12/2026, investimento de R$ 196 milhões"
+  },
+  {
+   "empresa": "STIHL",
+   "cidade_uf": "São Leopoldo/RS",
+   "detalhe": "Receita recorde de R$ 4 bilhões em 2025 e R$ 101 milhões de investimento planejado para 2026"
+  },
+  {
+   "empresa": "Toyota (nova fábrica)",
+   "cidade_uf": "Sorocaba/SP",
+   "detalhe": "Nova unidade inaugurada em 18/11/2026"
+  },
+  {
+   "empresa": "BYD",
+   "cidade_uf": "Camaçari/BA",
+   "detalhe": "Fábrica inaugurada em 09/10/2025"
+  },
+  {
+   "empresa": "GWM",
+   "cidade_uf": "Iracemápolis/SP",
+   "detalhe": "Fábrica inaugurada em 2025"
+  }
+ ],
+ "empresas_por_estado": {
+  "SP": 14,
+  "MG": 12,
+  "Casos nacionais": 11,
+  "SC": 6,
+  "RS": 4,
+  "PR": 3,
+  "MS": 3,
+  "GO": 3,
+  "BA": 2,
+  "DF": 1,
+  "RN": 1
+ },
+ "noticias_relevantes": [
+  {
+   "data": "2026-12-16",
+   "titulo": "Fim da escala 6x1 começa: 42h semanais e 2 folgas",
+   "detalhe": "EC 141/2026 passa a valer; em 16/12/2027 cai para 40h."
+  },
+  {
+   "data": "2026-12-15",
+   "titulo": "60 empresas fechando ou cortando no Brasil",
+   "detalhe": "Atualização de 15/12/2026 com ~18.581 vagas afetadas. Entraram R2 Injetados Nordeste (RDois) (Nazaré/BA, 129 vagas), Nomad (Brasil, ~100 vagas, estimativa de ex-funcionários, não confirmado) e Grupo COT / Hospital COT (Salvador/BA, falência decretada em 14/12/2026, vagas não informadas)."
+  },
+  {
+   "data": "2026-12-14",
+   "titulo": "Mangels para a produção em Três Corações/MG",
+   "detalhe": "Cerca de 400 vagas afetadas."
+  },
+  {
+   "data": "2026-12-14",
+   "titulo": "SBT: 217 desligamentos previstos",
+   "detalhe": "Cortes na emissora em São Paulo; demissões dos 164 radialistas suspensas temporariamente pela Justiça do Trabalho até 16/12/2026."
+  },
+  {
+   "data": "2026-12-10",
+   "titulo": "CIDE-Digital aprovada no Senado (47 a 25)",
+   "detalhe": "Taxa de 5% sobre grandes plataformas; volta à Câmara."
+  },
+  {
+   "data": "2026-12-30",
+   "titulo": "Próximo CAGED: novembro/2026",
+   "detalhe": "Divulgação prevista do Ministério do Trabalho."
+  }
+ ],
+ "cenario_impostos_divida": {
+  "tendencia": "impostos e dívida subindo em 2027",
+  "cide_digital": "5% grandes plataformas, prevista abr/2027",
+  "cbs": "cobrança a partir de 01/01/2027",
+  "divida_bruta_pib_pct": 83.7,
+  "juros_12m_trilhoes_brl": 1.2,
+  "selic_pct": 13.75
+ },
+ "milei_x_lula": {
+  "pobreza_mesma_regua_2024": {
+   "argentina_pct": 15.2,
+   "brasil_pct": 20.6,
+   "linha": "Banco Mundial US$ 8,30/dia"
+  },
+  "argentina_inflacao_out2026_pct": 33.1,
+  "argentina_pobreza_1sem2026_pct": 32.3,
+  "argentina_desemprego_pct": 7.9,
+  "brasil_pobreza_oficial_pct": 24.8,
+  "brasil_desemprego_pct": 5.1
+ },
+ "reduflacao": {
+  "perda_poder_compra_2023_pct": 3.78,
+  "produtos_que_encolheram_pct": 40,
+  "exemplos": [
+   {
+    "produto": "Chocolate em barra",
+    "antes": "200g",
+    "agora": "90–120g",
+    "reducao": "-40% a -55%"
+   },
+   {
+    "produto": "Biscoito recheado",
+    "antes": "200g",
+    "agora": "140–170g",
+    "reducao": "-15% a -30%"
+   },
+   {
+    "produto": "Sabão em pó",
+    "antes": "1kg",
+    "agora": "800g",
+    "reducao": "-20%"
+   },
+   {
+    "produto": "Óleo de soja",
+    "antes": "1L",
+    "agora": "900ml",
+    "reducao": "-10%"
+   },
+   {
+    "produto": "Ovos (bandeja)",
+    "antes": "12 un.",
+    "agora": "10 un.",
+    "reducao": "-17%"
+   },
+   {
+    "produto": "Papel higiênico",
+    "antes": "40m",
+    "agora": "30m",
+    "reducao": "-25%"
+   },
+   {
+    "produto": "Sorvete",
+    "antes": "2L",
+    "agora": "1,5L",
+    "reducao": "-25%"
+   },
+   {
+    "produto": "Margarina",
+    "antes": "500g",
+    "agora": "400g",
+    "reducao": "-20%"
+   },
+   {
+    "produto": "Café torrado",
+    "antes": "500g",
+    "agora": "450g",
+    "reducao": "-10%"
+   },
+   {
+    "produto": "Leite condensado",
+    "antes": "395g",
+    "agora": "380g",
+    "reducao": "-3,8%"
+   }
+  ]
+ },
+ "cesta_basica_pct_salario_minimo_sp": {
+  "2020": 65.3,
+  "2021": 67.9,
+  "2022": 70.6,
+  "2023": 62.3,
+  "2024": 64.4,
+  "2025": 60.3,
+  "set/2026": 61.5
+ },
+ "pnad": [
+  {
+   "ano": "2020",
+   "desemprego_pct": 13.7,
+   "informalidade_pct": 37.7
+  },
+  {
+   "ano": "2021",
+   "desemprego_pct": 14.0,
+   "informalidade_pct": 39.6
+  },
+  {
+   "ano": "2022",
+   "desemprego_pct": 9.6,
+   "informalidade_pct": 39.5
+  },
+  {
+   "ano": "2023",
+   "desemprego_pct": 7.7,
+   "informalidade_pct": 39.2
+  },
+  {
+   "ano": "2024",
+   "desemprego_pct": 6.6,
+   "informalidade_pct": 39.0
+  },
+  {
+   "ano": "2025",
+   "desemprego_pct": 5.6,
+   "informalidade_pct": 38.1
+  },
+  {
+   "ano": "ago-out/2026",
+   "desemprego_pct": 5.1,
+   "informalidade_pct": 37.5
+  }
+ ],
+ "focus": {
+  "data": "2026-12-14",
+  "ipca_2026_pct": 5.2,
+  "pib_2026_pct": 1.7,
+  "pib_2027_pct": 0.7,
+  "selic_pct": 13.75,
+  "selic_fim_2027_pct": 13.0,
+  "dolar_fim_2026": 5.6,
+  "fonte": "Boletim Focus/Banco Central"
+ },
+ "custo_empregar_2027": {
+  "titulo": "2027: quanto custará empregar no Brasil?",
+  "inspirado_em": {
+   "autor": "@BrandiYeda",
+   "post": "https://x.com/BrandiYeda/status/2132547253827256805"
+  },
+  "fim_escala_6x1": {
+   "base": "EC 141/2026",
+   "jornada": "42h semanais de 16/12/2026; 40h em dez/2027",
+   "salario": "sem corte salarial",
+   "custo_por_hora": {
+    "44h_para_42h_pct": 4.76,
+    "44h_para_40h_pct": 10.0
+   }
+  },
+  "setores_mais_impactados": [
+   "Supermercados e varejo",
+   "Restaurantes e bares",
+   "Hotelaria",
+   "Segurança privada",
+   "Limpeza e conservação",
+   "Saúde e hospitais",
+   "Transporte e logística",
+   "Indústria",
+   "Construção civil",
+   "Tecnologia (TI)"
   ],
-  "redes": {
-    "x": "https://x.com/matheusfs1992",
-    "youtube": "https://youtube.com/shorts/hljdHqzMoOM",
-    "instagram": "@matheusfs1992"
+  "simulacao": {
+   "autor": "@BrandiYeda",
+   "tipo": "simulação teórica, varia por setor e porte",
+   "empresa": "TI, folha de R$ 1 milhão/mês",
+   "custo_mensal_brl": {
+    "2026": 1154000,
+    "2027": 1301000,
+    "2028": 1320000
+   },
+   "variacao_pct": {
+    "2027_vs_2026": 12.74,
+    "2028_vs_2026": 14.38
+   },
+   "custo_extra_mensal_brl": {
+    "2027": 147000,
+    "2028": 166000
+   }
   },
-  "fontes": {
-    "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",
-    "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 15/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
-    "rotatividade": "Método DIEESE a partir do Novo CAGED (movimentação total, incluindo pedidos de demissão)",
-    "moradores_de_rua": "OBPopRua/UFMG a partir do CadÚnico (cadastro, não censo; parte da alta é melhor registro)",
-    "volume_servicos": "PMS/IBGE, variação anual; outubro/2026 -1,3% ano contra ano",
-    "observacao": "Números de vagas são os divulgados pelas fontes; onde a empresa não confirmou, o valor é estimativa da reportagem/sindicato. Fechamentos e cortes são notícias ruins.",
-    "inflacao": "Brasil IPCA/IBGE; Argentina IPC/INDEC; Venezuela INPC/BCV (306,8% em 12 meses ate nov/2026); EUA CPI/BLS.",
-    "saidas_fiscais": "Receita Federal (declarações de saída definitiva), via Poder360 14/12/2026; crédito ao post de Paula Schmitt (@schmittpaula)",
-    "nascimentos": "IBGE, Estatísticas do Registro Civil, divulgado 09/12/2026",
-    "obitos": "IBGE, Estatísticas do Registro Civil, divulgado 09/12/2026 (óbitos ocorridos no ano)"
-  },
-  "inflacao_pct_ano": {
-    "nota": "Variacao anual dos precos ao consumidor (dezembro contra dezembro), exceto 2026 que e acumulado/12 meses mais recente disponivel. Somente nos sites; nao entra nas imagens nem no video.",
-    "brasil_ipca": {
-      "2020": 4.52,
-      "2021": 10.06,
-      "2022": 5.79,
-      "2023": 4.62,
-      "2024": 4.83,
-      "2025": 4.26,
-      "2026_ate_nov_acumulado_ano": 4.47,
-      "2026_12_meses_ate_nov": 4.82
-    },
-    "argentina_ipc_indec": {
-      "2020": 36.1,
-      "2021": 50.9,
-      "2022": 94.8,
-      "2023": 211.4,
-      "2024": 117.8,
-      "2025": 31.5,
-      "2026_12_meses_ate_out": 33.1
-    },
-    "venezuela_bcv": {
-      "2020": 2959.8,
-      "2021": 686.4,
-      "2022": 234.0,
-      "2023": 189.8,
-      "2024": 47.9,
-      "2025": 475.3,
-      "2026_12_meses_ate_nov": 306.8
-    },
-    "eua_cpi_bls": {
-      "2020": 1.4,
-      "2021": 7.0,
-      "2022": 6.5,
-      "2023": 3.4,
-      "2024": 2.9,
-      "2025": 2.7,
-      "2026_12_meses_ate_nov": 3.7
-    }
-  },
-  "salario_minimo_brl": {
-    "2020": 1045,
-    "2021": 1100,
-    "2022": 1212,
-    "2023": 1320,
-    "2024": 1412,
-    "2025": 1518,
-    "2026": 1621
-  },
-  "empresas_que_abriram_investiram": [
-    {
-      "empresa": "Taurus (CITE)",
-      "cidade_uf": "São Leopoldo/RS",
-      "detalhe": "Centro de tecnologia inaugurado em 10/12/2026, investimento de R$ 196 milhões"
-    },
-    {
-      "empresa": "STIHL",
-      "cidade_uf": "São Leopoldo/RS",
-      "detalhe": "Receita recorde de R$ 4 bilhões em 2025 e R$ 101 milhões de investimento planejado para 2026"
-    },
-    {
-      "empresa": "Toyota (nova fábrica)",
-      "cidade_uf": "Sorocaba/SP",
-      "detalhe": "Nova unidade inaugurada em 18/11/2026"
-    },
-    {
-      "empresa": "BYD",
-      "cidade_uf": "Camaçari/BA",
-      "detalhe": "Fábrica inaugurada em 09/10/2025"
-    },
-    {
-      "empresa": "GWM",
-      "cidade_uf": "Iracemápolis/SP",
-      "detalhe": "Fábrica inaugurada em 2025"
-    }
+  "efeito_domino": [
+   "Custos maiores nas empresas → pressão nos preços",
+   "Revisão de equipes → menos contratações e investimentos",
+   "Consumo mais fraco → PIB andando mais devagar"
   ],
-  "empresas_por_estado": {
-    "SP": 14,
-    "MG": 12,
-    "Casos nacionais": 11,
-    "SC": 6,
-    "RS": 4,
-    "PR": 3,
-    "MS": 3,
-    "GO": 3,
-    "BA": 2,
-    "DF": 1,
-    "RN": 1
-  },
-  "noticias_relevantes": [
-    {
-      "data": "2026-12-16",
-      "titulo": "Fim da escala 6x1 começa: 42h semanais e 2 folgas",
-      "detalhe": "EC 141/2026 passa a valer; em 16/12/2027 cai para 40h."
-    },
-    {
-      "data": "2026-12-15",
-      "titulo": "60 empresas fechando ou cortando no Brasil",
-      "detalhe": "Atualização de 15/12/2026 com ~18.581 vagas afetadas. Entraram R2 Injetados Nordeste (RDois) (Nazaré/BA, 129 vagas), Nomad (Brasil, ~100 vagas, estimativa de ex-funcionários, não confirmado) e Grupo COT / Hospital COT (Salvador/BA, falência decretada em 14/12/2026, vagas não informadas)."
-    },
-    {
-      "data": "2026-12-14",
-      "titulo": "Mangels para a produção em Três Corações/MG",
-      "detalhe": "Cerca de 400 vagas afetadas."
-    },
-    {
-      "data": "2026-12-14",
-      "titulo": "SBT: 217 desligamentos previstos",
-      "detalhe": "Cortes na emissora em São Paulo; demissões dos 164 radialistas suspensas temporariamente pela Justiça do Trabalho até 16/12/2026."
-    },
-    {
-      "data": "2026-12-10",
-      "titulo": "CIDE-Digital aprovada no Senado (47 a 25)",
-      "detalhe": "Taxa de 5% sobre grandes plataformas; volta à Câmara."
-    },
-    {
-      "data": "2026-12-30",
-      "titulo": "Próximo CAGED: novembro/2026",
-      "detalhe": "Divulgação prevista do Ministério do Trabalho."
-    }
+  "pressoes_simultaneas": [
+   "Reoneração da folha",
+   "Redução da jornada (fim da 6x1)",
+   "Reforma tributária (CBS a partir de 2027)",
+   "Juros elevados (Selic 13,75%)",
+   "Inflação acima da meta"
   ],
-  "cenario_impostos_divida": {
-    "tendencia": "impostos e dívida subindo em 2027",
-    "cide_digital": "5% grandes plataformas, prevista abr/2027",
-    "cbs": "cobrança a partir de 01/01/2027",
-    "divida_bruta_pib_pct": 83.7,
-    "juros_12m_trilhoes_brl": 1.2,
-    "selic_pct": 13.75
-  },
-  "milei_x_lula": {
-    "pobreza_mesma_regua_2024": {
-      "argentina_pct": 15.2,
-      "brasil_pct": 20.6,
-      "linha": "Banco Mundial US$ 8,30/dia"
-    },
-    "argentina_inflacao_out2026_pct": 33.1,
-    "argentina_pobreza_1sem2026_pct": 32.3,
-    "argentina_desemprego_pct": 7.9,
-    "brasil_pobreza_oficial_pct": 24.8,
-    "brasil_desemprego_pct": 5.1
-  },
-  "reduflacao": {
-    "perda_poder_compra_2023_pct": 3.78,
-    "produtos_que_encolheram_pct": 40,
-    "exemplos": [
-      {
-        "produto": "Chocolate em barra",
-        "antes": "200g",
-        "agora": "90–120g",
-        "reducao": "-40% a -55%"
-      },
-      {
-        "produto": "Biscoito recheado",
-        "antes": "200g",
-        "agora": "140–170g",
-        "reducao": "-15% a -30%"
-      },
-      {
-        "produto": "Sabão em pó",
-        "antes": "1kg",
-        "agora": "800g",
-        "reducao": "-20%"
-      },
-      {
-        "produto": "Óleo de soja",
-        "antes": "1L",
-        "agora": "900ml",
-        "reducao": "-10%"
-      },
-      {
-        "produto": "Ovos (bandeja)",
-        "antes": "12 un.",
-        "agora": "10 un.",
-        "reducao": "-17%"
-      },
-      {
-        "produto": "Papel higiênico",
-        "antes": "40m",
-        "agora": "30m",
-        "reducao": "-25%"
-      },
-      {
-        "produto": "Sorvete",
-        "antes": "2L",
-        "agora": "1,5L",
-        "reducao": "-25%"
-      },
-      {
-        "produto": "Margarina",
-        "antes": "500g",
-        "agora": "400g",
-        "reducao": "-20%"
-      },
-      {
-        "produto": "Café torrado",
-        "antes": "500g",
-        "agora": "450g",
-        "reducao": "-10%"
-      },
-      {
-        "produto": "Leite condensado",
-        "antes": "395g",
-        "agora": "380g",
-        "reducao": "-3,8%"
-      }
-    ]
-  },
-  "cesta_basica_pct_salario_minimo_sp": {
-    "2020": 65.3,
-    "2021": 67.9,
-    "2022": 70.6,
-    "2023": 62.3,
-    "2024": 64.4,
-    "2025": 60.3,
-    "set/2026": 61.5
-  },
-  "pnad": [
-    {
-      "ano": "2020",
-      "desemprego_pct": 13.7,
-      "informalidade_pct": 37.7
-    },
-    {
-      "ano": "2021",
-      "desemprego_pct": 14.0,
-      "informalidade_pct": 39.6
-    },
-    {
-      "ano": "2022",
-      "desemprego_pct": 9.6,
-      "informalidade_pct": 39.5
-    },
-    {
-      "ano": "2023",
-      "desemprego_pct": 7.7,
-      "informalidade_pct": 39.2
-    },
-    {
-      "ano": "2024",
-      "desemprego_pct": 6.6,
-      "informalidade_pct": 39.0
-    },
-    {
-      "ano": "2025",
-      "desemprego_pct": 5.6,
-      "informalidade_pct": 38.1
-    },
-    {
-      "ano": "ago-out/2026",
-      "desemprego_pct": 5.1,
-      "informalidade_pct": 37.5
-    }
+  "conclusao": "Em 2027, empregar fica mais caro por vários lados ao mesmo tempo. Quem paga a conta: a empresa no preço, o trabalhador na vaga que não abre — ou os dois.",
+  "imagem": "custo-empregar-2027.png",
+  "fontes": [
+   "Lei 14.973/2024",
+   "EC 141/2026",
+   "Simulação de @BrandiYeda (post citado)"
   ],
-  "focus": {
-    "data": "2026-12-14",
-    "ipca_2026_pct": 5.2,
-    "pib_2026_pct": 1.7,
-    "pib_2027_pct": 0.7,
-    "selic_pct": 13.75,
-    "selic_fim_2027_pct": 13.0,
-    "dolar_fim_2026": 5.6,
-    "fonte": "Boletim Focus/Banco Central"
+  "reoneracao_folha": {
+   "lei": "Lei 14.973/2024",
+   "setores": 17,
+   "contribuicao_sobre_folha_pct": {
+    "2024": 0,
+    "2025": 5,
+    "2026": 10,
+    "2027": 15,
+    "2028": 20
+   },
+   "cprb_pct": {
+    "2024": 100,
+    "2025": 80,
+    "2026": 60,
+    "2027": 40,
+    "2028": 0
+   },
+   "nota": "De 2026 para 2027 a contribuição sobre a folha sobe 50% (10% para 15%); em 2028 dobra vs 2026 (20%)."
+  }
+ },
+ "estabelecimentos_fechados": {
+  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 60 empresas principais nem nas vagas afetadas.",
+  "total": 6,
+  "casos": [
+   {
+    "nome": "Oni Coffee House",
+    "cidade_uf": "Salto/SP",
+    "tipo": "Café",
+    "status": "fechou",
+    "data_anuncio": "2026-11-26",
+    "detalhe": "Quase 4 anos de história; despedida postada em 12/12/2026.",
+    "fonte": "Instagram @onicoffeehouse"
+   },
+   {
+    "nome": "Preta Cat Café",
+    "cidade_uf": "Salvador/BA (Rio Vermelho)",
+    "tipo": "Cafeteria",
+    "status": "fechou",
+    "data_anuncio": "2026-12-09",
+    "detalhe": "4 anos de funcionamento; último dia 13/12/2026, com evento de despedida.",
+    "fonte": "https://aloalobahia.com/noticias/2026/12/09/cafeteria-do-rio-vermelho-anuncia-fechamento-apos-quatro-anos-lutamos-ate-onde-foi-possivel/"
+   },
+   {
+    "nome": "Turnes Bike Shop (Casa Turnes)",
+    "cidade_uf": "Joinville/SC",
+    "tipo": "Loja de bicicletas",
+    "status": "fecha em 23/12/2026",
+    "data_anuncio": "2026-12-06",
+    "detalhe": "60 anos de história (desde 1966); encerramento planejado pela família.",
+    "fonte": "https://www.joinvilleonline.com.br/noticia/tradicional-loja-de-bicicletas-de-joinville-encerra-atividades-apos-60-anos-de-historia"
+   },
+   {
+    "nome": "Babylândia",
+    "cidade_uf": "Teresina/PI",
+    "tipo": "Loja (brinquedos, festas, papelaria)",
+    "status": "fecha em 30/12/2026",
+    "data_anuncio": "2026-12-07",
+    "detalhe": "50 anos de história no Centro de Teresina.",
+    "fonte": "https://gazetahora1.com/noticia/13429/babylandia-fecha-as-portas-apos-50-anos-e-expoe-dificuldades-do-comercio-tradicional-de-teresina"
+   },
+   {
+    "nome": "Do'Art Pizzaria",
+    "cidade_uf": "São Leopoldo/RS",
+    "tipo": "Restaurante/pizzaria",
+    "status": "parcial: encerrou o almoço, jantar continua",
+    "data_anuncio": "2026-12-09",
+    "detalhe": "Anunciou o fim das refeições do almoço; a pizzaria à noite segue aberta.",
+    "fonte": "Instagram @doartpizzaria (09/12/2026)"
+   },
+   {
+    "nome": "Seu Miyagi Sushi Lounge",
+    "cidade_uf": "Santos/SP (Gonzaga)",
+    "tipo": "Restaurante japonês",
+    "status": "parcial: fechou o salão físico, delivery continua",
+    "data_anuncio": "2026-12-13",
+    "detalhe": "14 anos de funcionamento; fechou as portas do restaurante físico em 13/12/2026, com despedida aos clientes. Delivery segue funcionando.",
+    "fonte": "https://www.instagram.com/p/Dg5r1moinJA/"
+   }
+  ]
+ },
+ "saidas_fiscais": {
+  "descricao": "Declarações de saída definitiva do país registradas pela Receita Federal (saída fiscal), por ano do exercício. Série iniciada em 2021.",
+  "declaracoes_por_ano": {
+   "2021": 26359,
+   "2022": 23100,
+   "2023": 27000,
+   "2024": 27100,
+   "2025": 32200,
+   "2026": 48131
   },
-  "custo_empregar_2027": {
-    "titulo": "2027: quanto custará empregar no Brasil?",
-    "inspirado_em": {
-      "autor": "@BrandiYeda",
-      "post": "https://x.com/BrandiYeda/status/2132547253827256805"
-    },
-    "fim_escala_6x1": {
-      "base": "EC 141/2026",
-      "jornada": "42h semanais de 16/12/2026; 40h em dez/2027",
-      "salario": "sem corte salarial",
-      "custo_por_hora": {
-        "44h_para_42h_pct": 4.76,
-        "44h_para_40h_pct": 10.0
-      }
-    },
-    "setores_mais_impactados": [
-      "Supermercados e varejo",
-      "Restaurantes e bares",
-      "Hotelaria",
-      "Segurança privada",
-      "Limpeza e conservação",
-      "Saúde e hospitais",
-      "Transporte e logística",
-      "Indústria",
-      "Construção civil",
-      "Tecnologia (TI)"
-    ],
-    "simulacao": {
-      "autor": "@BrandiYeda",
-      "tipo": "simulação teórica, varia por setor e porte",
-      "empresa": "TI, folha de R$ 1 milhão/mês",
-      "custo_mensal_brl": {
-        "2026": 1154000,
-        "2027": 1301000,
-        "2028": 1320000
-      },
-      "variacao_pct": {
-        "2027_vs_2026": 12.74,
-        "2028_vs_2026": 14.38
-      },
-      "custo_extra_mensal_brl": {
-        "2027": 147000,
-        "2028": 166000
-      }
-    },
-    "efeito_domino": [
-      "Custos maiores nas empresas → pressão nos preços",
-      "Revisão de equipes → menos contratações e investimentos",
-      "Consumo mais fraco → PIB andando mais devagar"
-    ],
-    "pressoes_simultaneas": [
-      "Reoneração da folha",
-      "Redução da jornada (fim da 6x1)",
-      "Reforma tributária (CBS a partir de 2027)",
-      "Juros elevados (Selic 13,75%)",
-      "Inflação acima da meta"
-    ],
-    "conclusao": "Em 2027, empregar fica mais caro por vários lados ao mesmo tempo. Quem paga a conta: a empresa no preço, o trabalhador na vaga que não abre — ou os dois.",
-    "imagem": "custo-empregar-2027.png",
-    "fontes": [
-      "Lei 14.973/2024",
-      "EC 141/2026",
-      "Simulação de @BrandiYeda (post citado)"
-    ],
-    "reoneracao_folha": {
-      "lei": "Lei 14.973/2024",
-      "setores": 17,
-      "contribuicao_sobre_folha_pct": {
-        "2024": 0,
-        "2025": 5,
-        "2026": 10,
-        "2027": 15,
-        "2028": 20
-      },
-      "cprb_pct": {
-        "2024": 100,
-        "2025": 80,
-        "2026": 60,
-        "2027": 40,
-        "2028": 0
-      },
-      "nota": "De 2026 para 2027 a contribuição sobre a folha sobe 50% (10% para 15%); em 2028 dobra vs 2026 (20%)."
-    }
+  "observacao_valores": "2022-2024 arredondados conforme gráfico do Poder360 (~23,1 mil, ~27,0 mil, ~27,1 mil); 2021, 2025 e 2026 exatos/divulgados.",
+  "variacao_5_anos_pct": 82.6,
+  "recorde": "2026 é o maior número da série iniciada em 2021 (declarações até 13/12/2026).",
+  "destinos_2026": {
+   "Estados Unidos": 12307,
+   "Estados Unidos_pct": 25.6,
+   "Portugal": 9115,
+   "Canada": 2992
   },
-  "estabelecimentos_fechados": {
-    "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 60 empresas principais nem nas vagas afetadas.",
-    "total": 6,
-    "casos": [
-      {
-        "nome": "Oni Coffee House",
-        "cidade_uf": "Salto/SP",
-        "tipo": "Café",
-        "status": "fechou",
-        "data_anuncio": "2026-11-26",
-        "detalhe": "Quase 4 anos de história; despedida postada em 12/12/2026.",
-        "fonte": "Instagram @onicoffeehouse"
-      },
-      {
-        "nome": "Preta Cat Café",
-        "cidade_uf": "Salvador/BA (Rio Vermelho)",
-        "tipo": "Cafeteria",
-        "status": "fechou",
-        "data_anuncio": "2026-12-09",
-        "detalhe": "4 anos de funcionamento; último dia 13/12/2026, com evento de despedida.",
-        "fonte": "https://aloalobahia.com/noticias/2026/12/09/cafeteria-do-rio-vermelho-anuncia-fechamento-apos-quatro-anos-lutamos-ate-onde-foi-possivel/"
-      },
-      {
-        "nome": "Turnes Bike Shop (Casa Turnes)",
-        "cidade_uf": "Joinville/SC",
-        "tipo": "Loja de bicicletas",
-        "status": "fecha em 23/12/2026",
-        "data_anuncio": "2026-12-06",
-        "detalhe": "60 anos de história (desde 1966); encerramento planejado pela família.",
-        "fonte": "https://www.joinvilleonline.com.br/noticia/tradicional-loja-de-bicicletas-de-joinville-encerra-atividades-apos-60-anos-de-historia"
-      },
-      {
-        "nome": "Babylândia",
-        "cidade_uf": "Teresina/PI",
-        "tipo": "Loja (brinquedos, festas, papelaria)",
-        "status": "fecha em 30/12/2026",
-        "data_anuncio": "2026-12-07",
-        "detalhe": "50 anos de história no Centro de Teresina.",
-        "fonte": "https://gazetahora1.com/noticia/13429/babylandia-fecha-as-portas-apos-50-anos-e-expoe-dificuldades-do-comercio-tradicional-de-teresina"
-      },
-      {
-        "nome": "Do'Art Pizzaria",
-        "cidade_uf": "São Leopoldo/RS",
-        "tipo": "Restaurante/pizzaria",
-        "status": "parcial: encerrou o almoço, jantar continua",
-        "data_anuncio": "2026-12-09",
-        "detalhe": "Anunciou o fim das refeições do almoço; a pizzaria à noite segue aberta.",
-        "fonte": "Instagram @doartpizzaria (09/12/2026)"
-      },
-      {
-        "nome": "Seu Miyagi Sushi Lounge",
-        "cidade_uf": "Santos/SP (Gonzaga)",
-        "tipo": "Restaurante japonês",
-        "status": "parcial: fechou o salão físico, delivery continua",
-        "data_anuncio": "2026-12-13",
-        "detalhe": "14 anos de funcionamento; fechou as portas do restaurante físico em 13/12/2026, com despedida aos clientes. Delivery segue funcionando.",
-        "fonte": "https://www.instagram.com/p/Dg5r1moinJA/"
-      }
-    ]
-  },
-  "saidas_fiscais": {
-    "descricao": "Declarações de saída definitiva do país registradas pela Receita Federal (saída fiscal), por ano do exercício. Série iniciada em 2021.",
-    "declaracoes_por_ano": {
-      "2021": 26359,
-      "2022": 23100,
-      "2023": 27000,
-      "2024": 27100,
-      "2025": 32200,
-      "2026": 48131
-    },
-    "observacao_valores": "2022-2024 arredondados conforme gráfico do Poder360 (~23,1 mil, ~27,0 mil, ~27,1 mil); 2021, 2025 e 2026 exatos/divulgados.",
-    "variacao_5_anos_pct": 82.6,
-    "recorde": "2026 é o maior número da série iniciada em 2021 (declarações até 13/12/2026).",
-    "destinos_2026": {
-      "Estados Unidos": 12307,
-      "Estados Unidos_pct": 25.6,
-      "Portugal": 9115,
-      "Canada": 2992
-    },
-    "ressalva": "Segundo a Receita Federal, parte das declarações é regularização de quem já morava fora; não significa que todas essas pessoas saíram do Brasil naquele ano.",
-    "fonte": "Receita Federal, via Poder360 (14/12/2026); post de Paula Schmitt (@schmittpaula) https://x.com/schmittpaula/status/2132657567432360315",
-    "atualizado_em": "2026-12-14",
-    "comparacao_nascimentos": {
-      "leitura": "As 48.131 saídas fiscais de 2026 equivalem a cerca de 2% dos nascimentos de 2025 (2.447.694). Nascimentos caindo (2,64 mi em 2021 para 2,38 mi em 2024, com leve alta em 2025) e saídas fiscais subindo ao mesmo tempo (26.359 para 48.131).",
-      "saidas_pct_dos_nascimentos": {
-        "2021": 1.0,
-        "2022": 0.9,
-        "2023": 1.1,
-        "2024": 1.1,
-        "2025": 1.3,
-        "2026_vs_nascimentos_2025": 2.0
-      },
-      "nascimentos": {
-        "descricao": "Nascimentos registrados no Brasil (IBGE, Estatísticas do Registro Civil, divulgado 09/12/2026), para comparação de escala com as saídas fiscais.",
-        "por_ano": {
-          "2021": 2640000,
-          "2022": 2540000,
-          "2023": 2520000,
-          "2024": 2380000,
-          "2025": 2447694
-        },
-        "observacao": "2021-2024 arredondados (milhões); 2025 exato 2.447.694 (+3%, primeira alta após 6 anos de queda). 2024 foi o menor em 20 anos. 2026 ainda não fechado.",
-        "fonte": "IBGE, Estatísticas do Registro Civil (09/12/2026)",
-        "atualizado_em": "2026-12-09"
-      }
-    }
-  },
-  "nascimentos": {
+  "ressalva": "Segundo a Receita Federal, parte das declarações é regularização de quem já morava fora; não significa que todas essas pessoas saíram do Brasil naquele ano.",
+  "fonte": "Receita Federal, via Poder360 (14/12/2026); post de Paula Schmitt (@schmittpaula) https://x.com/schmittpaula/status/2132657567432360315",
+  "atualizado_em": "2026-12-14",
+  "comparacao_nascimentos": {
+   "leitura": "As 48.131 saídas fiscais de 2026 equivalem a cerca de 2% dos nascimentos de 2025 (2.447.694). Nascimentos caindo (2,64 mi em 2021 para 2,38 mi em 2024, com leve alta em 2025) e saídas fiscais subindo ao mesmo tempo (26.359 para 48.131).",
+   "saidas_pct_dos_nascimentos": {
+    "2021": 1.0,
+    "2022": 0.9,
+    "2023": 1.1,
+    "2024": 1.1,
+    "2025": 1.3,
+    "2026_vs_nascimentos_2025": 2.0
+   },
+   "nascimentos": {
     "descricao": "Nascimentos registrados no Brasil (IBGE, Estatísticas do Registro Civil, divulgado 09/12/2026), para comparação de escala com as saídas fiscais.",
     "por_ano": {
-      "2021": 2640000,
-      "2022": 2540000,
-      "2023": 2520000,
-      "2024": 2380000,
-      "2025": 2447694
+     "2021": 2640000,
+     "2022": 2540000,
+     "2023": 2520000,
+     "2024": 2380000,
+     "2025": 2447694
     },
     "observacao": "2021-2024 arredondados (milhões); 2025 exato 2.447.694 (+3%, primeira alta após 6 anos de queda). 2024 foi o menor em 20 anos. 2026 ainda não fechado.",
     "fonte": "IBGE, Estatísticas do Registro Civil (09/12/2026)",
     "atualizado_em": "2026-12-09"
-  },
-  "obitos": {
-    "descricao": "Óbitos ocorridos no Brasil por ano (IBGE, Estatísticas do Registro Civil), ao lado dos nascimentos para comparar a escala com as saídas fiscais.",
-    "ocorridos_por_ano": {
-      "2021": 1786347,
-      "2022": 1504763,
-      "2023": 1429575,
-      "2024": 1495386,
-      "2025": 1503267
-    },
-    "variacao_anual_pct": {
-      "2022": -15.8,
-      "2023": -5.0,
-      "2024": 4.6,
-      "2025": 0.5
-    },
-    "observacao": "2021 foi o pico da pandemia e recorde da série desde 1974. Óbitos ocorridos no ano, divulgados em 09/12/2026.",
-    "registrados_em_cartorio": {
-      "2024": 1516381,
-      "2025": 1524521
-    },
-    "perfil_2025": {
-      "idade_60_anos_ou_mais_pct": 72.6,
-      "causas_naturais_pct": 91.1,
-      "causas_externas_pct": 6.7
-    },
-    "saldo_natural": {
-      "descricao": "Nascimentos menos óbitos ocorridos. 2021-2024 aproximado (nascimentos arredondados); 2025 exato.",
-      "por_ano_aprox": {
-        "2021": 850000,
-        "2022": 1040000,
-        "2023": 1090000,
-        "2024": 882000,
-        "2025": 944427
-      },
-      "2025_exato": 944427,
-      "leitura": "O saldo natural encolheu de ~1,04 milhão em 2022 para ~882 mil em 2024 e 944.427 em 2025 (2.447.694 nascimentos - 1.503.267 óbitos). O saldo menor de 2021 (~850 mil) foi efeito da pandemia. As 48.131 saídas fiscais de 2026 equivalem a cerca de 5% desse saldo natural anual: o país cresce pouco por nascimento e ainda perde gente qualificada pela saída.",
-      "saidas_fiscais_2026_pct_do_saldo_natural_2025": 5.1
-    },
-    "fonte": "IBGE, Estatísticas do Registro Civil (divulgado 09/12/2026)",
-    "atualizado_em": "2026-12-15"
-  },
-  "concorrencia_importados": {
-    "descricao": "Casos em que a importação/concorrência estrangeira pressiona a indústria brasileira: importação disparando, imposto que favorece o produto importado pronto contra a matéria-prima nacional, fábrica brasileira parando ou cortando vagas. É seção de contexto: as empresas citadas podem já estar na lista principal (total_empresas) — não é contagem nova nem soma vagas.",
-    "total_casos": 1,
-    "casos": [
-      {
-        "empresa": "Mangels",
-        "setor": "Botijões de gás de cozinha (GLP)",
-        "cidade_uf": "Três Corações/MG",
-        "ja_na_lista_principal": true,
-        "o_que_aconteceu": "Maior fabricante brasileira de botijões (fundada em 1928) parou a linha de botijões de 14/12/2026 a 21/01/2027 (férias coletivas, pode prorrogar), sem pedidos para 2027, após a importação de botijões prontos da China disparar.",
-        "numeros": {
-          "importacao_china_2025_unidades": 29000,
-          "importacao_china_jan_set_2026_unidades": 1311000,
-          "importacao_variacao": "45x mais",
-          "participacao_importados_botijoes_novos_pct": 32.4,
-          "producao_mangels_antes_unidades_mes": 170000,
-          "producao_mangels_depois_unidades_mes": 40000,
-          "empregos_cortados_aprox": 400,
-          "imposto_importacao_chapa_de_aco_pct": 25,
-          "imposto_importacao_botijao_pronto_pct": 12.6
-        },
-        "disputa": "Mangels pediu (julho/2026) subir o imposto do botijão importado de 12,6% para 25%; o Sindigás pediu (junho/2026) isenção para importar até 10 milhões de botijões. Pedidos opostos na Camex, sem decisão até 04/12/2026.",
-        "outro_lado": "As distribuidoras (Sindigás) dizem que foram à China por preço e garantia de entrega, na corrida pela demanda do programa Gás do Povo (15 milhões de famílias). A Mangels diz ter capacidade de sobra (2,28 milhões de botijões/ano) e comprar o aço de fornecedores nacionais.",
-        "fonte": "Folha de S.Paulo, 04/12/2026, com dados do Sindigás (Sindicato Nacional das Empresas Distribuidoras de GLP)",
-        "data": "2026-12-04"
-      }
-    ]
+   }
   }
+ },
+ "nascimentos": {
+  "descricao": "Nascimentos registrados no Brasil (IBGE, Estatísticas do Registro Civil, divulgado 09/12/2026), para comparação de escala com as saídas fiscais.",
+  "por_ano": {
+   "2021": 2640000,
+   "2022": 2540000,
+   "2023": 2520000,
+   "2024": 2380000,
+   "2025": 2447694
+  },
+  "observacao": "2021-2024 arredondados (milhões); 2025 exato 2.447.694 (+3%, primeira alta após 6 anos de queda). 2024 foi o menor em 20 anos. 2026 ainda não fechado.",
+  "fonte": "IBGE, Estatísticas do Registro Civil (09/12/2026)",
+  "atualizado_em": "2026-12-09"
+ },
+ "obitos": {
+  "descricao": "Óbitos ocorridos no Brasil por ano (IBGE, Estatísticas do Registro Civil), ao lado dos nascimentos para comparar a escala com as saídas fiscais.",
+  "ocorridos_por_ano": {
+   "2021": 1786347,
+   "2022": 1504763,
+   "2023": 1429575,
+   "2024": 1495386,
+   "2025": 1503267
+  },
+  "variacao_anual_pct": {
+   "2022": -15.8,
+   "2023": -5.0,
+   "2024": 4.6,
+   "2025": 0.5
+  },
+  "observacao": "2021 foi o pico da pandemia e recorde da série desde 1974. Óbitos ocorridos no ano, divulgados em 09/12/2026.",
+  "registrados_em_cartorio": {
+   "2024": 1516381,
+   "2025": 1524521
+  },
+  "perfil_2025": {
+   "idade_60_anos_ou_mais_pct": 72.6,
+   "causas_naturais_pct": 91.1,
+   "causas_externas_pct": 6.7
+  },
+  "saldo_natural": {
+   "descricao": "Nascimentos menos óbitos ocorridos. 2021-2024 aproximado (nascimentos arredondados); 2025 exato.",
+   "por_ano_aprox": {
+    "2021": 850000,
+    "2022": 1040000,
+    "2023": 1090000,
+    "2024": 882000,
+    "2025": 944427
+   },
+   "2025_exato": 944427,
+   "leitura": "O saldo natural encolheu de ~1,04 milhão em 2022 para ~882 mil em 2024 e 944.427 em 2025 (2.447.694 nascimentos - 1.503.267 óbitos). O saldo menor de 2021 (~850 mil) foi efeito da pandemia. As 48.131 saídas fiscais de 2026 equivalem a cerca de 5% desse saldo natural anual: o país cresce pouco por nascimento e ainda perde gente qualificada pela saída.",
+   "saidas_fiscais_2026_pct_do_saldo_natural_2025": 5.1
+  },
+  "fonte": "IBGE, Estatísticas do Registro Civil (divulgado 09/12/2026)",
+  "atualizado_em": "2026-12-15"
+ },
+ "concorrencia_importados": {
+  "descricao": "Casos em que a importação/concorrência estrangeira pressiona a indústria brasileira: importação disparando, imposto que favorece o produto importado pronto contra a matéria-prima nacional, fábrica brasileira parando ou cortando vagas. É seção de contexto: as empresas citadas podem já estar na lista principal (total_empresas) — não é contagem nova nem soma vagas.",
+  "total_casos": 1,
+  "casos": [
+   {
+    "empresa": "Mangels",
+    "setor": "Botijões de gás de cozinha (GLP)",
+    "cidade_uf": "Três Corações/MG",
+    "ja_na_lista_principal": true,
+    "o_que_aconteceu": "Maior fabricante brasileira de botijões (fundada em 1928) parou a linha de botijões de 14/12/2026 a 21/01/2027 (férias coletivas, pode prorrogar), sem pedidos para 2027, após a importação de botijões prontos da China disparar.",
+    "numeros": {
+     "importacao_china_2025_unidades": 29000,
+     "importacao_china_jan_set_2026_unidades": 1311000,
+     "importacao_variacao": "45x mais",
+     "participacao_importados_botijoes_novos_pct": 32.4,
+     "producao_mangels_antes_unidades_mes": 170000,
+     "producao_mangels_depois_unidades_mes": 40000,
+     "empregos_cortados_aprox": 400,
+     "imposto_importacao_chapa_de_aco_pct": 25,
+     "imposto_importacao_botijao_pronto_pct": 12.6
+    },
+    "disputa": "Mangels pediu (julho/2026) subir o imposto do botijão importado de 12,6% para 25%; o Sindigás pediu (junho/2026) isenção para importar até 10 milhões de botijões. Pedidos opostos na Camex, sem decisão até 04/12/2026.",
+    "outro_lado": "As distribuidoras (Sindigás) dizem que foram à China por preço e garantia de entrega, na corrida pela demanda do programa Gás do Povo (15 milhões de famílias). A Mangels diz ter capacidade de sobra (2,28 milhões de botijões/ano) e comprar o aço de fornecedores nacionais.",
+    "fonte": "Folha de S.Paulo, 04/12/2026, com dados do Sindigás (Sindicato Nacional das Empresas Distribuidoras de GLP)",
+    "data": "2026-12-04"
+   }
+  ]
+ },
+ "mapa_empresas": {
+  "descricao": "Pontos do mapa das empresas da lista: coordenadas aproximadas do município (tabela própria do script, sem API externa). Casos nacionais/sem cidade única ficam em sem_ponto, sem coordenada inventada.",
+  "total_empresas": 60,
+  "com_ponto": 48,
+  "sem_ponto_total": 12,
+  "pontos": [
+   {
+    "n": 1,
+    "empresa": "Grupo Bimbo",
+    "cidade_uf": "Guarapuava/PR",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "100+",
+    "mes_anuncio": "2026-12",
+    "data_nota": "fechou em 02/12/2026",
+    "lat": -25.39,
+    "lon": -51.46
+   },
+   {
+    "n": 2,
+    "empresa": "ABB",
+    "cidade_uf": "Contagem/MG",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~300",
+    "mes_anuncio": "2026-11",
+    "data_nota": "anúncio em 12/11/2026, fechamento até o fim do 2º tri/2027",
+    "lat": -19.93,
+    "lon": -44.05
+   },
+   {
+    "n": 3,
+    "empresa": "Toyota",
+    "cidade_uf": "Indaiatuba/SP",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~1500",
+    "mes_anuncio": "2026-06",
+    "data_nota": "fechou em 30/06/2026",
+    "lat": -23.09,
+    "lon": -47.21
+   },
+   {
+    "n": 4,
+    "empresa": "Kohler",
+    "cidade_uf": "Andradas/MG",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "400+",
+    "mes_anuncio": "2026-08",
+    "data_nota": "anúncio em 31/08/2026",
+    "lat": -22.07,
+    "lon": -46.57
+   },
+   {
+    "n": 5,
+    "empresa": "Isover",
+    "cidade_uf": "São Paulo/SP",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~150",
+    "mes_anuncio": "2026-07",
+    "data_nota": "fechou em 04/07/2026",
+    "lat": -23.55,
+    "lon": -46.63
+   },
+   {
+    "n": 6,
+    "empresa": "Adama",
+    "cidade_uf": "Taquari/RS",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "62",
+    "mes_anuncio": "2026-11",
+    "data_nota": "anúncio em 09/11/2026",
+    "lat": -29.8,
+    "lon": -51.86
+   },
+   {
+    "n": 7,
+    "empresa": "Medabil",
+    "cidade_uf": "Chapecó/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "70",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 07–08/12/2026",
+    "lat": -27.1,
+    "lon": -52.62
+   },
+   {
+    "n": 8,
+    "empresa": "Parker Hannifin",
+    "cidade_uf": "Jacareí/SP",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~100",
+    "mes_anuncio": "2026-07",
+    "data_nota": "anúncio em 17/07/2026",
+    "lat": -23.3,
+    "lon": -45.97
+   },
+   {
+    "n": 9,
+    "empresa": "Sasazaki",
+    "cidade_uf": "Marília/SP",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~60",
+    "mes_anuncio": "2026-09",
+    "data_nota": "25/09/2026",
+    "lat": -22.21,
+    "lon": -49.95
+   },
+   {
+    "n": 10,
+    "empresa": "Morita Motors",
+    "cidade_uf": "Schroeder/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "80+",
+    "mes_anuncio": "2026-10",
+    "data_nota": "comunicado em 29/10/2026",
+    "lat": -26.41,
+    "lon": -49.07
+   },
+   {
+    "n": 11,
+    "empresa": "Gerdau",
+    "cidade_uf": "Divinópolis/MG",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "280",
+    "mes_anuncio": "2026-11",
+    "data_nota": "encerramento confirmado em 03/11/2026",
+    "lat": -20.14,
+    "lon": -44.88
+   },
+   {
+    "n": 12,
+    "empresa": "Cisam",
+    "cidade_uf": "Pará de Minas/MG",
+    "categoria": "Reduzindo produção / paralisando",
+    "vagas": "~70",
+    "mes_anuncio": "2026-11",
+    "data_nota": "anúncio em 05/11/2026",
+    "lat": -19.86,
+    "lon": -44.61
+   },
+   {
+    "n": 13,
+    "empresa": "JMN Mineração",
+    "cidade_uf": "MG",
+    "categoria": "Reduzindo produção / paralisando",
+    "vagas": "49",
+    "mes_anuncio": "2026-10",
+    "data_nota": "suspensão em 07/10/2026",
+    "lat": -20.53,
+    "lon": -44.32
+   },
+   {
+    "n": 14,
+    "empresa": "Cabo Verde Mineração",
+    "cidade_uf": "MG",
+    "categoria": "Reduzindo produção / paralisando",
+    "vagas": "~10",
+    "mes_anuncio": "2026-09",
+    "data_nota": "paralisação em setembro/2026",
+    "lat": -21.47,
+    "lon": -46.35
+   },
+   {
+    "n": 15,
+    "empresa": "Vetorial",
+    "cidade_uf": "Ribas do Rio Pardo/MS",
+    "categoria": "Reduzindo produção / paralisando",
+    "vagas": "220 em risco",
+    "mes_anuncio": "2026-11",
+    "data_nota": "anúncio em 04/11/2026",
+    "lat": -20.44,
+    "lon": -53.76
+   },
+   {
+    "n": 17,
+    "empresa": "Yaskawa",
+    "cidade_uf": "Diadema/SP",
+    "categoria": "Saindo do Brasil / encerrando operação",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 07/12/2026",
+    "lat": -23.69,
+    "lon": -46.62
+   },
+   {
+    "n": 18,
+    "empresa": "Mangels",
+    "cidade_uf": "Três Corações/MG",
+    "categoria": "Reduzindo produção / paralisando",
+    "vagas": "~400",
+    "mes_anuncio": "2026-12",
+    "data_nota": "paralisação a partir de 14/12/2026",
+    "lat": -21.69,
+    "lon": -45.26
+   },
+   {
+    "n": 23,
+    "empresa": "Inter",
+    "cidade_uf": "Belo Horizonte/MG",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~240",
+    "mes_anuncio": "2026-11",
+    "data_nota": "24/11/2026",
+    "lat": -19.92,
+    "lon": -43.94
+   },
+   {
+    "n": 25,
+    "empresa": "Fernanda Yamamoto",
+    "cidade_uf": "SP",
+    "categoria": "Saindo do Brasil / encerrando operação",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 07/12/2026",
+    "lat": -23.55,
+    "lon": -46.63
+   },
+   {
+    "n": 26,
+    "empresa": "SBT",
+    "cidade_uf": "São Paulo/SP",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "217",
+    "mes_anuncio": "2026-12",
+    "data_nota": "comunicado em 09/12/2026",
+    "lat": -23.55,
+    "lon": -46.63
+   },
+   {
+    "n": 27,
+    "empresa": "TV Gazeta",
+    "cidade_uf": "São Paulo/SP",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~30",
+    "mes_anuncio": "2026-12",
+    "data_nota": "04/12/2026",
+    "lat": -23.55,
+    "lon": -46.63
+   },
+   {
+    "n": 28,
+    "empresa": "Lunelli",
+    "cidade_uf": "Luiz Alves/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~100",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 09/12/2026",
+    "lat": -26.72,
+    "lon": -48.93
+   },
+   {
+    "n": 29,
+    "empresa": "Grupo Cativa",
+    "cidade_uf": "SC/MS",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "184",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 07/12/2026",
+    "lat": -26.74,
+    "lon": -49.27
+   },
+   {
+    "n": 30,
+    "empresa": "Super Barão",
+    "cidade_uf": "Goiânia/GO",
+    "categoria": "Fechando lojas / varejo",
+    "vagas": "~800",
+    "mes_anuncio": "2026-11",
+    "data_nota": "pedido de falência em 30/11/2026",
+    "lat": -16.68,
+    "lon": -49.25
+   },
+   {
+    "n": 31,
+    "empresa": "Metalgráfica Iguaçu / CSN",
+    "cidade_uf": "Ponta Grossa/PR",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~100",
+    "mes_anuncio": "2026-12",
+    "data_nota": "encerramento em 01/12/2026",
+    "lat": -25.09,
+    "lon": -50.16
+   },
+   {
+    "n": 32,
+    "empresa": "Karsten",
+    "cidade_uf": "Ibirama/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~75",
+    "mes_anuncio": "2026-10",
+    "data_nota": "anúncio em 29/10/2026",
+    "lat": -27.06,
+    "lon": -49.52
+   },
+   {
+    "n": 33,
+    "empresa": "Haribo",
+    "cidade_uf": "Bauru/SP",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~150",
+    "mes_anuncio": "2026-04",
+    "data_nota": "anúncio em 29/04/2026",
+    "lat": -22.31,
+    "lon": -49.06
+   },
+   {
+    "n": 37,
+    "empresa": "Âncora Consórcios",
+    "cidade_uf": "Franca/SP",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "120+",
+    "mes_anuncio": "2026-11",
+    "data_nota": "fim de novembro/2026",
+    "lat": -20.54,
+    "lon": -47.4
+   },
+   {
+    "n": 38,
+    "empresa": "Primo Tedesco",
+    "cidade_uf": "Lages/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~200",
+    "mes_anuncio": "2026-11",
+    "data_nota": "comunicado em 30/11/2026",
+    "lat": -27.82,
+    "lon": -50.33
+   },
+   {
+    "n": 39,
+    "empresa": "Pérola Supermercados",
+    "cidade_uf": "Anápolis/GO",
+    "categoria": "Fechando lojas / varejo",
+    "vagas": "~150",
+    "mes_anuncio": "2026-11",
+    "data_nota": "anúncio em 29/11/2026",
+    "lat": -16.33,
+    "lon": -48.95
+   },
+   {
+    "n": 40,
+    "empresa": "Cerâmica Incefra",
+    "cidade_uf": "Cordeirópolis/SP",
+    "categoria": "Reduzindo produção / paralisando",
+    "vagas": "~265",
+    "mes_anuncio": "2026-11",
+    "data_nota": "anúncio em 03–04/11/2026",
+    "lat": -22.48,
+    "lon": -47.45
+   },
+   {
+    "n": 41,
+    "empresa": "Calçados Tabita",
+    "cidade_uf": "Igrejinha/RS",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~200",
+    "mes_anuncio": "2026-03",
+    "data_nota": "produção encerrada em março/2026",
+    "lat": -29.57,
+    "lon": -50.79
+   },
+   {
+    "n": 42,
+    "empresa": "Móveis Três Irmãos",
+    "cidade_uf": "Campo Alegre/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~301",
+    "mes_anuncio": "2026-08",
+    "data_nota": "falência decretada em 10/08/2026",
+    "lat": -26.19,
+    "lon": -49.27
+   },
+   {
+    "n": 43,
+    "empresa": "Fredini Alimentos (Grupo Fictor)",
+    "cidade_uf": "Maravilhas/MG",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "303",
+    "mes_anuncio": "2026-09",
+    "data_nota": "demissões em 01/09/2026",
+    "lat": -19.51,
+    "lon": -44.67
+   },
+   {
+    "n": 44,
+    "empresa": "BrasPine",
+    "cidade_uf": "Jaguariaíva e Telêmaco Borba/PR",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~180",
+    "mes_anuncio": "2026-11",
+    "data_nota": "12/11/2026",
+    "lat": -24.25,
+    "lon": -49.71
+   },
+   {
+    "n": 46,
+    "empresa": "Sankhya",
+    "cidade_uf": "Uberlândia/MG",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "140",
+    "mes_anuncio": "2026-12",
+    "data_nota": "09/12/2026",
+    "lat": -18.91,
+    "lon": -48.28
+   },
+   {
+    "n": 47,
+    "empresa": "Record",
+    "cidade_uf": "São Paulo/SP",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "110",
+    "mes_anuncio": "2026-11",
+    "data_nota": "cortes desde novembro/2026",
+    "lat": -23.55,
+    "lon": -46.63
+   },
+   {
+    "n": 48,
+    "empresa": "Nubank",
+    "cidade_uf": "São Paulo/SP",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~30",
+    "mes_anuncio": "2026-11",
+    "data_nota": "03/11/2026",
+    "lat": -23.55,
+    "lon": -46.63
+   },
+   {
+    "n": 50,
+    "empresa": "Correio Braziliense",
+    "cidade_uf": "Brasília/DF",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "até 50",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 11/12/2026",
+    "lat": -15.79,
+    "lon": -47.88
+   },
+   {
+    "n": 51,
+    "empresa": "+Energia",
+    "cidade_uf": "Ribas do Rio Pardo/MS",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~89",
+    "mes_anuncio": "2026-12",
+    "data_nota": "encerramento em 11/12/2026",
+    "lat": -20.44,
+    "lon": -53.76
+   },
+   {
+    "n": 52,
+    "empresa": "J. Jacometi",
+    "cidade_uf": "Franca/SP",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~80",
+    "mes_anuncio": "2026-11",
+    "data_nota": "novembro/2026",
+    "lat": -20.54,
+    "lon": -47.4
+   },
+   {
+    "n": 53,
+    "empresa": "Calçados Q-Sonho",
+    "cidade_uf": "Três Coroas/RS",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~56",
+    "mes_anuncio": "2026-11",
+    "data_nota": "anúncio em 23/11/2026",
+    "lat": -29.51,
+    "lon": -50.78
+   },
+   {
+    "n": 54,
+    "empresa": "Hélios Coletivos e Cargas",
+    "cidade_uf": "Carazinho/RS",
+    "categoria": "Saindo do Brasil / encerrando operação",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-12",
+    "data_nota": "falência decretada em 01/12/2026",
+    "lat": -28.29,
+    "lon": -52.79
+   },
+   {
+    "n": 55,
+    "empresa": "Maré Mansa",
+    "cidade_uf": "Currais Novos/RN",
+    "categoria": "Fechando lojas / varejo",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-11",
+    "data_nota": "falência decretada em 26/11/2026",
+    "lat": -6.26,
+    "lon": -36.51
+   },
+   {
+    "n": 56,
+    "empresa": "Inonibrás",
+    "cidade_uf": "Pirapora/MG",
+    "categoria": "Reduzindo produção / paralisando",
+    "vagas": "~150",
+    "mes_anuncio": "2026-11",
+    "data_nota": "divulgado em 20/11/2026",
+    "lat": -17.35,
+    "lon": -44.94
+   },
+   {
+    "n": 57,
+    "empresa": "Rotavi Industrial",
+    "cidade_uf": "Várzea da Palma/MG",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-11",
+    "data_nota": "divulgado em 20/11/2026",
+    "lat": -17.6,
+    "lon": -44.73
+   },
+   {
+    "n": 58,
+    "empresa": "R2 Injetados Nordeste (RDois)",
+    "cidade_uf": "Nazaré/BA",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "129",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 10/12/2026",
+    "lat": -13.04,
+    "lon": -39.01
+   },
+   {
+    "n": 60,
+    "empresa": "Grupo COT / Hospital COT",
+    "cidade_uf": "Salvador/BA",
+    "categoria": "Saindo do Brasil / encerrando operação",
+    "vagas": "não informado (falência decretada 14/12/2026)",
+    "mes_anuncio": "2026-12",
+    "data_nota": "falência decretada em 14/12/2026",
+    "lat": -12.97,
+    "lon": -38.5
+   }
+  ],
+  "sem_ponto": [
+   {
+    "n": 16,
+    "empresa": "Nutrien Brasil",
+    "cidade_uf": "Brasil",
+    "categoria": "Saindo do Brasil / encerrando operação",
+    "vagas": "~800",
+    "mes_anuncio": "2026-12",
+    "data_nota": "dezembro/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 19,
+    "empresa": "Globo / Jornal Extra",
+    "cidade_uf": "Brasil",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~50",
+    "mes_anuncio": "2026-12",
+    "data_nota": "01/12/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 20,
+    "empresa": "Grupo Mateus",
+    "cidade_uf": "Norte/Nordeste",
+    "categoria": "Fechando lojas / varejo",
+    "vagas": "6673",
+    "mes_anuncio": "2026-03",
+    "data_nota": "redução líquida do fim de 2025 ao 1º tri/2026 (mês aproximado)",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 21,
+    "empresa": "Casas Bahia",
+    "cidade_uf": "Brasil",
+    "categoria": "Fechando lojas / varejo",
+    "vagas": "~1900",
+    "mes_anuncio": "2026-08",
+    "data_nota": "13–14/08/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 22,
+    "empresa": "Banco BV",
+    "cidade_uf": "Brasil",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "275",
+    "mes_anuncio": "2026-11",
+    "data_nota": "novembro/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 24,
+    "empresa": "Itaú",
+    "cidade_uf": "Brasil",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "123",
+    "mes_anuncio": "2026-11",
+    "data_nota": "novembro/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 34,
+    "empresa": "Häagen-Dazs / General Mills",
+    "cidade_uf": "Brasil",
+    "categoria": "Saindo do Brasil / encerrando operação",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-08",
+    "data_nota": "anúncio em 25/08/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 35,
+    "empresa": "Mosaic",
+    "cidade_uf": "Brasil",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 10/12/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 36,
+    "empresa": "Lavoro Agro Holding",
+    "cidade_uf": "SP/MG/GO",
+    "categoria": "Fechando lojas / varejo",
+    "vagas": "~265",
+    "mes_anuncio": "2026-07",
+    "data_nota": "plano anunciado em 07–09/07/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 45,
+    "empresa": "Clicksign",
+    "cidade_uf": "Brasil",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "50+",
+    "mes_anuncio": "2026-12",
+    "data_nota": "início de dezembro/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 49,
+    "empresa": "Galapagos Capital",
+    "cidade_uf": "Brasil",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "45",
+    "mes_anuncio": "2026-11",
+    "data_nota": "novembro/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 59,
+    "empresa": "Nomad",
+    "cidade_uf": "Brasil",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~100 (estimativa de ex-funcionários, não confirmado)",
+    "mes_anuncio": "2026-11",
+    "data_nota": "19/11/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   }
+  ]
+ },
+ "linha_do_tempo": {
+  "descricao": "Empresas e vagas por mês do anúncio/notícia registrado na varredura (não é a data de cada demissão; parte é anunciada para o futuro). Vagas aproximadas; sem número informado não soma. Grupo Mateus (6.673, fim de 2025 ao 1º tri/2026) está em 2026-03 como mês aproximado.",
+  "por_mes": [
+   {
+    "mes": "2026-03",
+    "empresas": 2,
+    "vagas_aprox": 6873,
+    "sem_numero": 0,
+    "nomes": [
+     "Grupo Mateus",
+     "Calçados Tabita"
+    ],
+    "acumulado_empresas": 2,
+    "acumulado_vagas_aprox": 6873
+   },
+   {
+    "mes": "2026-04",
+    "empresas": 1,
+    "vagas_aprox": 150,
+    "sem_numero": 0,
+    "nomes": [
+     "Haribo"
+    ],
+    "acumulado_empresas": 3,
+    "acumulado_vagas_aprox": 7023
+   },
+   {
+    "mes": "2026-06",
+    "empresas": 1,
+    "vagas_aprox": 1500,
+    "sem_numero": 0,
+    "nomes": [
+     "Toyota"
+    ],
+    "acumulado_empresas": 4,
+    "acumulado_vagas_aprox": 8523
+   },
+   {
+    "mes": "2026-07",
+    "empresas": 3,
+    "vagas_aprox": 515,
+    "sem_numero": 0,
+    "nomes": [
+     "Isover",
+     "Parker Hannifin",
+     "Lavoro Agro Holding"
+    ],
+    "acumulado_empresas": 7,
+    "acumulado_vagas_aprox": 9038
+   },
+   {
+    "mes": "2026-08",
+    "empresas": 4,
+    "vagas_aprox": 2601,
+    "sem_numero": 1,
+    "nomes": [
+     "Kohler",
+     "Casas Bahia",
+     "Häagen-Dazs / General Mills",
+     "Móveis Três Irmãos"
+    ],
+    "acumulado_empresas": 11,
+    "acumulado_vagas_aprox": 11639
+   },
+   {
+    "mes": "2026-09",
+    "empresas": 3,
+    "vagas_aprox": 373,
+    "sem_numero": 0,
+    "nomes": [
+     "Sasazaki",
+     "Cabo Verde Mineração",
+     "Fredini Alimentos (Grupo Fictor)"
+    ],
+    "acumulado_empresas": 14,
+    "acumulado_vagas_aprox": 12012
+   },
+   {
+    "mes": "2026-10",
+    "empresas": 3,
+    "vagas_aprox": 204,
+    "sem_numero": 0,
+    "nomes": [
+     "Morita Motors",
+     "JMN Mineração",
+     "Karsten"
+    ],
+    "acumulado_empresas": 17,
+    "acumulado_vagas_aprox": 12216
+   },
+   {
+    "mes": "2026-11",
+    "empresas": 23,
+    "vagas_aprox": 3856,
+    "sem_numero": 2,
+    "nomes": [
+     "ABB",
+     "Adama",
+     "Gerdau",
+     "Cisam",
+     "Vetorial",
+     "Banco BV",
+     "Inter",
+     "Itaú",
+     "Super Barão",
+     "Âncora Consórcios",
+     "Primo Tedesco",
+     "Pérola Supermercados",
+     "Cerâmica Incefra",
+     "BrasPine",
+     "Record",
+     "Nubank",
+     "Galapagos Capital",
+     "J. Jacometi",
+     "Calçados Q-Sonho",
+     "Maré Mansa",
+     "Inonibrás",
+     "Rotavi Industrial",
+     "Nomad"
+    ],
+    "acumulado_empresas": 40,
+    "acumulado_vagas_aprox": 16072
+   },
+   {
+    "mes": "2026-12",
+    "empresas": 20,
+    "vagas_aprox": 2509,
+    "sem_numero": 5,
+    "nomes": [
+     "Grupo Bimbo",
+     "Medabil",
+     "Nutrien Brasil",
+     "Yaskawa",
+     "Mangels",
+     "Globo / Jornal Extra",
+     "Fernanda Yamamoto",
+     "SBT",
+     "TV Gazeta",
+     "Lunelli",
+     "Grupo Cativa",
+     "Metalgráfica Iguaçu / CSN",
+     "Mosaic",
+     "Clicksign",
+     "Sankhya",
+     "Correio Braziliense",
+     "+Energia",
+     "Hélios Coletivos e Cargas",
+     "R2 Injetados Nordeste (RDois)",
+     "Grupo COT / Hospital COT"
+    ],
+    "acumulado_empresas": 60,
+    "acumulado_vagas_aprox": 18581
+   }
+  ],
+  "total_empresas": 60,
+  "total_vagas_aprox": 18581
+ }
 }

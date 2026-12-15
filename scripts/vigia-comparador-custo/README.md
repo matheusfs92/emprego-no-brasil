@@ -46,3 +46,7 @@ não acorda com o backlog inteiro de notícias antigas.
   Conferir sempre período e valor na fonte oficial antes de usar.
 - O filtro de palavras é heurístico: pode deixar passar ruído e pode perder
   uma divulgação com título atípico. Ajustar `PALAVRAS_SINAL`/`CONSULTAS`.
+
+## Estrutura dividida do site (15/12/2026)
+
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **comparador.html (Brasil x Argentina x México) e custo-de-vida-e-vagas.html (custo de vida)**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.

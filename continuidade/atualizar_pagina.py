@@ -9,6 +9,9 @@ O que ele faz, de uma vez só (regra de sincronização de 14/12/2026):
      empresas_por_estado somando o total, vagas_afetadas_aprox).
   2. Atualiza o index.html (data, card de total, card de vagas, linha nova na tabela
      de empresas, gráfico por estado refeito, barra nova no histórico e cache-bust ?v=).
+     Na estrutura dividida do site (15/12/2026) tabela/cards/gráfico ficam na
+     página principal mesmo; as páginas temáticas não mudam com empresa nova,
+     mas o mapa (principal) precisa ser regerado pelo script do mapa.
   3. Faz backup (.bak) dos dois arquivos antes de mexer.
   4. Recusa duplicar empresa que já está na lista.
   5. Imprime um checklist de verificação no final.
@@ -325,8 +328,10 @@ def checklist(dados, hoje, avisos):
           "por estado conferidos no navegador")
     print("[ ] ATENÇÃO: as imagens parte1/2/3 e resumo continuam sendo as da "
           "atualização anterior. Gere imagens novas ou avise no post que são da data anterior.")
-    print("[ ] Subir dados.json e index.html para o GitHub (o site atualiza sozinho "
-          "em 1-2 minutos)")
+    print("[ ] Regerar mapa + linha do tempo (scripts/mapa-linha-tempo) e rodar "
+          "scripts/divisao-paginas/dividir_paginas.py (estrutura dividida)")
+    print("[ ] Subir dados.json, index.html e páginas temáticas para o GitHub "
+          "(o site atualiza sozinho em 1-2 minutos)")
     print(f"[ ] Conferir AO VIVO com link novo (evita cache velho no celular):")
     print(f"    https://matheusfs92.github.io/emprego-no-brasil/?v={hoje.replace('-', '')}")
     print(f"    https://matheusfs92.github.io/emprego-no-brasil/dados.json?v={hoje.replace('-', '')}")

@@ -30,3 +30,7 @@ python3 vigia_importados.py            # modo hook (grava estado)
 ```
 
 Log: `vigia-importados.log` nesta pasta.
+
+## Estrutura dividida do site (15/12/2026)
+
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **importados.html (concorrência dos importados)**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.

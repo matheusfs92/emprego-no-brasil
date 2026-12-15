@@ -2,7 +2,9 @@
 """Conferidor de links dos sites do Matheus (só biblioteca padrão).
 
 Baixa as páginas principais dos dois sites (e as páginas internas .html
-ligadas a partir delas, até um limite), extrai links href/src/srcset/poster,
+ligadas a partir delas, até um limite; no site de emprego, dividido em
+principal + 9 páginas temáticas em 15/12/2026, as temáticas são
+semeadas explicitamente e todas são testadas), extrai links href/src/srcset/poster,
 testa cada link único com HEAD (GET leve de reserva) e classifica:
 
   ok            -> resposta 2xx/3xx
@@ -55,7 +57,15 @@ CANAL_YOUTUBE = {"nome": "Matheus F", "handle": "@matheus4424",
                  "channel_id": "UCt3vh7PRPcTl9EDextPJZVw"}
 SITE_VIDEO = "https://matheusfs92.github.io/emprego-no-brasil/"
 UA = "conferidor-links-matheus/1.0 (+https://matheusfs92.github.io/emprego-no-brasil/)"
-MAX_PAGINAS_POR_SITE = 12
+MAX_PAGINAS_POR_SITE = 24
+# Site de emprego dividido em páginas (15/12/2026): principal + temáticas.
+# Semeadas explicitamente para o conferidor testar todas, mesmo se algum
+# cartão de navegação sumir da principal.
+PAGINAS_TEMATICAS_EMPREGO = [
+    "estabelecimentos.html", "quem-investiu.html", "promessas.html",
+    "importados.html", "comparador.html", "custo-de-vida-e-vagas.html",
+    "custo-empregar-2027.html", "saidas-fiscais.html", "economia.html",
+]
 IGNORAR_ESQUEMAS = ("mailto:", "tel:", "javascript:", "data:", "blob:", "sms:")
 
 
@@ -226,6 +236,9 @@ def coletar(site, timeout, pausa):
     """Baixa a página principal + internas ligadas; devolve {url: pagina_origem}."""
     prefixo = urllib.parse.urlparse(site["url"]).path
     fila = [site["url"]]
+    if site["nome"] == "emprego":
+        fila += [urllib.parse.urljoin(site["url"], p)
+                 for p in PAGINAS_TEMATICAS_EMPREGO]
     visitadas = set()
     encontrados = {}
     erros_pagina = []

@@ -1,7 +1,7 @@
 {
   "atualizado_em": "2026-12-15",
   "autor": "Matheus Farias (@matheusfs1992)",
-  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027 e projeções Focus. Atualizado diariamente quando há novidade.",
+  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
   "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
   "endpoints": {
     "dados": "https://matheusfs92.github.io/emprego-no-brasil/dados.json",
@@ -930,5 +930,33 @@
     },
     "fonte": "IBGE, Estatísticas do Registro Civil (divulgado 09/12/2026)",
     "atualizado_em": "2026-12-15"
+  },
+  "concorrencia_importados": {
+    "descricao": "Casos em que a importação/concorrência estrangeira pressiona a indústria brasileira: importação disparando, imposto que favorece o produto importado pronto contra a matéria-prima nacional, fábrica brasileira parando ou cortando vagas. É seção de contexto: as empresas citadas podem já estar na lista principal (total_empresas) — não é contagem nova nem soma vagas.",
+    "total_casos": 1,
+    "casos": [
+      {
+        "empresa": "Mangels",
+        "setor": "Botijões de gás de cozinha (GLP)",
+        "cidade_uf": "Três Corações/MG",
+        "ja_na_lista_principal": true,
+        "o_que_aconteceu": "Maior fabricante brasileira de botijões (fundada em 1928) parou a linha de botijões de 14/12/2026 a 21/01/2027 (férias coletivas, pode prorrogar), sem pedidos para 2027, após a importação de botijões prontos da China disparar.",
+        "numeros": {
+          "importacao_china_2025_unidades": 29000,
+          "importacao_china_jan_set_2026_unidades": 1311000,
+          "importacao_variacao": "45x mais",
+          "participacao_importados_botijoes_novos_pct": 32.4,
+          "producao_mangels_antes_unidades_mes": 170000,
+          "producao_mangels_depois_unidades_mes": 40000,
+          "empregos_cortados_aprox": 400,
+          "imposto_importacao_chapa_de_aco_pct": 25,
+          "imposto_importacao_botijao_pronto_pct": 12.6
+        },
+        "disputa": "Mangels pediu (julho/2026) subir o imposto do botijão importado de 12,6% para 25%; o Sindigás pediu (junho/2026) isenção para importar até 10 milhões de botijões. Pedidos opostos na Camex, sem decisão até 04/12/2026.",
+        "outro_lado": "As distribuidoras (Sindigás) dizem que foram à China por preço e garantia de entrega, na corrida pela demanda do programa Gás do Povo (15 milhões de famílias). A Mangels diz ter capacidade de sobra (2,28 milhões de botijões/ano) e comprar o aço de fornecedores nacionais.",
+        "fonte": "Folha de S.Paulo, 04/12/2026, com dados do Sindigás (Sindicato Nacional das Empresas Distribuidoras de GLP)",
+        "data": "2026-12-04"
+      }
+    ]
   }
 }

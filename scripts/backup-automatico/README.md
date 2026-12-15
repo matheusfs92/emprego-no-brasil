@@ -68,3 +68,7 @@ Só usa a biblioteca padrão do Python e o helper
 (`put-file matheusfs92/emprego-no-brasil <caminho> <arquivo-local> <mensagem>`).
 Sem a Muse, o mesmo envio pode ser feito pela página do GitHub
 ("Add file → Upload files") ou com `git` usando a conta do Matheus.
+
+## Estrutura dividida do site (15/12/2026)
+
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **index.html + todas as páginas temáticas .html do site dividido**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.

@@ -160,7 +160,13 @@ def vagas_txt(valor):
     v = str(valor).strip()
     if v.lower() in ("não informado", "nao informado", "n/inf.", "n/inf", ""):
         return "n/inf."
-    return re.sub(r"\d{4,}", lambda m: num(int(m.group())), v)
+    # Não põe ponto de milhar em ano de data (ex.: 14/12/2026 fica 2026).
+    return re.sub(
+        r"\d{4,}",
+        lambda m: m.group() if m.start() and m.string[m.start() - 1] == "/"
+        else num(int(m.group())),
+        v,
+    )
 
 
 # ---------------------------------------------------------------- blocos

@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-15T13:54:21-03:00",
- "total": 71,
+ "atualizado_em": "2026-12-15T14:38:37-03:00",
+ "total": 91,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -46,6 +46,33 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Arauco (Projeto Sucuriú)",
+   "cidade_uf": "Inocência/MS",
+   "tipo": "empresa",
+   "url_original": "https://agenciadenoticias.ms.gov.br/com-ambiente-positivo-em-ms-fabrica-de-celulose-vai-gerar-14-mil-empregos-e-levar-boom-economico-a-inocencia/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:01-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Asia Motors/Kia — fábrica na Bahia dos anos 1990",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2023/28072023-Segunda-Turma-devolve-a-primeira-instancia-execucao-fiscal-de-R--6-bilhoes-contra-a-Kia-Motors.aspx",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:35-03:00",
+   "status": "arquivada",
+   "titulo": "STJ devolve à primeira instância execução de R$ 6 bi contra a Kia",
+   "copia": "copias/asia-motors-kia-fabrica-na-bahia-dos-anos-1990-9ce04437.md",
+   "http": 200,
+   "detalhe": "4117 caracteres de texto extraídos.",
+   "url_final": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2023/28072023-Segunda-Turma-devolve-a-primeira-instancia-execucao-fiscal-de-R--6-bilhoes-contra-a-Kia-Motors.aspx"
+  },
+  {
    "empresa": "Babylândia",
    "cidade_uf": "Teresina/PI",
    "tipo": "empresa",
@@ -86,6 +113,32 @@
    "url_final": "https://maringafm.com.br/noticia/fabrica-demite-cerca-de-180-funcionarios-em-duas-cidades-do-parana"
   },
   {
+   "empresa": "BYD",
+   "cidade_uf": "Camaçari/BA",
+   "tipo": "empresa",
+   "url_original": "https://www.abdi.com.br/byd-inaugura-fabrica-de-veiculos-eletricos-e-hibridos-na-bahia/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:38-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "BYD Camaçari — empregos prometidos x reais",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.fieb.org.br/noticias/fieb-atesta-byd-ja-movimenta-r-103-bilhao-por-ano-em-massa-salarial-na-bahia-e-impulsiona-economia-regional/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:10-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 500,
+   "detalhe": "Site respondeu HTTP 500 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
    "empresa": "Cabo Verde Mineração",
    "cidade_uf": "MG",
    "tipo": "empresa",
@@ -124,6 +177,19 @@
    "http": 200,
    "detalhe": "12000 caracteres de texto extraídos.",
    "url_final": "https://pt.linkedin.com/posts/noel-budeguer_ind%C3%BAstria-empregos-riograndedosul-activity-7505290413704986624-j_i8"
+  },
+  {
+   "empresa": "Caoa Chery Jacareí/SP — reabertura para eletrificados",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.uol.com.br/carros/colunas/paula-gama/2026/12/01/como-chery-caminha-para-virar-um-conglomerado-com-ate-oito-marcas-no-brasil.htm",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:33-03:00",
+   "status": "erro",
+   "titulo": null,
+   "copia": null,
+   "http": null,
+   "detalhe": "Falha ao baixar: <urlopen error Tunnel connection failed: 403 Forbidden>"
   },
   {
    "empresa": "Casas Bahia",
@@ -192,6 +258,20 @@
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
+   "empresa": "Embraer",
+   "cidade_uf": "Brasil (sede São José dos Campos/SP e outras unidades)",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/02/governo-federal-e-embraer-anunciam-r-20-bilhoes-em-investimentos-no-brasil-ate-2030",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:05-03:00",
+   "status": "arquivada",
+   "titulo": "Governo Federal e Embraer anunciam R$ 20 bilhões em investimentos no Brasil até 2030 — Secretaria de Comunicação Social",
+   "copia": "copias/embraer-7ad1f8a7.md",
+   "http": 200,
+   "detalhe": "2518 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/02/governo-federal-e-embraer-anunciam-r-20-bilhoes-em-investimentos-no-brasil-ate-2030"
+  },
+  {
    "empresa": "Fernanda Yamamoto",
    "cidade_uf": "São Paulo/SP",
    "tipo": "empresa",
@@ -230,6 +310,20 @@
    "http": 200,
    "detalhe": "3697 caracteres de texto extraídos.",
    "url_final": "https://www.letsmoney.com.br/fintech/itau-bv-demissoes-sindicato-bancarios/"
+  },
+  {
+   "empresa": "General Motors (Chevrolet)",
+   "cidade_uf": "São Caetano do Sul/SP e São José dos Campos/SP (principalmente)",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/planalto/pt-br/vice-presidencia/central-de-conteudo/noticias/2026/gm-amplia-para-r-10-5-bilhoes-seu-plano-de-investimentos-no-brasil-ate-2028",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:48-03:00",
+   "status": "arquivada",
+   "titulo": "GM amplia para R$ 10,5 bilhões seu plano de investimentos no Brasil até 2028 — Planalto",
+   "copia": "copias/general-motors-chevrolet-e6ccb392.md",
+   "http": 200,
+   "detalhe": "2705 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/planalto/pt-br/vice-presidencia/central-de-conteudo/noticias/2026/gm-amplia-para-r-10-5-bilhoes-seu-plano-de-investimentos-no-brasil-ate-2028"
   },
   {
    "empresa": "Gerdau",
@@ -271,6 +365,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Grupo Boticário — nova fábrica em Pouso Alegre/MG",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.suldeminasonline.com.br/noticia/19483//cidades/grupo-boticario-suspende-construcao-de-fabrica-de-r-1-8-bilhao-em-pouso-alegre.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:30-03:00",
+   "status": "arquivada",
+   "titulo": "Grupo Boticário suspende construção de fábrica de R$ 1,8 bilhão em Pouso Alegre",
+   "copia": "copias/grupo-boticario-nova-fabrica-em-pouso-alegre-mg-e69028ce.md",
+   "http": 200,
+   "detalhe": "6192 caracteres de texto extraídos.",
+   "url_final": "https://www.suldeminasonline.com.br/noticia/19483//cidades/grupo-boticario-suspende-construcao-de-fabrica-de-r-1-8-bilhao-em-pouso-alegre.html"
+  },
+  {
    "empresa": "Grupo Cativa Têxtil (unidade Carisma Gestão de Pessoas)",
    "cidade_uf": "Rio dos Cedros/SC",
    "tipo": "empresa",
@@ -309,6 +417,48 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "GWM (Great Wall Motor)",
+   "cidade_uf": "Iracemápolis/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:40-03:00",
+   "status": "parcial",
+   "titulo": "Um ano após inauguração, fábrica da GWM em Iracemápolis consolida operação industrial e impulsiona crescimento da marca no Brasil",
+   "copia": "copias/gwm-great-wall-motor-c5fc85e0.md",
+   "http": 200,
+   "detalhe": "162 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil"
+  },
+  {
+   "empresa": "GWM Iracemápolis — 1.000 empregos até fim de 2025",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:13-03:00",
+   "status": "parcial",
+   "titulo": "Um ano após inauguração, fábrica da GWM em Iracemápolis consolida operação industrial e impulsiona crescimento da marca no Brasil",
+   "copia": "copias/gwm-iracemapolis-1-000-empregos-ate-fim-de-2025-c5fc85e0.md",
+   "http": 200,
+   "detalhe": "162 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil"
+  },
+  {
+   "empresa": "Gás do Povo — recarga gratuita para 15 milhões de famílias",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/mme/pt-br/assuntos/noticias/novembro-26/gas-do-povo-completa-um-ano-com-15-milhoes-de-familias-beneficiarias-em-todo-o-brasil",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:15-03:00",
+   "status": "arquivada",
+   "titulo": "Gás do Povo completa um ano com 15 milhões de famílias beneficiárias em todo o Brasil — Ministério de Minas e Energia",
+   "copia": "copias/gas-do-povo-recarga-gratuita-para-15-milhoes-de-familias-8bf7bfa1.md",
+   "http": 200,
+   "detalhe": "4944 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/mme/pt-br/assuntos/noticias/novembro-26/gas-do-povo-completa-um-ano-com-15-milhoes-de-familias-beneficiarias-em-todo-o-brasil"
   },
   {
    "empresa": "Haribo",
@@ -538,6 +688,19 @@
    "url_final": "https://www.facebook.com/story.php?story_fbid=1732112074937306&id=100044155913343&post_id=100044155913343_1732112074937306&rdid=vUuOIiyD8wUzhwwK&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fp%2F1Dwd99Avwb%2F"
   },
   {
+   "empresa": "Mercado Livre",
+   "cidade_uf": "Brasil (vários estados)",
+   "tipo": "empresa",
+   "url_original": "https://www.reuters.com/business/finance/mercadolibre-invest-11-billion-brazil-this-year-2026-03-24/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:03-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 401,
+   "detalhe": "Site respondeu HTTP 401 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
    "empresa": "Metalgráfica Iguaçu (Grupo CSN)",
    "cidade_uf": "Ponta Grossa/PR",
    "tipo": "empresa",
@@ -603,6 +766,20 @@
    "http": 200,
    "detalhe": "8862 caracteres de texto extraídos.",
    "url_final": "https://finsidersbrasil.com.br/gente-em-fintechs/lay-offs/nomad-demite-cerca-de-100-funcionarios-tres-dias-apos-aporte-milionario/"
+  },
+  {
+   "empresa": "Novo PAC — investimento e empregos",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/casacivil/pt-br/assuntos/noticias/2025/agosto/com-r-54-9-bilhoes-em-investimentos-novo-pac-acelera-modernizacao-dos-portos-e-apresenta-resultados-na-camara-dos-deputados",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:21-03:00",
+   "status": "arquivada",
+   "titulo": "Com R$ 54,9 bilhões em investimentos, Novo PAC acelera modernização dos portos e apresenta resultados na Câmara dos Deputados — Casa Civil",
+   "copia": "copias/novo-pac-investimento-e-empregos-fddccd04.md",
+   "http": 200,
+   "detalhe": "3376 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/casacivil/pt-br/assuntos/noticias/2025/agosto/com-r-54-9-bilhoes-em-investimentos-novo-pac-acelera-modernizacao-dos-portos-e-apresenta-resultados-na-camara-dos-deputados"
   },
   {
    "empresa": "Nubank",
@@ -714,6 +891,20 @@
    "url_final": "https://www.abi.org.br/demissoes-na-tv-podem-atingir-quase-500-profissionais-no-brasil/"
   },
   {
+   "empresa": "Renault Geely do Brasil",
+   "cidade_uf": "São José dos Pinhais/PR",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/09/em-reuniao-com-o-governo-federal-renault-geely-do-brasil-anuncia-novo-ciclo-de-r-2-bilhoes-em-investimentos",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:53-03:00",
+   "status": "arquivada",
+   "titulo": "Em reunião com o Governo Federal, Renault Geely do Brasil anuncia novo ciclo de R$ 2 bilhões em investimentos — Planalto",
+   "copia": "copias/renault-geely-do-brasil-5cd94887.md",
+   "http": 200,
+   "detalhe": "2560 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/09/em-reuniao-com-o-governo-federal-renault-geely-do-brasil-anuncia-novo-ciclo-de-r-2-bilhoes-em-investimentos"
+  },
+  {
    "empresa": "Rotavi Industrial (ferroligas/silício metálico)",
    "cidade_uf": "Várzea da Palma/MG",
    "tipo": "empresa",
@@ -782,6 +973,48 @@
    "url_final": "https://otterpie.com/pt/story/2778478"
   },
   {
+   "empresa": "Stellantis (Fiat/Jeep/Peugeot/Citroën)",
+   "cidade_uf": "Betim/MG, Porto Real/RJ e Goiana/PE",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/07/em-reuniao-no-palacio-do-planalto-stellantis-informa-investimento-de-r-30-bilhoes-no-brasil-entre-2025-e-2030-e-ampliacao-de-empregos",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:43-03:00",
+   "status": "arquivada",
+   "titulo": "Em reunião no Palácio do Planalto, Stellantis informa investimento de R$ 30 bilhões no Brasil, entre 2025 e 2030, e ampliação de empregos — Planalto",
+   "copia": "copias/stellantis-fiat-jeep-peugeot-citroen-b108d55e.md",
+   "http": 200,
+   "detalhe": "3244 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/07/em-reuniao-no-palacio-do-planalto-stellantis-informa-investimento-de-r-30-bilhoes-no-brasil-entre-2025-e-2030-e-ampliacao-de-empregos"
+  },
+  {
+   "empresa": "Stellantis — plano de R$ 30 bilhões (2025-2030)",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://timesbrasil.com.br/empresas-e-negocios/automotiva/com-avanco-da-china-stellantis-reagenda-projetos-no-brasil-e-relata-panico-entre-fornecedores/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:38:27-03:00",
+   "status": "arquivada",
+   "titulo": "Stellantis reagenda projetos no Brasil e relata pânico entre fornecedores - Times Brasil | CNBC",
+   "copia": "copias/stellantis-plano-de-r-30-bilhoes-2025-2030-5c82ebb0.md",
+   "http": 200,
+   "detalhe": "4371 caracteres de texto extraídos.",
+   "url_final": "https://timesbrasil.com.br/empresas-e-negocios/automotiva/com-avanco-da-china-stellantis-reagenda-projetos-no-brasil-e-relata-panico-entre-fornecedores/"
+  },
+  {
+   "empresa": "STIHL Brasil",
+   "cidade_uf": "São Leopoldo/RS (fábrica e Hub Latam)",
+   "tipo": "empresa",
+   "url_original": "https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/stihl-registra-recorde-de-faturamento",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:33-03:00",
+   "status": "arquivada",
+   "titulo": "STIHL Brasil registra resultado de R$ 4 bilhões em 2025 e inicia o ano do centenário da marca com novo recorde de faturamento",
+   "copia": "copias/stihl-brasil-c200f241.md",
+   "http": 200,
+   "detalhe": "7380 caracteres de texto extraídos.",
+   "url_final": "https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/stihl-registra-recorde-de-faturamento"
+  },
+  {
    "empresa": "Super Barão (Grupo Barão, supermercados)",
    "cidade_uf": "Goiânia/GO",
    "tipo": "empresa",
@@ -795,6 +1028,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Taurus",
+   "cidade_uf": "São Leopoldo/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.lrcadefenseconsulting.com/2026/12/taurus-inaugura-o-cerebro-tecnologico.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:29-03:00",
+   "status": "parcial",
+   "titulo": "LRCA: Taurus inaugura o cérebro tecnológico de suas fábricas no Brasil, nos EUA e na Índia, e anuncia aquisições",
+   "copia": "copias/taurus-a8c9169e.md",
+   "http": 200,
+   "detalhe": "159 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.lrcadefenseconsulting.com/2026/12/taurus-inaugura-o-cerebro-tecnologico.html"
+  },
+  {
    "empresa": "Toyota",
    "cidade_uf": "Indaiatuba/SP",
    "tipo": "empresa",
@@ -806,6 +1053,19 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Toyota do Brasil",
+   "cidade_uf": "Sorocaba/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.toyotacomunica.com.br/toyota-inaugura-nova-fabrica-em-sorocaba-sp-e-anuncia-producao-de-novo-modelo-hibrido-flex/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:36-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
    "empresa": "Turnes Bike Shop (Casa Turnes)",
@@ -845,6 +1105,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "WEG",
+   "cidade_uf": "Guaramirim/SC e Jaraguá do Sul/SC (BESS: Itajaí/SC)",
+   "tipo": "empresa",
+   "url_original": "https://observamais.com.br/weg-da-inicio-a-construcao-do-novo-parque-fabri/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-15T14:37:58-03:00",
+   "status": "arquivada",
+   "titulo": "WEG dá início a construção do novo parque fabril com a...",
+   "copia": "copias/weg-8c381c44.md",
+   "http": 200,
+   "detalhe": "3333 caracteres de texto extraídos.",
+   "url_final": "https://observamais.com.br/weg-da-inicio-a-construcao-do-novo-parque-fabri/"
   },
   {
    "empresa": "Yaskawa",
@@ -956,10 +1230,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 22,
+  "arquivada": 33,
   "sem_url_registrada": 40,
-  "bloqueada": 3,
-  "erro": 2,
-  "parcial": 4
+  "bloqueada": 8,
+  "erro": 3,
+  "parcial": 7
  }
 }

@@ -62,3 +62,7 @@ tudo que estiver nas fontes; confira antes de publicar).
   conta de ninguém; ele vigia o que é público.
 - Sinal ≠ vaga válida: pode estar vencida, ser republicação antiga ou
   anúncio sem empresa. Nunca publique a lista nova sem abrir cada link.
+
+## Estrutura dividida do site (15/12/2026)
+
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **custo-de-vida-e-vagas.html (vagas abertas na região)**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.

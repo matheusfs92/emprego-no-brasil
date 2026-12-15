@@ -38,6 +38,18 @@ QUERIES = [
     'Marcopolo OR Bograntex OR "Engenharia do Corpo" OR AgroGalaxy demissões fechamento',
 ]
 
+# Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
+# "Estabelecimentos que fecharam" no final da página. Nunca entram na
+# contagem das empresas principais nem nas vagas.
+ESTAB_QUERIES = [
+    '"fecha as portas" restaurante OR café OR pizzaria OR padaria Brasil',
+    '"encerra atividades" loja OR restaurante OR café "anos de história" Brasil',
+    '"anuncia fechamento" cafeteria OR restaurante OR loja tradicional Brasil',
+    '"último dia" "fecha as portas" comércio Brasil',
+    '"despedida" "fecha as portas" loja OR restaurante Brasil',
+    '"fechamento" "loja tradicional" comércio cidade Brasil',
+]
+
 # Empresas em monitoramento (fora das 57): novidade confirmada aqui DEVE acordar.
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura"]
@@ -62,6 +74,25 @@ FOREIGN = ["na alemanha", "nos estados unidos", "na argentina", "no paraguai",
            "na espanha", "no japao", "na coreia", "america do norte"]
 
 
+STRONG_ESTAB = ["fecha as portas", "fechar as portas", "fechou as portas",
+                "encerra atividades", "encerramento", "anuncia fechamento",
+                "fechamento", "ultimo dia", "despedida", "encerra",
+                "fecha", "fechou"]
+CONTEXT_ESTAB = ["restaurante", "cafe", "cafeteria", "pizzaria", "padaria",
+                 "sorveteria", "lanchonete", "barbearia", "livraria",
+                 "papelaria", "loja", "comercio", "mercado", "bar ",
+                 "anos de historia", "tradicional", "bike shop"]
+# "fecha" em manchete de finanças/esporte/acordo não é estabelecimento.
+EXCLUDE_ESTAB = ["fecha acordo", "fecha contrato", "fecha parceria",
+                 "fecha negocio", "fecha patrocinio", "no vermelho",
+                 "bolsa fecha", "dolar fecha", "mercado fecha",
+                 "fecha a semana", "fecha a rodada", "fecha etapa",
+                 "fecha com vitoria", "fecha com derrota", "fecha o ano",
+                 "fecha o mes", "fecha trimestre", "fecha semestre",
+                 "fecha 20", "fecha em alta", "fecha em baixa",
+                 "fecha aquisicao", "fecha compra", "fecha venda"]
+
+
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "")
     s = "".join(c for c in s if not unicodedata.combining(c))
@@ -84,7 +115,7 @@ def known_names():
                 if len(p) >= 4 and p not in ("inter", "record", "globo", "sbt"):
                     names.append(p)
         # aliases curtos mas inequívocos
-        names += ["sbt", "tv globo", "jornal extra"]
+        names += ["sbt", "tv globo", "jornal extra", "abb"]
     except Exception:
         # sem dados.json ao lado (uso no computador do Matheus): lista embutida
         for raw in EMPRESAS_CONHECIDAS:
@@ -92,7 +123,33 @@ def known_names():
                 p = norm(part)
                 if len(p) >= 4 and p not in ("inter", "record", "globo", "sbt"):
                     names.append(p)
-        names += ["sbt", "tv globo", "jornal extra"]
+        names += ["sbt", "tv globo", "jornal extra", "abb"]
+    return sorted(set(names))
+
+
+ESTAB_CONHECIDOS = ["Oni Coffee House", "Preta Cat Café",
+                   "Turnes Bike Shop (Casa Turnes)", "Babylândia",
+                   "Do'Art Pizzaria"]
+
+
+def known_estab_names():
+    """Nomes dos estabelecimentos já na aba separada (dedupe do sinal)."""
+    raw_names = []
+    try:
+        with open(DADOS, encoding="utf-8") as f:
+            data = json.load(f)
+        for c in data.get("estabelecimentos_fechados", {}).get("casos", []):
+            raw_names.append(c.get("nome", ""))
+    except Exception:
+        pass
+    if not raw_names:
+        raw_names = ESTAB_CONHECIDOS
+    names = []
+    for raw in raw_names:
+        for part in re.split(r"[/()]", raw):
+            p = norm(part)
+            if len(p) >= 4:
+                names.append(p)
     return sorted(set(names))
 
 
@@ -121,13 +178,31 @@ def fetch(query):
     return items
 
 
-def classify(item, known):
-    """Retorna (classe, motivo): novo | monitoramento | conhecido | ruido | estrangeiro | antigo"""
+def classify(item, known, known_estab=()):
+    """Retorna (classe, motivo): novo | estabelecimento | monitoramento |
+    conhecido | ruido | estrangeiro | antigo"""
     t = norm(item["title"])
     # título do Google News vem "Manchete - Veículo"; o veículo não deve filtrar
     head = t.rsplit(" - ", 1)[0] if " - " in t else t
     if any(x in head for x in EXCLUDE):
         return "ruido", "termo excluído"
+    if item.get("kind") == "estabelecimento":
+        if any(x in head for x in EXCLUDE_ESTAB):
+            return "ruido", "fecha de finanças/acordo, não estabelecimento"
+        for name in known_estab:
+            if re.search(r"\b" + re.escape(name) + r"\b", head):
+                return "conhecido", f"já está na aba de estabelecimentos: {name}"
+        for name in known:
+            if re.search(r"\b" + re.escape(name) + r"\b", head):
+                return "conhecido", f"já está na lista principal: {name}"
+        if not any(x in head for x in STRONG_ESTAB):
+            return "ruido", "sem palavra de fechamento (estabelecimento)"
+        if not any(x in head for x in CONTEXT_ESTAB):
+            return "ruido", "sem contexto de comércio (estabelecimento)"
+        if any(x in head for x in FOREIGN) and "brasil" not in head:
+            return "estrangeiro", "fechamento fora do Brasil"
+        return "estabelecimento", ("comércio pequeno fechando: vai para a aba "
+                                    "separada, fora da contagem principal")
     if not any(x in head for x in STRONG):
         return "ruido", "sem palavra-chave forte"
     if not any(x in head for x in CONTEXT):
@@ -167,7 +242,9 @@ def save_state(state):
 def collect():
     import time
     seen, items, errors = set(), [], []
-    for i, q in enumerate(QUERIES):
+    all_queries = [(q, "empresa") for q in QUERIES] + \
+                  [(q, "estabelecimento") for q in ESTAB_QUERIES]
+    for i, (q, kind) in enumerate(all_queries):
         if i:
             time.sleep(2)  # Google News limita rajada (HTTP 429)
         try:
@@ -181,6 +258,7 @@ def collect():
                 if iid not in seen:
                     seen.add(iid)
                     it["id"] = iid
+                    it["kind"] = kind
                     items.append(it)
         except Exception as exc:
             errors.append(f"{q}: {exc}")
@@ -195,17 +273,18 @@ def main():
     args = ap.parse_args()
 
     known = known_names()
+    known_estab = known_estab_names()
     items, errors = collect()
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=72)
 
     classified = []
     for it in items:
-        cls, why = classify(it, known)
+        cls, why = classify(it, known, known_estab)
         recent = True
         if it["published"]:
             recent = datetime.fromisoformat(it["published"]) >= cutoff
-        if cls in ("novo", "monitoramento") and not recent:
+        if cls in ("novo", "monitoramento", "estabelecimento") and not recent:
             cls, why = "antigo", "publicado há mais de 72h"
         classified.append({**it, "class": cls, "why": why})
 
@@ -214,7 +293,7 @@ def main():
         counts[c["class"]] = counts.get(c["class"], 0) + 1
 
     if args.test:
-        for cls in ("novo", "monitoramento", "conhecido"):
+        for cls in ("novo", "estabelecimento", "monitoramento", "conhecido"):
             print(f"\n== {cls.upper()} ({counts.get(cls, 0)}) ==")
             for c in classified:
                 if c["class"] == cls:
@@ -229,7 +308,8 @@ def main():
     seen_ids = set(state.get("seen", [])) if state else set()
 
     fresh = [c for c in classified
-             if c["class"] in ("novo", "monitoramento") and c["id"] not in seen_ids]
+             if c["class"] in ("novo", "monitoramento", "estabelecimento")
+             and c["id"] not in seen_ids]
 
     # Baseline: primeira execução só semeia o estado, sem acordar ninguém
     # (o teste manual já mostrou o que havia hoje).

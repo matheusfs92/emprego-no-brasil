@@ -442,7 +442,9 @@
    "2023": 211.4,
    "2024": 117.8,
    "2025": 31.5,
-   "2026_12_meses_ate_out": 33.1
+   "2026_12_meses_ate_nov": 31.9,
+   "2026_acumulado_ano_ate_nov": 28.3,
+   "2026_nov_mes": 1.5
   },
   "venezuela_bcv": {
    "2020": 2959.8,
@@ -558,11 +560,14 @@
    "brasil_pct": 20.6,
    "linha": "Banco Mundial US$ 8,30/dia"
   },
-  "argentina_inflacao_out2026_pct": 33.1,
   "argentina_pobreza_1sem2026_pct": 32.3,
   "argentina_desemprego_pct": 7.9,
   "brasil_pobreza_oficial_pct": 24.8,
-  "brasil_desemprego_pct": 5.1
+  "brasil_desemprego_pct": 5.1,
+  "argentina_inflacao_nov2026_12_meses_pct": 31.9,
+  "argentina_inflacao_nov2026_mes_pct": 1.5,
+  "argentina_inflacao_2026_acumulado_ano_pct": 28.3,
+  "argentina_inflacao_fonte": "INDEC, IPC de novembro/2026 divulgado em 15/12/2026, via Bloomberg Línea: https://www.bloomberglinea.com/latinoamerica/argentina/inflacion-en-argentina-cede-en-noviembre-y-marca-la-suba-mensual-mas-baja-del-2026/"
  },
  "reduflacao": {
   "perda_poder_compra_2023_pct": 3.78,
@@ -2078,14 +2083,13 @@
   },
   "inflacao_12_meses": {
    "argentina": {
-    "acumulado_ano_percentual": 26.3,
-    "fonte_oficial": "INDEC, Índice de precios al consumidor. Cobertura nacional. Octubre de 2026 (Informes técnicos Vol. 10, nº 277, 12/11/2026)",
+    "acumulado_ano_percentual": 28.3,
+    "fonte_oficial": "INDEC, IPC cobertura nacional de novembro/2026, divulgado em 15/12/2026, via Bloomberg Línea",
     "indicador": "IPC cobertura nacional, variação interanual",
-    "periodo": "outubro/2026 (último oficial no corte; novembro/2026 sai 15/12/2026 às 16:00)",
-    "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
-    "url_contexto_divulgacao_novembro": "https://www.bloomberglinea.com/latinoamerica/argentina/indec-publica-el-ipc-de-noviembre-2026-que-numero-de-inflacion-espera-el-mercado/?outputType=amp",
-    "valor_percentual": 33.1,
-    "variacao_mes_percentual": 2.2
+    "periodo": "novembro/2026",
+    "url": "https://www.bloomberglinea.com/latinoamerica/argentina/inflacion-en-argentina-cede-en-noviembre-y-marca-la-suba-mensual-mas-baja-del-2026/",
+    "valor_percentual": 31.9,
+    "variacao_mes_percentual": 1.5
    },
    "brasil": {
     "acumulado_ano_percentual": 4.47,
@@ -2106,7 +2110,7 @@
     "variacao_mes_percentual": 0.78
    }
   },
-  "leitura_neutra_sugerida": "Inflação 12m: MX 3,88% (nov) e BR 4,82% (nov) em um dígito baixo; AR 33,1% (out) ainda em dois dígitos, com novembro pendente. Desemprego: MX 3,0% (out), BR 5,1% (ago-out), AR 7,9% (2º tri, só aglomerados urbanos) — períodos e coberturas diferentes. Indústria em out/2026 contra out/2025: BR -2,8%, AR manufatura -2,7%, MX total +3,1% dessaz. puxado por construção (manufatura +1,6%).",
+  "leitura_neutra_sugerida": "Inflação 12m: MX 3,88% (nov) e BR 4,82% (nov) em um dígito baixo; AR 31,9% (nov) ainda em dois dígitos. Desemprego: MX 3,0% (out), BR 5,1% (ago-out), AR 7,9% (2º tri, só aglomerados urbanos) — períodos e coberturas diferentes. Indústria em out/2026 contra out/2025: BR -2,8%, AR manufatura -2,7%, MX total +3,1% dessaz. puxado por construção (manufatura +1,6%).",
   "producao_industrial_variacao_anual": {
    "argentina": {
     "acumulado_ano_percentual": -2.6,
@@ -2144,7 +2148,7 @@
    }
   },
   "ressalvas_gerais": [
-   "Períodos nem sempre coincidem: inflação BR/MX é nov/2026 e AR é out/2026 (nov sai 15/12 16h); desemprego BR é trimestre móvel ago-out/2026, AR é 2º trimestre/2026 (31 aglomerados urbanos, não o país inteiro) e MX é out/2026 mensal; indústria é out/2026 nos três, mas os escopos diferem (ver cada item).",
+   "Períodos nem sempre coincidem: inflação BR/AR/MX é nov/2026; desemprego BR é trimestre móvel ago-out/2026, AR é 2º trimestre/2026 (31 aglomerados urbanos, não o país inteiro) e MX é out/2026 mensal; indústria é out/2026 nos três, mas os escopos diferem (ver cada item).",
    "Metodologias de desemprego, cesta de preços e indústria diferem entre países; comparar nível exige cautela, comparar direção/variação é mais seguro.",
    "Salário mínimo NÃO é comparável diretamente entre moedas sem câmbio e custo de vida; valores vão na moeda local, com a base (mensal/diário/hora) explicitada, sem conversão."
   ],

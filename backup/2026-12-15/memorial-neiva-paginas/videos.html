@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vídeos — Memorial Neiva Farias da Silva</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #1a1626 0%, #241d38 55%, #17131f 100%);
+    color: #f3ead8;
+    min-height: 100vh;
+    padding: 48px 20px 64px;
+    text-align: center;
+  }
+  .vela { font-size: 44px; margin-bottom: 10px; }
+  .retrato {
+    width: min(280px, 72vw); aspect-ratio: 4/5; object-fit: cover; object-position: top;
+    border-radius: 18px; border: 3px solid rgba(203,185,138,.7);
+    box-shadow: 0 12px 40px rgba(0,0,0,.5); margin-bottom: 22px;
+  }
+  h1 { font-size: clamp(30px, 6vw, 52px); font-weight: normal; letter-spacing: 1px; }
+  .datas { color: #cbb98a; margin-top: 10px; font-size: 18px; font-style: italic; }
+  .frase {
+    max-width: 640px; margin: 34px auto 0; font-size: clamp(17px, 3.4vw, 21px);
+    line-height: 1.7; font-style: italic; color: #e8dcc0;
+  }
+  h2 { font-weight: normal; margin: 56px 0 20px; font-size: 26px; color: #cbb98a; letter-spacing: 2px; }
+  .galeria {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px; max-width: 1000px; margin: 0 auto;
+  }
+  .galeria figure { background: rgba(255,255,255,.05); border: 1px solid rgba(203,185,138,.35); border-radius: 12px; padding: 8px; }
+  .galeria img, .galeria video { width: 100%; border-radius: 8px; display: block; }
+  .galeria figcaption { padding: 10px 4px 4px; font-size: 15px; color: #d9cba6; font-style: italic; }
+  .vazio { color: #9b8f74; font-style: italic; max-width: 560px; margin: 0 auto; line-height: 1.6; }
+  footer { margin-top: 70px; color: #9b8f74; font-size: 14px; line-height: 1.7; }
+  .linha { width: 120px; height: 1px; background: #cbb98a; margin: 28px auto 0; opacity: .6; }
+</style>
+</head>
+<body>
+  <div class="vela">🕯️</div>
+  <img class="retrato" src="fotos/foto08.jpg" alt="Neiva Farias da Silva">
+  <h1>Neiva Farias da Silva</h1>
+  <p class="datas" id="datas">★ 27/08/1963 &nbsp;&nbsp; ✝ 07/10/2026 &nbsp;·&nbsp; 63 anos</p>
+  <div class="linha"></div>
+  <p class="frase">“Mãe, a saudade é o amor que fica. Este cantinho é para entrar, olhar suas fotos, ouvir sua voz nos vídeos e recordar de você — hoje e sempre.”</p>
+
+  <p style="margin-top:30px"><a href="fotos.html" style="color:#cbb98a;margin:0 12px">📷 Fotos</a><a href="videos.html" style="color:#cbb98a;margin:0 12px">🎬 Vídeos</a></p>
+  <h2 id="videos-titulo">VÍDEOS</h2>
+  <div class="galeria" id="videos"></div>
+  <p class="vazio" id="videos-vazio">Os vídeos dela serão colocados aqui.</p>
+
+  <footer>
+    Memorial feito com amor pelo filho, Matheus.<br>
+    Para sempre em nossos corações. 🤍
+  </footer>
+
+<script>
+  // Lista de fotos e vídeos: basta acrescentar o nome do arquivo aqui.
+  const FOTOS = [
+    { arquivo: "fotos/foto08.jpg", legenda: "" },
+    { arquivo: "fotos/foto01.jpg", legenda: "" },
+    { arquivo: "fotos/foto09.jpg", legenda: "" },
+    { arquivo: "fotos/foto02.jpg", legenda: "" },
+    { arquivo: "fotos/foto03.jpg", legenda: "" },
+    { arquivo: "fotos/foto06.jpg", legenda: "" },
+    { arquivo: "fotos/foto07.jpg", legenda: "" },
+    { arquivo: "fotos/foto10.jpg", legenda: "" },
+    { arquivo: "fotos/foto04.jpg", legenda: "" },
+    { arquivo: "fotos/foto05.jpg", legenda: "" },
+    { arquivo: "fotos/foto14.jpg", legenda: "" },
+    { arquivo: "fotos/foto15.jpg", legenda: "" },
+    { arquivo: "fotos/foto16.jpg", legenda: "" },
+    { arquivo: "fotos/foto17.jpg", legenda: "" },
+    { arquivo: "fotos/foto18.jpg", legenda: "" },
+    { arquivo: "fotos/foto19.jpg", legenda: "" },
+    { arquivo: "fotos/foto20.jpg", legenda: "" },
+    { arquivo: "fotos/foto21.jpg", legenda: "" },
+    { arquivo: "fotos/foto22.jpg", legenda: "" },
+    { arquivo: "fotos/foto23.jpg", legenda: "" },
+    { arquivo: "fotos/foto24.jpg", legenda: "" },
+    { arquivo: "fotos/foto25.jpg", legenda: "" },
+    { arquivo: "fotos/foto26.jpg", legenda: "" },
+    { arquivo: "fotos/foto27.jpg", legenda: "" },
+    { arquivo: "fotos/foto28.jpg", legenda: "" },
+    { arquivo: "fotos/foto29.jpg", legenda: "" },
+    { arquivo: "fotos/foto30.jpg", legenda: "" },
+    { arquivo: "fotos/foto31.jpg", legenda: "" },
+    { arquivo: "fotos/foto32.jpg", legenda: "" },
+    { arquivo: "fotos/foto33.jpg", legenda: "" },
+    { arquivo: "fotos/foto34.jpg", legenda: "" },
+    { arquivo: "fotos/foto35.jpg", legenda: "" },
+    { arquivo: "fotos/foto36.jpg", legenda: "" },
+    { arquivo: "fotos/foto37.jpg", legenda: "" },
+    { arquivo: "fotos/foto38.jpg", legenda: "" },
+    { arquivo: "fotos/foto39.jpg", legenda: "" },
+    { arquivo: "fotos/foto40.jpg", legenda: "" },
+    { arquivo: "fotos/foto41.jpg", legenda: "" },
+    { arquivo: "fotos/foto42.jpg", legenda: "" },
+    { arquivo: "fotos/foto43.jpg", legenda: "" },
+    { arquivo: "fotos/foto44.jpg", legenda: "" },
+    { arquivo: "fotos/foto45.jpg", legenda: "" },
+    { arquivo: "fotos/foto46.jpg", legenda: "" },
+    { arquivo: "fotos/foto47.jpg", legenda: "" },
+    { arquivo: "fotos/foto48.jpg", legenda: "" },
+    { arquivo: "fotos/foto49.jpg", legenda: "" },
+    { arquivo: "fotos/foto50.jpg", legenda: "" },
+    { arquivo: "fotos/foto51.jpg", legenda: "" },
+    { arquivo: "fotos/foto52.jpg", legenda: "" },
+    { arquivo: "fotos/foto53.jpg", legenda: "" },
+    { arquivo: "fotos/foto54.jpg", legenda: "" },
+    { arquivo: "fotos/foto55.jpg", legenda: "" },
+    { arquivo: "fotos/foto56.jpg", legenda: "" },
+    { arquivo: "fotos/foto57.jpg", legenda: "" },
+    { arquivo: "fotos/foto58.jpg", legenda: "" },
+    { arquivo: "fotos/foto59.jpg", legenda: "" },
+    { arquivo: "fotos/foto60.jpg", legenda: "" },
+    { arquivo: "fotos/foto61.jpg", legenda: "" },
+    { arquivo: "fotos/foto62.jpg", legenda: "" },
+    { arquivo: "fotos/foto63.jpg", legenda: "" },
+    { arquivo: "fotos/foto11.jpg", legenda: "Nota de falecimento" },
+    { arquivo: "fotos/foto12.jpg", legenda: "A despedida" },
+    { arquivo: "fotos/foto13.jpg", legenda: "A despedida" },
+  ];
+  const VIDEOS = [
+    { arquivo: "videos/video01.mp4", legenda: "" },
+    { arquivo: "videos/video02.mp4", legenda: "" },
+    { arquivo: "videos/video03.mp4", legenda: "" },
+    { arquivo: "videos/video04.mp4", legenda: "" },
+    { arquivo: "videos/video05.mp4", legenda: "" },
+    { arquivo: "videos/video06.mp4", legenda: "" },
+    { arquivo: "videos/video07.mp4", legenda: "" },
+    { arquivo: "videos/video08.mp4", legenda: "" },
+    { arquivo: "videos/video09.mp4", legenda: "" },
+    { arquivo: "videos/video10.mp4", legenda: "" },
+    { arquivo: "videos/video11.mp4", legenda: "" },
+    { arquivo: "videos/video12.mp4", legenda: "" },
+    { arquivo: "videos/video13.mp4", legenda: "" },
+    { arquivo: "videos/video14.mp4", legenda: "" },
+    { arquivo: "videos/video15.mp4", legenda: "" },
+    { arquivo: "videos/video16.mp4", legenda: "" },
+    { arquivo: "videos/video17.mp4", legenda: "" },
+    { arquivo: "videos/video18.mp4", legenda: "" },
+    { arquivo: "videos/video19.mp4", legenda: "" },
+    { arquivo: "videos/video20.mp4", legenda: "" },
+    { arquivo: "videos/video21.mp4", legenda: "" },
+    { arquivo: "videos/video22.mp4", legenda: "" },
+    { arquivo: "videos/video23.mp4", legenda: "" },
+    { arquivo: "videos/video24.mp4", legenda: "" },
+    { arquivo: "videos/video25.mp4", legenda: "" },
+    { arquivo: "videos/video26.mp4", legenda: "" },
+    { arquivo: "videos/video27.mp4", legenda: "" },
+    { arquivo: "videos/video28.mp4", legenda: "" },
+    { arquivo: "videos/video29.mp4", legenda: "" },
+    { arquivo: "videos/video30.mp4", legenda: "" },
+    { arquivo: "videos/video31.mp4", legenda: "" },
+    { arquivo: "videos/video32.mp4", legenda: "" },
+    { arquivo: "videos/video33.mp4", legenda: "" },
+    { arquivo: "videos/video34.mp4", legenda: "" },
+    { arquivo: "videos/video35.mp4", legenda: "" },
+    { arquivo: "videos/video36.mp4", legenda: "" },
+    { arquivo: "videos/video38.mp4", legenda: "" },
+    { arquivo: "videos/video39.mp4", legenda: "" },
+    { arquivo: "videos/video40.mp4", legenda: "" },
+    { arquivo: "videos/video41.mp4", legenda: "" },
+    { arquivo: "videos/video42.mp4", legenda: "" },
+    { arquivo: "videos/video43.mp4", legenda: "" },
+    { arquivo: "videos/video44.mp4", legenda: "" },
+    { arquivo: "videos/video45.mp4", legenda: "" },
+    { arquivo: "videos/video46.mp4", legenda: "" },
+    { arquivo: "videos/video47.mp4", legenda: "" },
+    { arquivo: "videos/video48.mp4", legenda: "" },
+  ];
+
+  const embaralhar = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  embaralhar(FOTOS); embaralhar(VIDEOS);
+  const galFotos = document.getElementById("fotos");
+  if (galFotos) FOTOS.forEach(f => {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<img src="${f.arquivo}" alt="Foto de Neiva Farias da Silva" loading="lazy">` +
+      (f.legenda ? `<figcaption>${f.legenda}</figcaption>` : "");
+    galFotos.appendChild(fig);
+  });
+  if (galFotos && FOTOS.length) document.getElementById("fotos-vazio").remove();
+
+  const galVideos = document.getElementById("videos");
+  if (galVideos) VIDEOS.forEach(v => {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<video src="${v.arquivo}" poster="${v.arquivo.replace("videos/","videos/posters/").replace(".mp4",".jpg")}" controls preload="none" playsinline></video>` +
+      (v.legenda ? `<figcaption>${v.legenda}</figcaption>` : "");
+    galVideos.appendChild(fig);
+  });
+  if (galVideos && VIDEOS.length) document.getElementById("videos-vazio").remove();
+</script>
+</body>
+</html>

@@ -71,3 +71,7 @@ python3 conferidor.py --dry-run  # não grava estado
 Limitação conhecida: links gerados no navegador a partir do
 `dados.json` do site de emprego (fontes externas das notícias) não
 entram; entram os links que estão nas páginas.
+
+## Estrutura dividida do site (15/12/2026)
+
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **principal + as 9 páginas temáticas (semeadas explicitamente em PAGINAS_TEMATICAS_EMPREGO, todas testadas)**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.

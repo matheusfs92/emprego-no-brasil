@@ -31,3 +31,33 @@ python3 vigia.py          # modo hook: grava estado, imprime JSON com wake true/
 
 Só biblioteca padrão do Python 3. Em teste em paralelo à varredura diária
 desde 15/12/2026.
+
+## Estabelecimentos comerciais pequenos (desde 15/12/2026)
+
+O vigia também busca comércio pequeno fechando ("fecha as portas"
+restaurante/café/pizzaria/padaria, "encerra atividades" loja,
+"anuncia fechamento" cafeteria, "despedida" loja etc.). Esses itens
+recebem sinal **separado** (classe `estabelecimento`), para a aba
+"Estabelecimentos que fecharam" no final da página — nunca entram na
+contagem das empresas principais nem nas vagas afetadas. O script
+compara com os estabelecimentos já registrados para não duplicar.
+
+## E Facebook, Instagram e X?
+
+Sendo direto: **o script não consegue varrer as redes sociais sozinho,
+e não deve tentar.** Facebook, Instagram e X bloqueiam leitura
+automática sem login; burlar esse bloqueio (scraping contra os termos
+de uso) colocaria as contas do Matheus em risco de suspensão. A API
+pública do X só lê um post conhecido pelo ID, não faz busca.
+
+Como as redes são cobertas hoje, de forma legítima:
+
+- A **varredura diária da Muse (10h48)**, logada nas contas do
+  Matheus, lê Facebook, X e o Instagram dele (incluindo posts de
+  despedida de estabelecimentos) — isso usa os conectores oficiais e
+  gasta um pouco de crédito, por isso é 1x ao dia, não de hora em hora.
+- Os termos dessa busca estão em `TERMOS-REDES-SOCIAIS.txt`, para
+  qualquer IA ou pessoa repetir a varredura sem a Muse.
+- O vigia de hora em hora cobre os jornais (Google News), que é onde
+  fechamento de empresa e de comércio tradicional costuma sair com
+  fonte verificável.

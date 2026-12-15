@@ -1,0 +1,62 @@
+VIGIA DE EMPRESAS FECHANDO - COMO RODAR NO SEU COMPUTADOR (WINDOWS)
+====================================================================
+
+O que é: um script em Python que procura notícias de empresas fechando ou
+demitindo no Brasil, ignora as que já estão na sua lista das 57 e grava só
+o que for novo no arquivo sinais.txt. Não usa IA e não gasta crédito nenhum.
+
+PASSO 1 - Instalar o Python (só uma vez)
+----------------------------------------
+1. Entre em https://www.python.org/downloads/ e baixe o Python mais recente.
+2. Na instalação, MARQUE a caixinha "Add python.exe to PATH" antes de clicar
+   em Install. Isso é importante.
+3. Abra o PowerShell e digite:  python --version
+   Se aparecer a versão (ex.: Python 3.13), deu certo.
+
+PASSO 2 - Baixar o script
+-------------------------
+Baixe o arquivo vigia_standalone.py daqui:
+https://raw.githubusercontent.com/matheusfs92/emprego-no-brasil/main/vigia/vigia_standalone.py
+Salve numa pasta sua, por exemplo Documentos\vigia\
+
+PASSO 3 - Rodar o teste
+-----------------------
+No PowerShell, entre na pasta e rode:
+   cd $HOME\Documents\vigia
+   python vigia_standalone.py --teste
+Ele mostra o que pegou hoje: o que é novo, o que já está na lista e o resto
+que ele ignorou. Leva uns 20 segundos.
+
+PASSO 4 - Rodar de verdade
+--------------------------
+   python vigia_standalone.py
+Na primeira vez ele só grava o que já existe (para não repetir notícia
+velha). Nas próximas, se aparecer empresa nova, ele mostra na tela
+"*** SINAL NOVO ***" e grava no arquivo sinais.txt, na mesma pasta.
+
+Para deixar rodando sozinho de hora em hora, com o PowerShell aberto:
+   python vigia_standalone.py --continuo 3600
+Para parar: Ctrl+C.
+
+OBSERVAÇÕES
+-----------
+- Precisa de internet. Não precisa de senha nem de conta nenhuma.
+- Ele lê jornais pelo Google News. X, Facebook e Instagram bloqueiam
+  leitura automática, então lá ele não alcança.
+- Manchete sem nome da empresa pode ser empresa que já está na lista
+  (ex.: "empresa gaúcha de estruturas metálicas" era a Medabil). Confira
+  o link antes de concluir que é empresa nova.
+- A lista das 57 está dentro do script. Se a lista crescer, baixe a versão
+  nova do GitHub ou coloque o dados.json do site na mesma pasta.
+
+OPÇÃO ONLINE GRATUITA (sem depender do seu computador nem da Muse)
+------------------------------------------------------------------
+O GitHub Actions roda o script sozinho no servidor do GitHub, de graça
+para repositório público (limite gratuito bem acima do que o vigia usa:
+uma rodada leva ~1 minuto; de hora em hora são ~720 minutos/mês, e repo
+público não tem teto de minutos no plano gratuito).
+O arquivo do workflow está pronto em vigia/vigia-actions.yml.exemplo no
+repositório, mas NÃO está ativado. Para ativar, é só mover para
+.github/workflows/vigia.yml — a Muse faz isso se você aprovar.
+Quando houver sinal novo, o workflow abre uma Issue no seu repositório
+com as manchetes, e você recebe o aviso pelo GitHub.

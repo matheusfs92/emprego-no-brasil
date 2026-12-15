@@ -753,7 +753,7 @@
  },
  "estabelecimentos_fechados": {
   "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 57 empresas principais nem nas vagas afetadas.",
-  "total": 5,
+  "total": 6,
   "casos": [
    {
     "nome": "Oni Coffee House",
@@ -799,6 +799,15 @@
     "data_anuncio": "2026-12-09",
     "detalhe": "Anunciou o fim das refeições do almoço; a pizzaria à noite segue aberta.",
     "fonte": "Instagram @doartpizzaria (09/12/2026)"
+   },
+   {
+    "nome": "Seu Miyagi Sushi Lounge",
+    "cidade_uf": "Santos/SP (Gonzaga)",
+    "tipo": "Restaurante japonês",
+    "status": "parcial: fechou o salão físico, delivery continua",
+    "data_anuncio": "2026-12-13",
+    "detalhe": "14 anos de funcionamento; fechou as portas do restaurante físico em 13/12/2026, com despedida aos clientes. Delivery segue funcionando.",
+    "fonte": "https://www.instagram.com/p/Dg5r1moinJA/"
    }
   ]
  },

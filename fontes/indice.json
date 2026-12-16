@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-15T14:38:37-03:00",
- "total": 91,
+ "atualizado_em": "2026-12-16T08:19:31-03:00",
+ "total": 96,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -245,6 +245,20 @@
    "url_final": "https://sindpd.org.br/2026/12/11/trabalhadores-demissao-em-massa-na-clicksign/"
   },
   {
+   "empresa": "Cooperativa Agrária (complexo de frango - promessa)",
+   "cidade_uf": "Guarapuava/PR",
+   "tipo": "empresa",
+   "url_original": "https://www.parana.pr.gov.br/aen/Noticia/Cooperativa-Agraria-preve-investimento-de-R-17-bilhao-na-producao-de-frango-no-Parana",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T07:45:54-03:00",
+   "status": "arquivada",
+   "titulo": "Cooperativa Agrária prevê investimento de R$ 1,7 bilhão na produção de frango no Paraná | Agência Estadual de Notícias",
+   "copia": "copias/cooperativa-agraria-complexo-de-frango-promessa-d946708f.md",
+   "http": 200,
+   "detalhe": "5691 caracteres de texto extraídos.",
+   "url_final": "https://www.parana.pr.gov.br/aen/Noticia/Cooperativa-Agraria-preve-investimento-de-R-17-bilhao-na-producao-de-frango-no-Parana"
+  },
+  {
    "empresa": "Correio Braziliense (Diários Associados)",
    "cidade_uf": "Brasília/DF",
    "tipo": "empresa",
@@ -256,6 +270,20 @@
    "copia": null,
    "http": 403,
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Ecopaper",
+   "cidade_uf": "Manaus/AM",
+   "tipo": "empresa",
+   "url_original": "https://imediato.ncnews.com.br/2026/12/14/cinco-meses-de-espera-funcionarios-fazem-protesto-e-cobram-pagamento-de-rescisoes-e-fgts/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T08:19:29-03:00",
+   "status": "arquivada",
+   "titulo": "'CINCO MESES DE ESPERA': funcionários fazem protesto e cobram pagamento de rescisões e FGTS - Imediato Online",
+   "copia": "copias/ecopaper-0feb3776.md",
+   "http": 200,
+   "detalhe": "2544 caracteres de texto extraídos.",
+   "url_final": "https://imediato.ncnews.com.br/2026/12/14/cinco-meses-de-espera-funcionarios-fazem-protesto-e-cobram-pagamento-de-rescisoes-e-fgts/"
   },
   {
    "empresa": "Embraer",
@@ -515,6 +543,20 @@
    "url_final": "https://natividadejuridica.com/inonibras-segundo-forno-desligado-equipe-minima-pirapora/"
   },
   {
+   "empresa": "Inpasa (biorrefinaria)",
+   "cidade_uf": "Rondonópolis/MT",
+   "tipo": "empresa",
+   "url_original": "https://www.rondonopolis.mt.gov.br/noticias/obras-da-inpasa-ja-estao-em-ritmo-acelerado-em-rondonopolis/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T07:46:01-03:00",
+   "status": "arquivada",
+   "titulo": "Obras da Inpasa já estão em ritmo acelerado em Rondonópolis | Prefeitura de Rondonópolis",
+   "copia": "copias/inpasa-biorrefinaria-3406cce1.md",
+   "http": 200,
+   "detalhe": "2506 caracteres de texto extraídos.",
+   "url_final": "https://www.rondonopolis.mt.gov.br/noticias/obras-da-inpasa-ja-estao-em-ritmo-acelerado-em-rondonopolis/"
+  },
+  {
    "empresa": "Inter",
    "cidade_uf": "Belo Horizonte/MG",
    "tipo": "empresa",
@@ -592,6 +634,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Kingspan Isoeste",
+   "cidade_uf": "Leme/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.leme.sp.gov.br/noticia/kingspan-isoeste-inaugura-nova-unidade-fabril-em-leme-e-reforca-vocacao-do-municipio-na-industria-da-construcao",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T07:45:58-03:00",
+   "status": "arquivada",
+   "titulo": "Kingspan Isoeste inaugura nova unidade fabril em Leme e reforça vocação do município na indústria da construção - Prefeitura Municipal de Leme",
+   "copia": "copias/kingspan-isoeste-b5a2fed3.md",
+   "http": 200,
+   "detalhe": "4168 caracteres de texto extraídos.",
+   "url_final": "https://www.leme.sp.gov.br/noticia/kingspan-isoeste-inaugura-nova-unidade-fabril-em-leme-e-reforca-vocacao-do-municipio-na-industria-da-construcao"
   },
   {
    "empresa": "Kohler",
@@ -973,6 +1029,20 @@
    "url_final": "https://otterpie.com/pt/story/2778478"
   },
   {
+   "empresa": "Skala Cosméticos (nova fábrica)",
+   "cidade_uf": "Uberaba/MG",
+   "tipo": "empresa",
+   "url_original": "https://portal.uberaba.mg.gov.br/res/doc/desenvolvimento/index.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T07:46:04-03:00",
+   "status": "arquivada",
+   "titulo": "Uberaba. Terra de Gigantes. – Desenvolvimento Econômico",
+   "copia": "copias/skala-cosmeticos-nova-fabrica-759caca4.md",
+   "http": 200,
+   "detalhe": "9417 caracteres de texto extraídos.",
+   "url_final": "https://portal.uberaba.mg.gov.br/res/doc/desenvolvimento/index.html"
+  },
+  {
    "empresa": "Stellantis (Fiat/Jeep/Peugeot/Citroën)",
    "cidade_uf": "Betim/MG, Porto Real/RJ e Goiana/PE",
    "tipo": "empresa",
@@ -1230,7 +1300,7 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 33,
+  "arquivada": 38,
   "sem_url_registrada": 40,
   "bloqueada": 8,
   "erro": 3,

@@ -36,6 +36,8 @@ STATE = os.path.join(HOME, "hooks/state/vigia-importados-state.json")
 LOG = os.path.join(HOME, "workspace/vigia-importados/vigia-importados.log")
 JANELA_DIAS = 7  # só sinaliza notícia recente; o resto é baseline
 
+# Consultas ao Google News (importação/dumping pressionando indústria daqui).
+# Adicione consulta aqui para cobrir setor que escapou; teste com --test.
 QUERIES = [
     '"importação" China fábrica Brasil demissões',
     '"produto importado" "indústria nacional" fábrica Brasil',

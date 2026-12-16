@@ -801,8 +801,28 @@
    "nota": "CBS substitui PIS/Cofins a partir de 01/01/2027. Regimes com redução e exceções têm conta própria.",
    "fontes": [
     "Resolução do Senado Federal nº 61/2026 (DOU 11/12/2026)",
-    "LC 214/2025, arts. 14, 344 e 347"
-   ]
+    "LC 214/2025, arts. 14, 344 e 347",
+    "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/"
+   ],
+   "decisao_stf": {
+    "data": "2026-12-16",
+    "ministro": "Dias Toffoli",
+    "acoes": [
+     "ADI 8.053",
+     "ADI 8.071"
+    ],
+    "autores": [
+     "CNA",
+     "CNC",
+     "CNT",
+     "CNS"
+    ],
+    "decisao": "Negadas as liminares para adiar a reforma tributária; cronograma mantido, CBS cobrada a partir de 01/01/2027 substituindo PIS/Cofins.",
+    "referencia_citada_pct": 10.5,
+    "calculo_tcu_pct": 11.3468,
+    "pendente": "Referendo em sessão extraordinária do plenário virtual, sem data marcada.",
+    "fonte": "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/"
+   }
   }
  },
  "estabelecimentos_fechados": {

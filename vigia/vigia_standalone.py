@@ -59,7 +59,7 @@ ESTAB_QUERIES = [
     '"fechamento" "loja tradicional" comércio cidade Brasil',
 ]
 
-# Empresas em monitoramento (fora das 60): novidade confirmada aqui DEVE acordar.
+# Empresas em monitoramento (fora das 61): novidade confirmada aqui DEVE acordar.
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras"]
 
@@ -116,7 +116,7 @@ def norm(s):
     return re.sub(r"\s+", " ", s.lower()).strip()
 
 
-EMPRESAS_CONHECIDAS = ['Grupo Bimbo', 'ABB', 'Toyota', 'Kohler', 'Isover', 'Adama', 'Medabil', 'Parker Hannifin', 'Sasazaki', 'Morita Motors', 'Gerdau', 'Cisam', 'JMN Mineração', 'Cabo Verde Mineração', 'Vetorial', 'Nutrien Brasil', 'Yaskawa', 'Mangels', 'Globo / Jornal Extra', 'Grupo Mateus', 'Casas Bahia', 'Banco BV', 'Inter', 'Itaú', 'Fernanda Yamamoto', 'SBT', 'TV Gazeta', 'Lunelli', 'Grupo Cativa', 'Super Barão', 'Metalgráfica Iguaçu / CSN', 'Karsten', 'Haribo', 'Häagen-Dazs / General Mills', 'Mosaic', 'Lavoro Agro Holding', 'Âncora Consórcios', 'Primo Tedesco', 'Pérola Supermercados', 'Cerâmica Incefra', 'Calçados Tabita', 'Móveis Três Irmãos', 'Fredini Alimentos (Grupo Fictor)', 'BrasPine', 'Clicksign', 'Sankhya', 'Record', 'Nubank', 'Galapagos Capital', 'Correio Braziliense', '+Energia', 'J. Jacometi', 'Calçados Q-Sonho', 'Hélios Coletivos e Cargas', 'Maré Mansa', 'Inonibrás', 'Rotavi Industrial', 'R2 Injetados Nordeste (RDois)', 'Nomad', 'Grupo COT / Hospital COT']
+EMPRESAS_CONHECIDAS = ['Grupo Bimbo', 'ABB', 'Toyota', 'Kohler', 'Isover', 'Adama', 'Medabil', 'Parker Hannifin', 'Sasazaki', 'Morita Motors', 'Gerdau', 'Cisam', 'JMN Mineração', 'Cabo Verde Mineração', 'Vetorial', 'Nutrien Brasil', 'Yaskawa', 'Mangels', 'Globo / Jornal Extra', 'Grupo Mateus', 'Casas Bahia', 'Banco BV', 'Inter', 'Itaú', 'Fernanda Yamamoto', 'SBT', 'TV Gazeta', 'Lunelli', 'Grupo Cativa', 'Super Barão', 'Metalgráfica Iguaçu / CSN', 'Karsten', 'Haribo', 'Häagen-Dazs / General Mills', 'Mosaic', 'Lavoro Agro Holding', 'Âncora Consórcios', 'Primo Tedesco', 'Pérola Supermercados', 'Cerâmica Incefra', 'Calçados Tabita', 'Móveis Três Irmãos', 'Fredini Alimentos (Grupo Fictor)', 'BrasPine', 'Clicksign', 'Sankhya', 'Record', 'Nubank', 'Galapagos Capital', 'Correio Braziliense', '+Energia', 'J. Jacometi', 'Calçados Q-Sonho', 'Hélios Coletivos e Cargas', 'Maré Mansa', 'Inonibrás', 'Rotavi Industrial', 'R2 Injetados Nordeste (RDois)', 'Nomad', 'Grupo COT / Hospital COT', 'Ecopaper']
 
 def known_names():
     """Nomes (normalizados) das empresas já na lista, de dados.json."""

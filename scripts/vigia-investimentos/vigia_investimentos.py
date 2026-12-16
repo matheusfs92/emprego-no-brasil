@@ -25,6 +25,11 @@ CONSULTAS = [
     ("promessa investimento empregos governo empresa atraso suspensão fábrica", "promessa"),
     ("empresa suspende adia investimento fábrica Brasil empregos", "promessa"),
     ("Gás do Povo Novo PAC balanço execução famílias investimento", "promessa"),
+    # 16/12/2026: Michigan (Novo Hamburgo/RS) escapou — caso regional anunciado
+    # por prefeitura/Instagram, sem release nacional. Consultas regionais RS:
+    ("investimento nova fábrica Rio Grande do Sul empregos prefeitura", "investimento"),
+    ("Nova fábrica Novo Hamburgo São Leopoldo Vale do Sinos empregos investimento", "investimento"),
+    ("prefeitura anuncia investimento empresa empregos Rio Grande do Sul fábrica", "investimento"),
 ]
 # Sinal só conta se o título/resumo tiver termo forte (evita ruído genérico).
 TERMOS = ["fábrica", "fabrica", "investimento", "investir", "inaugura", "contrata",

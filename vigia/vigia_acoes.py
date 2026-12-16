@@ -36,6 +36,9 @@ HOME = os.path.expanduser("~")
 STATE = os.environ.get("VIGIA_ACOES_STATE") or os.path.join(HOME, "hooks/state/vigia-acoes-state.json")
 LOG = os.environ.get("VIGIA_ACOES_LOG") or os.path.join(HOME, "workspace/vigia-acoes/vigia-acoes.log")
 
+# Empresas em monitoramento COM ticker confirmado na B3 (nome, ticker).
+# Só adicione com ticker conferido; sem ticker, fica só no monitoramento
+# dos outros vigias. Queda de ação sozinha NÃO entra na lista de empresas.
 EMPRESAS = [
     {"nome": "Vulcabras", "ticker": "VULC3"},
     {"nome": "Marcopolo", "ticker": "POMO4"},
@@ -44,7 +47,10 @@ EMPRESAS = [
 
 LIMIAR_DIA = -10.0     # % no último pregão
 LIMIAR_30D = -25.0     # % em ~21 pregões
+# Depois de acordar por uma empresa, espera estes dias antes de acordar
+# de novo pela mesma (salvo piora de PIORA_PP pontos percentuais).
 CARENCIA_DIAS = 7
+# Piora mínima (pontos percentuais) para reacordar dentro da carência.
 PIORA_PP = 5.0
 
 NOTICIA_TERMOS = ["demiss", "fechamento", "fecha ", "fechar", "encerra",

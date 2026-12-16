@@ -2071,7 +2071,11 @@
     "promessa": "Complexo de R$ 5,5 bilhões com potencial de 20 mil empregos diretos e indiretos em plena operação; capacidade de 150 mil veículos/ano na 1ª fase e 300 mil na 2ª",
     "quem_prometeu": "BYD / Governo da Bahia",
     "status": "em andamento",
-    "tema": "BYD Camaçari — empregos prometidos x reais"
+    "tema": "BYD Camaçari — empregos prometidos x reais",
+    "prazo": {
+     "data": null,
+     "texto": "nacionalização completa: meta início de 2027 (sem data fechada na fonte)"
+    }
    },
    {
     "data_fonte": "2026-08-18",
@@ -2082,7 +2086,11 @@
     "promessa": "600 trabalhadores na inauguração (15/08/2025), 1.000 empregos diretos até o fim de 2025 e mais de 2.000 no futuro com exportações",
     "quem_prometeu": "GWM Brasil",
     "status": "parcial",
-    "tema": "GWM Iracemápolis — 1.000 empregos até fim de 2025"
+    "tema": "GWM Iracemápolis — 1.000 empregos até fim de 2025",
+    "prazo": {
+     "data": "2025-12-31",
+     "texto": "1.000 empregos diretos até o fim de 2025"
+    }
    },
    {
     "data_fonte": "2026-11-24",
@@ -2093,7 +2101,11 @@
     "promessa": "Triplicar o antigo Auxílio Gás (aprox. 5 milhões de famílias) com recarga gratuita do botijão de 13 kg, chegando a cerca de 15 milhões de famílias",
     "quem_prometeu": "Governo Federal (MME/MDS)",
     "status": "cumprida",
-    "tema": "Gás do Povo — recarga gratuita para 15 milhões de famílias"
+    "tema": "Gás do Povo — recarga gratuita para 15 milhões de famílias",
+    "prazo": {
+     "data": "2026-03-31",
+     "texto": "cobertura nacional em mar/2026"
+    }
    },
    {
     "data_fonte": "2025-08-20",
@@ -2104,7 +2116,11 @@
     "promessa": "Programa de investimentos em infraestrutura lançado em ago/2023, com R$ 1,3 trilhão previstos para 2023-2026 (União, estatais, financiamento e setor privado somados)",
     "quem_prometeu": "Governo Federal (Casa Civil)",
     "status": "em andamento",
-    "tema": "Novo PAC — investimento e empregos"
+    "tema": "Novo PAC — investimento e empregos",
+    "prazo": {
+     "data": "2026-12-31",
+     "texto": "investimentos previstos para 2023-2026"
+    }
    },
    {
     "data_fonte": "2026-11-30",
@@ -2115,7 +2131,11 @@
     "promessa": "R$ 30 bilhões no Brasil entre 2025 e 2030, 40 novos produtos e, em jul/2026, 2 mil novas contratações",
     "quem_prometeu": "Stellantis",
     "status": "atrasada",
-    "tema": "Stellantis — plano de R$ 30 bilhões (2025-2030)"
+    "tema": "Stellantis — plano de R$ 30 bilhões (2025-2030)",
+    "prazo": {
+     "data": "2030-12-31",
+     "texto": "plano 2025-2030 (2 mil contratações citadas para jul/2026)"
+    }
    },
    {
     "data_fonte": "2026-11-18",
@@ -2126,7 +2146,11 @@
     "promessa": "Fábrica de R$ 1,8 bilhão anunciada em ago/2024, 800 empregos diretos, +50% de capacidade, operação em 2028",
     "quem_prometeu": "Grupo Boticário",
     "status": "atrasada",
-    "tema": "Grupo Boticário — nova fábrica em Pouso Alegre/MG"
+    "tema": "Grupo Boticário — nova fábrica em Pouso Alegre/MG",
+    "prazo": {
+     "data": "2028-12-31",
+     "texto": "operação prevista em 2028 (ano, sem mês na fonte)"
+    }
    },
    {
     "data_fonte": "2026-12-01",
@@ -2137,7 +2161,11 @@
     "promessa": "Produção interrompida em mai/2022 para adequação a híbridos/elétricos, com expectativa de retomada até 2025 (acordo citado pelo sindicato previa carro elétrico em 2025)",
     "quem_prometeu": "Caoa Chery",
     "status": "não cumprida",
-    "tema": "Caoa Chery Jacareí/SP — reabertura para eletrificados"
+    "tema": "Caoa Chery Jacareí/SP — reabertura para eletrificados",
+    "prazo": {
+     "data": "2025-12-31",
+     "texto": "retomada esperada até 2025"
+    }
    },
    {
     "data_fonte": "2023-07-28",
@@ -2148,7 +2176,11 @@
     "promessa": "Instalar fábrica em Camaçari/BA em troca de incentivos fiscais do regime automotivo dos anos 1990 (investimento anunciado de US$ 500 milhões)",
     "quem_prometeu": "Asia Motors do Brasil (grupo Kia)",
     "status": "não cumprida",
-    "tema": "Asia Motors/Kia — fábrica na Bahia dos anos 1990"
+    "tema": "Asia Motors/Kia — fábrica na Bahia dos anos 1990",
+    "prazo": {
+     "data": null,
+     "texto": "sem prazo confiável registrado (promessa dos anos 1990)"
+    }
    },
    {
     "data_fonte": "2026-12-15",
@@ -2159,7 +2191,11 @@
     "promessa": "Complexo integrado de frango de corte em Guarapuava/PR: R$ 1,7 bilhão na 1ª fase, frigorífico de até 200 mil aves/dia e mais de 2,7 mil empregos diretos previstos",
     "quem_prometeu": "Cooperativa Agrária / Governo do Paraná",
     "status": "em andamento (carta de intenções)",
-    "tema": "Cooperativa Agrária Guarapuava/PR — complexo de frango de R$ 1,7 bilhão"
+    "tema": "Cooperativa Agrária Guarapuava/PR — complexo de frango de R$ 1,7 bilhão",
+    "prazo": {
+     "data": "2030-12-15",
+     "texto": "implantação em cerca de 4 anos da carta de intenções (15/12/2026), condicionada à viabilidade"
+    }
    },
    {
     "data_fonte": "2026-12-15",
@@ -2170,9 +2206,14 @@
     "promessa": "Montagem/fabricação de tratores de 80/100 HP em Novo Hamburgo/RS a partir de 2027, com \"centenas de empregos\" (sem número fechado). \"Mais de R$ 100 milhões\" aparece como investimento no vídeo de notícia e como faturamento esperado em 2027 na fala do prefeito — divergência registrada, número não fechado",
     "quem_prometeu": "Michigan (empresa argentina de tratores) / Prefeitura de Novo Hamburgo",
     "status": "em andamento (anunciado)",
-    "tema": "Michigan tratores Novo Hamburgo/RS — fábrica a partir de 2027"
+    "tema": "Michigan tratores Novo Hamburgo/RS — fábrica a partir de 2027",
+    "prazo": {
+     "data": "2027-01-01",
+     "texto": "montagem/fabricação prevista a partir de 2027"
+    }
    }
-  ]
+  ],
+  "prazos_nota": "Prazo só quando a própria promessa/fonte documenta; data é o limite documentado (ano sem mês vira 31/12 daquele ano; \"a partir de 2027\" vira 01/01/2027). Sem prazo confiável, prazo.data é null e o texto diz isso."
  },
  "comparador_br_ar_mx": {
   "desemprego": {

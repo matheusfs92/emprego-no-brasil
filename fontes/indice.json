@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-16T08:19:31-03:00",
- "total": 96,
+ "atualizado_em": "2026-12-16T08:24:56-03:00",
+ "total": 98,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -770,6 +770,34 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Michigan (tratores)",
+   "cidade_uf": "Novo Hamburgo/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.instagram.com/reel/Dg-8nYSy3f5/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T08:24:49-03:00",
+   "status": "parcial",
+   "titulo": "Instagram",
+   "copia": "copias/michigan-tratores-47d898a4.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.instagram.com/reel/Dg-8nYSy3f5/"
+  },
+  {
+   "empresa": "Michigan (tratores) DuduNews",
+   "cidade_uf": "Novo Hamburgo/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.instagram.com/reel/Dg_beF9Odl0/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T08:24:53-03:00",
+   "status": "parcial",
+   "titulo": "Instagram",
+   "copia": "copias/michigan-tratores-dudunews-0a70ce8b.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.instagram.com/reel/Dg_beF9Odl0/"
+  },
+  {
    "empresa": "Morita Motors",
    "cidade_uf": "Schroeder/SC",
    "tipo": "empresa",
@@ -1304,6 +1332,6 @@
   "sem_url_registrada": 40,
   "bloqueada": 8,
   "erro": 3,
-  "parcial": 7
+  "parcial": 9
  }
 }

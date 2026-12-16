@@ -17,6 +17,9 @@ import urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+# Consultas ao Google News (investimento/inauguração/contratação no Brasil,
+# com consultas dirigidas ao RS/Vale do Sinos). Adicione consulta aqui para
+# cobrir região/setor que escapou; teste com --test antes de deixar rodando.
 CONSULTAS = [
     ("investimento nova fábrica Brasil empregos", "investimento"),
     ("empresa inaugura fábrica Brasil investimento vagas", "investimento"),

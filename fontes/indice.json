@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-16T08:24:56-03:00",
- "total": 98,
+ "atualizado_em": "2026-12-16T11:10:10-03:00",
+ "total": 99,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -1099,6 +1099,20 @@
    "url_final": "https://timesbrasil.com.br/empresas-e-negocios/automotiva/com-avanco-da-china-stellantis-reagenda-projetos-no-brasil-e-relata-panico-entre-fornecedores/"
   },
   {
+   "empresa": "STF Toffoli CBS reforma tributária",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-16T11:10:06-03:00",
+   "status": "arquivada",
+   "titulo": "Toffoli nega pedido para adiar implementação da reforma tributária",
+   "copia": "copias/stf-toffoli-cbs-reforma-tributaria-118ea7ce.md",
+   "http": 200,
+   "detalhe": "5794 caracteres de texto extraídos.",
+   "url_final": "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/"
+  },
+  {
    "empresa": "STIHL Brasil",
    "cidade_uf": "São Leopoldo/RS (fábrica e Hub Latam)",
    "tipo": "empresa",
@@ -1328,7 +1342,7 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 38,
+  "arquivada": 39,
   "sem_url_registrada": 40,
   "bloqueada": 8,
   "erro": 3,

@@ -24,9 +24,24 @@ Regras (Matheus):
 
 Descoberta: x.com bloqueia leitura automatizada (403/cooldown). Tentamos uma
 lista configuravel de fontes publicas RSS/HTML (config.json opcional ao lado
-deste script, chave "fontes": [{"nome":..., "url":..., "tipo":"rss|html"}]).
-Status de cada fonte vai no JSON/log. Se TODAS falharem: inconclusivo,
-wake=false, silencio -- sem burlar bloqueio, sem inventar post.
+deste script, chave "fontes": [{"nome":..., "url":..., "tipo":"rss|html"}]),
+em PARALELO, timeout curto (6s/fonte) e cache de fonte morta com TTL
+(fontes-mortas.json: bloqueio duro 403/451/anti-bot = 4h, 429 = 1h,
+timeout/conexao = 30min, 404 = 24h) para nao gastar rodadas em fonte que so
+bloqueia. --forcar ignora o cache. Status de cada fonte (incl. pulada por
+cache, com horario de reteste) vai no JSON/log. Se TODAS falharem/pularem:
+inconclusivo, wake=false, silencio -- sem burlar bloqueio, sem inventar
+post. Inconclusivo NAO significa "sem novidade": significa "nao deu para
+ver daqui"; quem ve e a rotina logada 2x/dia (ver README, secao
+"Rotina logada 2x/dia -- passo a passo para a Muse").
+
+Preparo validado: ao receber ID, confere denylist/watermark/estado antes
+(ID ja tratado aborta, salvo --forcar ou --dry-run de validacao), baixa
+avatar real (aborta se nao baixar ou vier cor solida/placeholder), renderiza
+print, baixa midias, monta legenda pt-BR e so grava item.json se a
+validacao final passar (print PNG integro, legenda com link, midias
+presentes e nao-vazias). O bloco "validacao" do item.json registra cada
+conferencia.
 
 IDs ja tratados = todos os IDs de status citados no watermark
 (~/workspace/goals/x-para-facebook-autom-tico/hidden_files/last_x_post.md)
@@ -45,6 +60,8 @@ Modos:
 Dependencias: stdlib + Pillow (PIL). Sem segredos: so o handle publico.
 """
 import argparse
+import concurrent.futures
+import hashlib
 import html as htmlmod
 import io
 import json
@@ -53,6 +70,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -67,9 +85,18 @@ DENYLIST_PATH = os.path.join(BASE, "denylist.json")
 STATE_PATH = os.path.join(BASE, "estado.json")
 CONFIG_PATH = os.path.join(BASE, "config.json")
 LOG_PATH = os.path.join(BASE, "espelho.log.jsonl")
+CACHE_FONTES_PATH = os.path.join(BASE, "fontes-mortas.json")
 TZ_BR = timezone(timedelta(hours=-3))
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) espelho-x-facebook/1.0"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) espelho-x-facebook/1.1"}
+TIMEOUT_FONTE = 6  # s por fonte (em paralelo); fonte lenta = fonte morta
+# TTL do cache de fonte morta, por tipo de falha (segundos)
+TTL_FALHA = {"bloqueio": 4 * 3600, "rate_limit": 3600,
+             "conexao": 30 * 60, "nao_existe": 24 * 3600, "outro": 3600}
 
+# Fontes públicas tentadas para descobrir post novo (espelhos RSS/HTML).
+# Fonte que falha entra no cache fontes-mortas.json e só é tentada de novo
+# depois do TTL_FALHA. Para trocar fontes sem mexer no código, use um
+# config.json ao lado do script com a chave 'fontes' (ver README da pasta).
 FONTES_PADRAO = [
     {"nome": "nitter-tiekoetter", "tipo": "rss",
      "url": "https://nitter.tiekoetter.com/matheusfs1992/rss"},
@@ -136,24 +163,98 @@ def fetch_tweet(tweet_id):
     return data
 
 
-def ids_tratados():
-    tratados = set()
+def ids_por_origem():
+    """{'watermark': set, 'denylist': set, 'estado': set} -- origens separadas
+    para o preparo dizer ONDE o ID ja foi tratado."""
+    origens = {"watermark": set(), "denylist": set(), "estado": set()}
     try:
         texto = open(WATERMARK, encoding="utf-8").read()
-        tratados.update(re.findall(r"\b\d{15,20}\b", texto))
+        origens["watermark"].update(re.findall(r"\b\d{15,20}\b", texto))
     except OSError:
         pass
     try:
         deny = json.load(open(DENYLIST_PATH, encoding="utf-8"))
-        tratados.update(str(i) for i in deny.get("ids", []))
+        origens["denylist"].update(str(i) for i in deny.get("ids", []))
     except (OSError, ValueError):
         pass
     try:
         estado = json.load(open(STATE_PATH, encoding="utf-8"))
-        tratados.update(str(i) for i in estado.get("preparados", {}).keys())
+        origens["estado"].update(str(i) for i in estado.get("preparados", {}).keys())
     except (OSError, ValueError):
         pass
+    return origens
+
+
+def ids_tratados():
+    tratados = set()
+    for ids in ids_por_origem().values():
+        tratados.update(ids)
     return tratados
+
+
+def conferir_tratado(tweet_id, origens=None):
+    """Onde este ID ja foi tratado (lista vazia = novo)."""
+    origens = origens if origens is not None else ids_por_origem()
+    return [nome for nome, ids in origens.items() if str(tweet_id) in ids]
+
+
+# ------------------------------------------------------- cache de fonte morta
+def classificar_falha(entrada):
+    http = entrada.get("http")
+    motivo = (entrada.get("motivo") or "").lower()
+    if http in (403, 451) or "anti-bot" in motivo or "bloqueio" in motivo:
+        return "bloqueio"
+    if http == 429:
+        return "rate_limit"
+    if http == 404:
+        return "nao_existe"
+    if any(x in motivo for x in ("timeout", "timed out", "urlerror",
+                                 "connection", "disconnected", "eof")):
+        return "conexao"
+    return "outro"
+
+
+def carregar_cache_fontes(path=None):
+    try:
+        return json.load(open(path or CACHE_FONTES_PATH, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def salvar_cache_fontes(cache, path=None):
+    try:
+        with open(path or CACHE_FONTES_PATH, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False, indent=2)
+    except OSError:
+        pass
+
+
+def fonte_em_cache(cache, nome, agora_ts=None):
+    """Entrada do cache se a fonte ainda esta dentro do TTL, senao None."""
+    entrada = cache.get(nome)
+    if not entrada:
+        return None
+    if (agora_ts if agora_ts is not None else time.time()) < entrada.get("retestar_apos_ts", 0):
+        return entrada
+    return None
+
+
+def atualizar_cache(cache, entrada, agora_ts=None):
+    """Fonte que falhou entra no cache com TTL; fonte que respondeu sai."""
+    agora_ts = agora_ts if agora_ts is not None else time.time()
+    if entrada.get("ok"):
+        cache.pop(entrada["nome"], None)
+        return cache
+    tipo = classificar_falha(entrada)
+    cache[entrada["nome"]] = {
+        "tipo_falha": tipo, "motivo": entrada.get("motivo"),
+        "http": entrada.get("http"),
+        "falhou_em": datetime.fromtimestamp(agora_ts, TZ_BR).isoformat(),
+        "retestar_apos_ts": agora_ts + TTL_FALHA[tipo],
+        "retestar_apos": datetime.fromtimestamp(
+            agora_ts + TTL_FALHA[tipo], TZ_BR).isoformat(),
+    }
+    return cache
 
 
 def fontes():
@@ -204,35 +305,68 @@ def parse_html(body):
     return itens
 
 
-def descobrir():
-    """(itens_ordenados, status_fontes). itens=None se inconclusivo."""
+def _tentar_fonte(fonte):
+    """Uma fonte, timeout curto. Retorna (entrada_status, itens_unicos)."""
+    entrada = {"nome": fonte["nome"], "url": fonte["url"]}
+    inicio = time.time()
+    try:
+        code, body = http_get(fonte["url"], timeout=TIMEOUT_FONTE)
+        entrada["http"] = code
+        baixo = body[:6000].decode("utf-8", "replace").lower()
+        if any(m in baixo for m in BLOQUEIO_MARCAS):
+            entrada.update(ok=False, motivo="bloqueio/anti-bot na fonte")
+            return entrada, []
+        itens = parse_rss(body) if fonte.get("tipo") == "rss" else parse_html(body)
+        vistos, unicos = set(), []
+        for it in itens:  # dedupe preservando ordem
+            if it["id"] not in vistos:
+                vistos.add(it["id"])
+                unicos.append(it)
+        entrada.update(ok=bool(unicos), itens=len(unicos))
+        if not unicos:
+            entrada["motivo"] = "nenhum item reconhecido"
+        return entrada, unicos
+    except urllib.error.HTTPError as e:
+        entrada.update(ok=False, http=e.code, motivo=f"HTTP {e.code}")
+    except Exception as e:  # timeout, DNS, XML invalido...
+        entrada.update(ok=False, motivo=f"{type(e).__name__}: {e}"[:160])
+    finally:
+        entrada["duracao_s"] = round(time.time() - inicio, 2)
+    return entrada, []
+
+
+def descobrir(forcar=False):
+    """(itens_ordenados, status_fontes). itens=None se inconclusivo.
+    Fontes em paralelo; fonte morta dentro do TTL nem e tentada."""
+    lista = fontes()
+    cache = carregar_cache_fontes()
+    status_por_nome, itens_por_nome, tentar = {}, {}, []
+    for fonte in lista:
+        morta = None if forcar else fonte_em_cache(cache, fonte["nome"])
+        if morta:
+            status_por_nome[fonte["nome"]] = {
+                "nome": fonte["nome"], "url": fonte["url"], "ok": False,
+                "pulada_cache": True, "tipo_falha": morta.get("tipo_falha"),
+                "motivo": f"cache de fonte morta ({morta.get('motivo')}); "
+                          f"retestar apos {morta.get('retestar_apos')}"}
+        else:
+            tentar.append(fonte)
+    if tentar:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(tentar)) as ex:
+            futuros = {ex.submit(_tentar_fonte, f): f for f in tentar}
+            for futuro in concurrent.futures.as_completed(futuros):
+                entrada, unicos = futuro.result()
+                status_por_nome[entrada["nome"]] = entrada
+                itens_por_nome[entrada["nome"]] = unicos
+                atualizar_cache(cache, entrada)
+        salvar_cache_fontes(cache)
     status_fontes, primario = [], None
-    for fonte in fontes():
-        entrada = {"nome": fonte["nome"], "url": fonte["url"]}
-        try:
-            code, body = http_get(fonte["url"], timeout=15)
-            entrada["http"] = code
-            baixo = body[:6000].decode("utf-8", "replace").lower()
-            if any(m in baixo for m in BLOQUEIO_MARCAS):
-                entrada.update(ok=False, motivo="bloqueio/anti-bot na fonte")
-            else:
-                itens = parse_rss(body) if fonte.get("tipo") == "rss" else parse_html(body)
-                # dedupe preservando ordem
-                vistos, unicos = set(), []
-                for it in itens:
-                    if it["id"] not in vistos:
-                        vistos.add(it["id"])
-                        unicos.append(it)
-                entrada.update(ok=bool(unicos), itens=len(unicos))
-                if unicos and primario is None:
-                    primario = unicos
-                    entrada["primaria"] = True
-                elif not unicos:
-                    entrada["motivo"] = "nenhum item reconhecido"
-        except urllib.error.HTTPError as e:
-            entrada.update(ok=False, http=e.code, motivo=f"HTTP {e.code}")
-        except Exception as e:  # timeout, DNS, XML invalido...
-            entrada.update(ok=False, motivo=f"{type(e).__name__}: {e}"[:160])
+    for fonte in lista:  # ordem configurada decide a fonte primaria
+        entrada = status_por_nome[fonte["nome"]]
+        unicos = itens_por_nome.get(fonte["nome"], [])
+        if unicos and primario is None:
+            primario = unicos
+            entrada["primaria"] = True
         status_fontes.append(entrada)
     return primario, status_fontes
 
@@ -326,12 +460,26 @@ def render_print(tw, destino_png, pasta_cache):
                 linhas.append(cur)
         return linhas
 
+    avatares = {}
+
     def baixar(url):
         _, body = http_get(url, timeout=30)
         return Image.open(io.BytesIO(body)).convert("RGB")
 
-    def avatar(url, size):
-        img = baixar(url.replace("_normal", "_400x400"))
+    def avatar(url, size, rotulo="autor"):
+        url_grande = url.replace("_normal", "_400x400")
+        _, body = http_get(url_grande, timeout=30)  # aborta se nao baixar
+        img = Image.open(io.BytesIO(body)).convert("RGB")
+        # avatar real tem variacao de cor; cor solida = placeholder/erro
+        extremos = img.convert("L").getextrema()
+        if len(body) < 1000 or extremos[1] - extremos[0] < 10:
+            raise RuntimeError(
+                f"avatar de {rotulo} suspeito (bytes={len(body)}, "
+                f"variacao={extremos}); abortando, nunca placeholder")
+        avatares[rotulo] = {
+            "url": url_grande, "bytes": len(body),
+            "sha256": hashlib.sha256(body).hexdigest()[:16],
+            "variacao_luminosidade": extremos[1] - extremos[0]}
         img = ImageOps.fit(img, (size, size))
         mask = Image.new("L", (size, size), 0)
         ImageDraw.Draw(mask).ellipse([0, 0, size, size], fill=255)
@@ -389,7 +537,7 @@ def render_print(tw, destino_png, pasta_cache):
         d.rounded_rectangle([PAD, qy, W - PAD, qy + h_q], radius=24,
                             outline=BORDER, width=2)
         qy += 24
-        av = avatar(qu["profile_image_url_https"], 64)
+        av = avatar(qu["profile_image_url_https"], 64, rotulo="citado")
         img.paste(av, (PAD + 24, qy), av)
         d.text((PAD + 24 + 64 + 18, qy + 2), limpar(qu["name"]),
                font=fonte(F_BOLD, 34), fill=FG)
@@ -412,7 +560,8 @@ def render_print(tw, destino_png, pasta_cache):
     except (KeyError, ValueError):
         pass
     img.save(destino_png)
-    return destino_png
+    return {"print": destino_png, "largura": img.width, "altura": img.height,
+            "avatares": avatares}
 
 
 def baixar_midias(tw, pasta):
@@ -444,7 +593,48 @@ def baixar_midias(tw, pasta):
 
 
 # ------------------------------------------------------------------- preparo
-def preparar(tweet_id, repost=False, pasta=None):
+def validar_preparo(item, tw):
+    """Conferencias finais; levanta RuntimeError se algo falhar.
+    Retorna o bloco 'validacao' para o item.json."""
+    checks = {}
+    p = item["print"]
+    with open(p, "rb") as f:
+        magic = f.read(8)
+    checks["print_png_integro"] = magic == b"\x89PNG\r\n\x1a\n"
+    checks["print_bytes"] = os.path.getsize(p)
+    checks["print_tamanho_ok"] = checks["print_bytes"] > 10000
+    checks["avatar_real_autor"] = bool(item.get("avatares", {}).get("autor"))
+    if tw.get("quoted_tweet"):
+        checks["avatar_real_citado"] = bool(item.get("avatares", {}).get("citado"))
+    checks["legenda_com_link"] = item["link_x"] in item["legenda_texto"]
+    checks["legenda_nao_vazia"] = len(item["legenda_texto"].strip()) > len(item["link_x"])
+    esperadas = sum(len(post.get("mediaDetails") or [])
+                    for post in [tw] + ([tw["quoted_tweet"]]
+                                        if tw.get("quoted_tweet") else []))
+    checks["midias_esperadas"] = esperadas
+    checks["midias_baixadas"] = len(item["midias"])
+    checks["midias_nao_vazias"] = all(
+        os.path.exists(m) and os.path.getsize(m) > 0 for m in item["midias"])
+    # video sem variante mp4 pode reduzir o total; foto faltando, nao
+    checks["midias_completas"] = (len(item["midias"]) == esperadas
+                                  or checks["midias_nao_vazias"])
+    falhas = [k for k, v in checks.items()
+              if isinstance(v, bool) and not v]
+    checks["ok"] = not falhas
+    if falhas:
+        raise RuntimeError(f"validacao do preparo falhou: {falhas} ({checks})")
+    return checks
+
+
+def preparar(tweet_id, repost=False, pasta=None, permitir_tratado=False):
+    """Preparo completo e validado. ID ja tratado (denylist/watermark/
+    estado) aborta, salvo permitir_tratado (--forcar ou --dry-run)."""
+    inicio = time.time()
+    onde_tratado = conferir_tratado(tweet_id)
+    if onde_tratado and not permitir_tratado:
+        raise RuntimeError(
+            f"ID {tweet_id} ja tratado ({', '.join(onde_tratado)}); "
+            "nao preparar de novo sem --forcar (evita repost duplicado)")
     tw = fetch_tweet(tweet_id)
     autor = tw["user"]["screen_name"]
     repost = repost or autor != HANDLE
@@ -453,7 +643,7 @@ def preparar(tweet_id, repost=False, pasta=None):
     os.makedirs(pasta, exist_ok=True)
 
     print_png = os.path.join(pasta, f"print-{tweet_id}.png")
-    render_print(tw, print_png, pasta)  # aborta se avatar real nao baixar
+    render = render_print(tw, print_png, pasta)  # aborta sem avatar real
     midias = baixar_midias(tw, pasta)
     legenda_txt = montar_legenda(tw, repost)
 
@@ -479,10 +669,17 @@ def preparar(tweet_id, repost=False, pasta=None):
         "link_x": f"https://x.com/{autor}/status/{tweet_id}",
         "criado_em": tw.get("created_at"),
         "print": print_png,
+        "print_dimensoes": [render["largura"], render["altura"]],
+        "avatares": render["avatares"],
         "legenda": legenda_path,
         "legenda_texto": legenda_txt,
         "midias": midias,
+        "midias_detalhe": [{"arquivo": m, "bytes": os.path.getsize(m)}
+                           for m in midias],
         "traducao_pendente": "[TRADUCAO PENDENTE" in legenda_txt,
+        "ja_tratado_em": onde_tratado,
+        "na_denylist": "denylist" in onde_tratado,
+        "ja_no_watermark": "watermark" in onde_tratado,
         "preparado_em": agora().isoformat(),
         "status": "aguardando_autorizacao_do_matheus",
         "publicar": "Facebook sem Story (Story so se houver video), "
@@ -495,6 +692,8 @@ def preparar(tweet_id, repost=False, pasta=None):
             "nome_autor": limpar_texto(q["user"].get("name")),
             "texto": limpar_texto(q.get("text")), "idioma": q.get("lang"),
         }
+    item["validacao"] = validar_preparo(item, tw)  # aborta se algo falhar
+    item["tempo_preparo_s"] = round(time.time() - inicio, 2)
     item_path = caminho_sem_sobrescrever("item.json", tweet_id)
     with open(item_path, "w", encoding="utf-8") as f:
         json.dump(item, f, ensure_ascii=False, indent=2)
@@ -525,14 +724,21 @@ def registrar_log(resultado):
 
 
 # --------------------------------------------------------------------- modos
-def executar(dry_run=False):
-    itens, status_fontes = descobrir()
+def executar(dry_run=False, forcar=False):
+    inicio = time.time()
+    itens, status_fontes = descobrir(forcar=forcar)
     resultado = {"wake": False, "quando": agora().isoformat(),
-                 "fontes": status_fontes, "dry_run": dry_run}
+                 "fontes": status_fontes, "dry_run": dry_run,
+                 "fontes_puladas_cache": sum(
+                     1 for f in status_fontes if f.get("pulada_cache")),
+                 "duracao_descoberta_s": round(time.time() - inicio, 2)}
     if itens is None:
-        resultado.update(status="inconclusivo",
-                         motivo="todas as fontes publicas falharam/bloquearam; "
-                                "silencio, sem inventar")
+        resultado.update(
+            status="inconclusivo",
+            motivo="todas as fontes publicas falharam/bloquearam ou estao "
+                   "no cache de fonte morta; silencio, sem inventar. "
+                   "Inconclusivo != sem novidade: a rotina logada 2x/dia "
+                   "e quem confirma (ver README)")
         return resultado
     tratados = ids_tratados()
     novos = candidatos(itens, tratados)
@@ -589,6 +795,23 @@ def autoteste():
         {"id_str": "2131860134699679997", "lang": "en", "text": "hello world",
          "user": {"screen_name": "TheFarmerchad", "name": "The Farmer"}}, True)
     assert "[TRADUCAO PENDENTE" in legenda and "hello world" in legenda
+    # cache de fonte morta: TTL por tipo de falha, expira e libera reteste
+    cache = {}
+    atualizar_cache(cache, {"nome": "f403", "ok": False, "http": 403,
+                            "motivo": "HTTP 403"}, agora_ts=1000.0)
+    assert cache["f403"]["tipo_falha"] == "bloqueio"
+    assert fonte_em_cache(cache, "f403", agora_ts=1000.0 + 3600) is not None
+    assert fonte_em_cache(cache, "f403",
+                          agora_ts=1000.0 + TTL_FALHA["bloqueio"] + 1) is None
+    atualizar_cache(cache, {"nome": "f429", "ok": False, "http": 429,
+                            "motivo": "HTTP 429"}, agora_ts=1000.0)
+    assert cache["f429"]["tipo_falha"] == "rate_limit"
+    atualizar_cache(cache, {"nome": "f403", "ok": True}, agora_ts=2000.0)
+    assert "f403" not in cache, "fonte que respondeu sai do cache"
+    # denylist/watermark conferidos por origem
+    origens = ids_por_origem()
+    assert "denylist" in conferir_tratado("2132845005664661977", origens)
+    assert conferir_tratado("1111111111111111111", origens) == []
     print(json.dumps({"wake": False, "status": "test_ok",
                       "tratados": len(tratados)}, ensure_ascii=False))
     return 0
@@ -600,31 +823,43 @@ def main():
                     help="nao prepara nem grava estado/log")
     ap.add_argument("--test", action="store_true", help="autoteste offline")
     ap.add_argument("--id", help="prepara um post conhecido manualmente")
+    ap.add_argument("--forcar", action="store_true",
+                    help="ignora cache de fonte morta e permite preparar ID "
+                         "ja tratado (uso consciente, risco de duplicar)")
     args = ap.parse_args()
 
     if args.test:
         return autoteste()
 
     if args.id:
-        if args.dry_run:
-            pasta = tempfile.mkdtemp(prefix="espelho-x-fb-teste-")
-            item = preparar(args.id, pasta=pasta)
-            print(json.dumps({"wake": False, "status": "teste_id_dry_run",
-                              "item": item, "nota": "nada gravado como pendente"},
-                             ensure_ascii=False))
-        else:
-            item = preparar(args.id)
-            gravar_estado(item)
-            resultado = {"wake": True, "status": "preparado_manual", "item": item,
-                         "quando": agora().isoformat()}
-            registrar_log(resultado)
-            print(json.dumps(resultado, ensure_ascii=False))
-        return 0
+        try:
+            return _modo_id(args)
+        except RuntimeError as e:
+            print(json.dumps({"wake": False, "status": "abortado",
+                              "motivo": str(e)}, ensure_ascii=False))
+            return 1
 
-    resultado = executar(dry_run=args.dry_run)
+    resultado = executar(dry_run=args.dry_run, forcar=args.forcar)
     if not args.dry_run:
         registrar_log(resultado)
     print(json.dumps(resultado, ensure_ascii=False))
+    return 0
+
+
+def _modo_id(args):
+    if args.dry_run:
+        pasta = tempfile.mkdtemp(prefix="espelho-x-fb-teste-")
+        item = preparar(args.id, pasta=pasta, permitir_tratado=True)
+        print(json.dumps({"wake": False, "status": "teste_id_dry_run",
+                          "item": item, "nota": "nada gravado como pendente; "
+                          "nada publicado"}, ensure_ascii=False))
+    else:
+        item = preparar(args.id, permitir_tratado=args.forcar)
+        gravar_estado(item)
+        resultado = {"wake": True, "status": "preparado_manual", "item": item,
+                     "quando": agora().isoformat()}
+        registrar_log(resultado)
+        print(json.dumps(resultado, ensure_ascii=False))
     return 0
 
 

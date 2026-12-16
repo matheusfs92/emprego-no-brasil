@@ -110,3 +110,6 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 - `salario_minimo_real`: cesta Porto Alegre mês a mês x salário mínimo, sobra; aluguel São Leopoldo sem dado confiável ainda
 - `calendario_falencias`: datas documentadas de falências/recuperações/prazos; sem data confiável, o item diz isso
 - Páginas novas 16/12/2026: mapa-calor.html, relogio-caged.html, termometro.html, quem-contratou.html, salario-real.html, fontes-busca.html, calendario-falencias.html
+- `arquivo_promessas.casos[].prazo`: prazo documentado da promessa (data limite + texto); sem prazo confiável, data null e texto dizendo isso
+- Páginas 16/12/2026 (scripts): painel-scripts.html (última rodada dos vigias, contador, estimativa de tokens, botão copiar texto para acordar a Muse), correcoes.html (erro -> regra nova)
+- CSVs baixáveis gerados de dados.json: dados-csv/empresas.csv, dados-csv/quem-investiu.csv, dados-csv/promessas.csv, dados-csv/estabelecimentos.csv

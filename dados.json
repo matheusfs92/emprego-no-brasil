@@ -2561,5 +2561,189 @@
    "Vaga pode ser preenchida a qualquer momento: conferir o link antes de divulgar e atualizar/remover as vencidas. Salário 'não informado' é o que o anúncio diz — nenhum valor foi estimado.",
    "As vagas do Sine/FGTAS por cidade não são listadas publicamente sem login (Emprega Brasil/Carteira de Trabalho Digital ou presencial); por isso o Sine entra em 'onde_procurar', não vaga a vaga."
   ]
+ },
+ "relogio_caged": {
+  "proximo_caged_referencia": "novembro/2026",
+  "divulgacao_esperada": "2026-12-30",
+  "natureza_data": "data esperada (calendário usual do Novo CAGED/MTE), não é garantia oficial",
+  "ultimo_dado": {
+   "referencia": "outubro/2026",
+   "saldo": 3271,
+   "fonte": "Novo CAGED/MTE"
+  },
+  "previsao_registrada": {
+   "registrada_em": "2026-12-15",
+   "autor": "Muse (IA do projeto)",
+   "texto": "Saldo positivo mas fraco, bem abaixo de novembro do ano anterior, segurado pelas contratações temporárias de Natal. Se vier negativo, a aceleração dos fechamentos chegou ao emprego formal como um todo.",
+   "resultado": null,
+   "veredito": "a preencher depois da divulgação (acertamos ou erramos)"
+  }
+ },
+ "termometro_historico": [
+  {
+   "data": "2026-12-15",
+   "nota_0_100": 27,
+   "rotulo": "frio",
+   "origem": "criação do termômetro (documentado no projeto)"
+  },
+  {
+   "data": "2026-12-16",
+   "nota_0_100": 27,
+   "rotulo": "frio",
+   "origem": "recálculo com 61 empresas"
+  }
+ ],
+ "salario_minimo_real": {
+  "descricao": "Quanto sobra do salário mínimo depois da cesta básica. Cesta de Porto Alegre (capital mais próxima, DIEESE/Conab); São Leopoldo não tem cesta própria medida pelo DIEESE.",
+  "salario_minimo_2026_brl": 1621,
+  "cesta_porto_alegre_serie": [
+   {
+    "periodo": "2026-08",
+    "cesta_brl": 839.34,
+    "pct_do_salario_bruto": 51.8,
+    "sobra_brl": 781.66,
+    "fonte_url": "https://www.dieese.org.br/analisecestabasica/2026/202608cestabasica/?page=5"
+   },
+   {
+    "periodo": "2026-09",
+    "cesta_brl": 889.15,
+    "pct_do_salario_bruto": 54.9,
+    "sobra_brl": 731.85,
+    "fonte_url": "https://www.dieese.org.br/analisecestabasica/2026/202609cestabasica/?page=5"
+   },
+   {
+    "periodo": "2026-10",
+    "cesta_brl": 919.78,
+    "pct_do_salario_bruto": 56.7,
+    "sobra_brl": 701.22,
+    "fonte_url": "https://www.dieese.org.br/analisecestabasica/2026/202610cestabasica/index.html?page=4"
+   },
+   {
+    "periodo": "2026-11",
+    "cesta_brl": 970.48,
+    "pct_do_salario_bruto": 59.9,
+    "sobra_brl": 650.52,
+    "fonte_url": "https://www.dieese.org.br/analisecestabasica/2026/202611cestabasica/4.html"
+   }
+  ],
+  "cesta_pct_salario_sp_serie": {
+   "2020": 65.3,
+   "2021": 67.9,
+   "2022": 70.6,
+   "2023": 62.3,
+   "2024": 64.4,
+   "2025": 60.3,
+   "set/2026": 61.5
+  },
+  "aluguel_sao_leopoldo": "sem dado confiável ainda — FipeZAP Locação não cobre São Leopoldo; médias de anúncio sem metodologia não são usadas como dado.",
+  "aluguel_referencia_nacional_rotulada": {
+   "cidades": 36,
+   "fonte": "Índice FipeZAP de Locação Residencial, novembro/2026, via imprensa; anúncios de novos contratos, não contratos vigentes",
+   "periodo": "novembro/2026 (divulgado em 15/12/2026)",
+   "preco_medio_anunciado_brl_m2_mes": 55.19,
+   "url": "https://informanahora.com.br/noticia/15945/aluguel-continua-subindo-acima-da-inflacao-e-acumula-alta-de-8-64-mostra-fipezap.html",
+   "url_informe_oficial_exemplo_formato": "https://downloads.fipe.org.br/indices/fipezap/fipezap-202606-residencial-locacao-publico.pdf",
+   "variacao_12_meses_percentual": 8.64,
+   "variacao_ano_percentual": 7.91,
+   "variacao_mes_percentual": 0.25
+  }
+ },
+ "calendario_falencias": {
+  "descricao": "Datas e prazos documentados de falências, recuperações judiciais e disputas das empresas da lista e das monitoradas. Sem data confiável, o item diz isso — nada é estimado.",
+  "atualizado_em": "2026-12-16",
+  "itens": [
+   {
+    "empresa": "SBT",
+    "cidade_uf": "São Paulo/SP",
+    "data": "2026-12-16",
+    "tipo": "prazo vencido",
+    "descricao": "Suspensão judicial das demissões dos 164 radialistas expirou automaticamente em 16/12/2026; nenhum acordo ou desfecho localizado na manhã do dia. Os 53 jornalistas não estavam cobertos pela decisão.",
+    "fonte": "Poder360/NaTelinha 14/12/2026; checagem do projeto 16/12/2026"
+   },
+   {
+    "empresa": "Grupo COT / Hospital COT",
+    "cidade_uf": "Salvador/BA",
+    "data": "2026-12-14",
+    "tipo": "falência decretada",
+    "descricao": "Falência decretada em 14/12/2026 (conversão da recuperação judicial). A sentença manda apresentar a relação de empregados em 5 dias para rescisões/FGTS/seguro-desemprego; cabe recurso. Vagas não informadas.",
+    "fonte": "Alô Alô Bahia 15/12/2026",
+    "fonte_url": "https://aloalobahia.com/noticias/2026/12/15/justica-decreta-falencia-de-clinicas-do-grupo-cot-em-salvador-apos-crise-financeira/"
+   },
+   {
+    "empresa": "Ecopaper",
+    "cidade_uf": "Manaus/AM",
+    "data": null,
+    "tipo": "sem data confiável",
+    "descricao": "Ex-funcionários protestaram em 14/12/2026 cobrando rescisões e FGTS após demissão em massa; a empresa teria prometido vender máquinas para pagar. Data de leilão/venda não informada nas fontes — não estimamos.",
+    "fonte": "AM POST e Imediato Online 14/12/2026"
+   },
+   {
+    "empresa": "Engenharia do Corpo (monitorada)",
+    "cidade_uf": "Caxias do Sul/RS",
+    "data": "2026-12-04",
+    "tipo": "recuperação judicial deferida",
+    "descricao": "Processamento da recuperação judicial deferido em 04/12/2026, dívida declarada de R$ 190,9 mi. Plano de recuperação em 60 dias da publicação da decisão — data exata de publicação não confirmada, por isso não calculamos o vencimento. Empresa diz manter unidades e empregos.",
+    "fonte": "Rádio Caxias / A Gazeta de Dourados, dez/2026"
+   },
+   {
+    "empresa": "Bograntex / Boca Grande (monitorada)",
+    "cidade_uf": "Jaraguá do Sul/SC",
+    "data": "2026-11-26",
+    "tipo": "recuperação judicial pedida",
+    "descricao": "Recuperação judicial pedida em 26/11/2026, dívida de R$ 43,7 mi. Sem fechamento ou demissões confirmados.",
+    "fonte": "NSC Total Joinville 11/12/2026"
+   },
+   {
+    "empresa": "Super Barão",
+    "cidade_uf": "Goiânia/GO",
+    "data": "2026-11-30",
+    "tipo": "pedido de falência",
+    "descricao": "Pedido de conversão da recuperação judicial em falência em 30/11/2026, com fechamento definitivo das lojas; o juiz ainda não havia decretado de imediato nas fontes consultadas.",
+    "fonte": "Cristalina TV 30/11/2026"
+   },
+   {
+    "empresa": "Fredini Alimentos (Grupo Fictor)",
+    "cidade_uf": "Maravilhas/MG",
+    "data": "2026-12-01",
+    "tipo": "pedido de falência",
+    "descricao": "MP-SP e administradora pediram a falência do grupo em 30/11–01/12/2026 e a suspensão da assembleia de credores. 303 demitidos em 01/09/2026 sem verbas rescisórias, segundo o MP-SP.",
+    "fonte": "UOL Economia 01/12/2026",
+    "fonte_url": "https://economia.uol.com.br/noticias/redacao/2026/12/01/mp-pede-falencia-da-fictor-e-suspensao-de-assembleia-de-credores.ghtm"
+   },
+   {
+    "empresa": "Hélios Coletivos e Cargas",
+    "cidade_uf": "Carazinho/RS",
+    "data": "2026-12-01",
+    "tipo": "falência decretada",
+    "descricao": "Falência decretada em 01/12/2026 após 11 anos de recuperação judicial; sede lacrada, vagas não informadas.",
+    "fonte": "Diário do Transporte 02/12/2026",
+    "fonte_url": "https://diariodotransporte.com.br/2026/12/02/justica-decreta-falencia-da-helios-apos-11-anos-de-recuperacao-judicial-e-dividas-tributarias-superiores-a-r-140-milhoes/"
+   },
+   {
+    "empresa": "Maré Mansa",
+    "cidade_uf": "Currais Novos/RN",
+    "data": "2026-11-26",
+    "tipo": "falência decretada",
+    "descricao": "Recuperação judicial convertida em falência em 26/11/2026, fechamento e lacração imediata das lojas.",
+    "fonte": "MPRN via Portal N10 26–27/11/2026",
+    "fonte_url": "https://portaln10.com.br/justica/mare-mansa-falencia-fechamento-lojas-divida-milionaria-rn-358205/"
+   },
+   {
+    "empresa": "Gerdau (Divinópolis)",
+    "cidade_uf": "Divinópolis/MG",
+    "data": "2027-01",
+    "tipo": "layoff previsto",
+    "descricao": "Previsão de suspender contratos de 140 trabalhadores da laminação a partir de janeiro/2027 (layoff temporário, não são demissões novas). Dia exato não informado.",
+    "fonte": "Registro do projeto 13/12/2026"
+   },
+   {
+    "empresa": "Medabil",
+    "cidade_uf": "Chapecó/SC",
+    "data": null,
+    "tipo": "sem data confiável",
+    "descricao": "Em recuperação judicial desde 2024; imóvel foi a leilão segundo a fonte, sem data de leilão informada. 70 demitidos em dez/2026.",
+    "fonte": "GZH/Zero Hora 07/12/2026"
+   }
+  ]
  }
 }

@@ -56,6 +56,9 @@ QUERIES = [
     # 16/12/2026: Vulcabras entrou em monitoramento (ação -55% em 12 meses,
     # sem demissão/fechamento confirmado; pedido do Matheus)
     'Vulcabras demissões OR fechamento OR fábrica OR trabalhadores',
+    # 16/12/2026: Hospital Pró-Matre Juazeiro/BA em monitoramento (salário atrasado 5 meses,
+    # demitidos sem número, sem fechamento confirmado; sinal do radar trabalhista, pedido do Matheus)
+    '"Pró-Matre" Juazeiro demissões OR fechamento OR salário OR hospital',
 ]
 
 # Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
@@ -72,7 +75,8 @@ ESTAB_QUERIES = [
 
 # Empresas em monitoramento (fora das 60): novidade confirmada aqui DEVE acordar.
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
-              "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras"]
+              "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras",
+              "pro-matre", "pró-matre"]
 
 STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",
           "demite", "demissoes", "demissao em massa", "demissao coletiva",

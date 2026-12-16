@@ -11,10 +11,29 @@ regulamentação da LC 214/2025), reoneração da folha (Lei 14.973/2024),
 fim da 6x1/jornada (EC 141/2026, STF, regulamentação), salário mínimo
 (decreto/MP), CIDE-Digital (PL 6.155/2026) e reforma tributária em geral.
 
-Fontes: RSS público do Google News (consultas dirigidas, sem login) +
-RSS oficiais que responderem (Agência Brasil, Senado, Câmara), filtrados
-pelos mesmos temas. Sem burlar bloqueio: DOU direto deu 403 daqui em
-16/12/2026, entra só via indexação/notícia.
+Fontes: RSS público do Google News (consultas dirigidas, sem login,
+incl. consultas dirigidas ao DOU) + RSS oficiais que responderem daqui,
+filtrados pelos mesmos temas. Sem burlar bloqueio.
+
+Fontes oficiais testadas em 16/12/2026 (poucas requisições, user-agent
+honesto vigia-leis):
+- RESPONDE: Planalto/gov.br RSS (RDF, notícias reais) — integrado.
+  in.gov.br raiz/consulta responde 200 mas é só a casca SPA (sem RSS nem
+  conteúdo utilizável); /rss/dou e /web/dou dão 403 do próprio site.
+- BLOQUEADO NO TÚNEL DESTA VM (403 imediato, nem chega ao site — não é o
+  site bloqueando): camara.leg.br, senado.leg.br, dados abertos da Câmara
+  (dadosabertos.camara.leg.br), legis.senado.leg.br e Agência Brasil
+  (agenciabrasil.ebc.com.br). Continuam na lista: se o túnel liberar,
+  entram sozinhos; enquanto isso falham rápido e são tolerados.
+- Caminhos RSS tentados de Fazenda/Trabalho no gov.br deram 404.
+DOU, portanto, entra via indexação (consultas Google News dirigidas a
+"Diário Oficial"/site:in.gov.br) — limite real, documentado.
+
+Fonte nova (consulta ou feed que estreia) tem baseline próprio: na 1ª
+rodada os sinais dela não acordam nem entram no "vistos" (se forem norma
+nova de verdade, acordam na rodada seguinte); da 2ª em diante, sinal novo
+acorda normalmente. Isso evita acordar à toa só porque uma consulta nova
+trouxe manchete antiga com título diferente.
 
 Baseline do já conhecido (NÃO acorda): CBS referência 10,5% 2027
 (padrão 10,4% + IBS 0,1%), EC 141/2026 42h com STF mantendo cronograma,
@@ -58,14 +77,28 @@ QUERIES = [
     ("salário-mínimo", 'salário mínimo decreto reajuste 2027 valor'),
     ("cide-digital", 'CIDE-Digital PL 6.155 Câmara votação plataformas'),
     ("reforma-tributária", 'reforma tributária regulamentação aprovada Senado Câmara imposto'),
+    # Consultas dirigidas ao DOU/norma (o DOU direto não é legível daqui;
+    # a norma publicada aparece indexada/noticiada com estes termos).
+    # Acrescentar sempre NO FIM: o rótulo da fonte usa a posição, e fonte
+    # nova estreia com baseline próprio (ver docstring).
+    ("cbs-ibs", '"Diário Oficial" resolução Senado CBS alíquota de referência'),
+    ("cbs-ibs", 'site:in.gov.br CBS resolução alíquota'),
+    ("salário-mínimo", '"Diário Oficial" decreto salário mínimo novo valor'),
+    ("jornada-6x1", 'EC 141/2026 regulamentação decreto jornada 42 horas'),
+    ("reoneração", 'reoneração folha de pagamento 2027 portaria decreto alíquota INSS patronal'),
 ]
 
-# RSS oficiais (tolerados se falharem; filtrados pelos temas abaixo)
+# RSS oficiais (tolerados se falharem; filtrados pelos temas abaixo).
+# Planalto responde daqui; os demais caem no túnel da VM (403 imediato)
+# e ficam na lista para entrarem sozinhos se o túnel liberar.
 OFFICIAL_FEEDS = [
     ("agencia-brasil", "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"),
     ("senado", "https://www12.senado.leg.br/noticias/feed"),
     ("camara", "https://www.camara.leg.br/noticias/rss/ultimas-noticias"),
+    ("planalto", "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/RSS"),
 ]
+
+UA = "vigia-leis/1.1 (projeto Emprego no Brasil; leitura publica oficial)"
 
 # Tema -> termos que identificam o assunto na manchete (normalizado)
 TOPICS = {
@@ -89,11 +122,16 @@ ACTION = ["aprova", "aprovou", "aprovada", "aprovado", "promulga", "promulgada",
           "derruba", "veto", "vetou", "suspende", "suspendeu", "prorroga",
           "adiamento", "adia", "antecipa"]
 
+# Manchete de explicação/opinião/coluna não é norma nova: não acorda.
 EXCLUDE = ["entenda", "o que muda", "o que e", "coluna", "opiniao", "editorial",
            "pode subir", "pode cair", "deve ser", "expectativa", "projecao",
            "simulacao", "calculadora", "e fake", "checamos", "fact-check",
            "futebol", "loteria", "horoscopo", "previsto", "previsao", "quando comeca",
-           "quanto sera", "o que falta", "veja o novo valor", "tera novo valor"]
+           "quanto sera", "o que falta", "veja o novo valor", "tera novo valor",
+           # pedido de setor/entidade nao e norma (caso 14/12/2026:
+           # "setor de servicos pede adiamento da CBS" virou sinal)
+           "pede adiamento", "pedem adiamento", "pede prorrogacao",
+           "solicita adiamento", "defende adiamento"]
 
 # Baseline: (regex na manchete normalizada, motivo) — já tratado, não acorda.
 # Exceções são tratadas antes (percentual novo de CBS vira sinal).
@@ -115,6 +153,9 @@ KNOWN = [
      "salário mínimo R$ 1.621 já conhecido"),
 ]
 # 39,7 = redutor p/ compras públicas da mesma Resolução 61/2026 (Poder360 11/12)
+# Percentuais de CBS já conhecidos/tratados (baseline). Percentual FORA
+# deste conjunto fura o baseline e vira sinal. Ao tratar um percentual novo,
+# adicione-o aqui (e registre em KNOWN se for caso encerrado).
 CBS_KNOWN_PCTS = {10.5, 10.4, 0.1, 11.3, 0.05, 39.7}
 
 
@@ -124,23 +165,45 @@ def norm(s):
     return re.sub(r"\s+", " ", s.lower()).strip()
 
 
-def fetch_rss(url, ua):
+def _local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+def fetch_rss(url, ua=UA):
+    """RSS 2.0, RDF (gov.br/Planalto) e Atom, sem depender de namespace."""
     req = urllib.request.Request(url, headers={"User-Agent": ua})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with urllib.request.urlopen(req, timeout=10) as resp:
         root = ET.fromstring(resp.read())
     items = []
-    for it in root.iter("item"):
-        title = (it.findtext("title") or "").strip()
-        link = (it.findtext("link") or "").strip()
+    for it in root.iter():
+        if _local(it.tag) not in ("item", "entry"):
+            continue
+        campos = {}
+        for filho in it:
+            nome = _local(filho.tag)
+            if nome == "link" and filho.get("href"):  # Atom
+                campos.setdefault("link", filho.get("href"))
+            elif filho.text and filho.text.strip():
+                campos.setdefault(nome, filho.text.strip())
+        title, link = campos.get("title", ""), campos.get("link", "")
         if not title or not link:
             continue
-        src = it.find("source")
-        source = (src.text or "").strip() if src is not None else ""
-        try:
-            when = parsedate_to_datetime(it.findtext("pubDate") or "")
-        except Exception:
-            when = None
-        items.append({"title": title, "link": link, "source": source,
+        when = None
+        for campo_data in ("pubDate", "date", "published", "updated"):
+            bruto = campos.get(campo_data)
+            if not bruto:
+                continue
+            try:
+                when = parsedate_to_datetime(bruto)
+            except Exception:
+                try:
+                    when = datetime.fromisoformat(bruto.replace("Z", "+00:00"))
+                except Exception:
+                    when = None
+            if when:
+                break
+        items.append({"title": title, "link": link,
+                      "source": campos.get("source", ""),
                       "published": when.isoformat() if when else None})
     return items
 
@@ -214,7 +277,7 @@ def collect():
             errors.append(f"{label}: {exc}")
     for label, url in OFFICIAL_FEEDS:
         try:
-            fetched = fetch_rss(url, "Mozilla/5.0 vigia-leis")
+            fetched = fetch_rss(url)  # UA honesto identificando o vigia
             fontes[f"oficial:{label}"] = len(fetched)
             for it in fetched:
                 if not it["source"]:
@@ -229,6 +292,33 @@ def collect():
             fontes[f"oficial:{label}"] = f"erro: {exc}"
             errors.append(f"oficial:{label}: {exc}")
     return items, errors, fontes
+
+
+def fonte_antiga(via):
+    """Fontes que já existiam antes do baseline por fonte (migração do
+    estado antigo, que não tinha fontes_semeadas)."""
+    if via.startswith("google-news:"):
+        try:
+            return int(via.split(":", 1)[1].split("-", 1)[0]) <= 7
+        except ValueError:
+            return False
+    return via in ("oficial:agencia-brasil", "oficial:senado",
+                   "oficial:camara")
+
+
+def selecionar_fresh(classified, seen_ids, fontes_semeadas):
+    """(fresh, baseline): sinal novo de fonte já semeada acorda; sinal de
+    fonte estreante é baseline (não acorda agora e NÃO entra no 'vistos',
+    para acordar na próxima rodada se for norma nova de verdade)."""
+    fresh, baseline = [], []
+    for c in classified:
+        if c["class"] != "sinal" or c["id"] in seen_ids:
+            continue
+        if c.get("via") in fontes_semeadas:
+            fresh.append(c)
+        else:
+            baseline.append(c)
+    return fresh, baseline
 
 
 def load_state():
@@ -247,11 +337,76 @@ def save_state(state):
     os.replace(tmp, STATE)
 
 
+def test_offline():
+    """Simulação controlada: conhecido não acorda, norma nova acordaria.
+    Não toca rede nem estado."""
+    casos = [
+        ("Senado publica resolução que fixa alíquota de referência da CBS "
+         "em 10,5% para 2027 - G1", "conhecido"),
+        ("Diário Oficial traz resolução do Senado com CBS de 10,5% - Agência",
+         "conhecido"),
+        ("Nova resolução fixa alíquota da CBS em 11,9% a partir de 2028 - G1",
+         "sinal"),
+        ("Salário mínimo de R$ 1.621 entra em vigor - Agência Brasil",
+         "conhecido"),
+        ("Decreto publicado no Diário Oficial fixa salário mínimo em "
+         "R$ 1.700 - G1", "sinal"),
+        ("Decreto regulamenta a EC 141 e define jornada de 42 horas "
+         "semanais - Agência Brasil", "sinal"),
+        ("STF mantém cronograma do fim da escala 6x1 e jornada de 42 horas "
+         "- G1", "conhecido"),
+        ("Reoneração da folha terá alíquota de 15% em 2027, confirma "
+         "governo - Valor", "conhecido"),
+        ("Governo antecipa reoneração da folha: alíquota de 20% já em 2027 "
+         "- Valor", "sinal"),
+        ("Câmara aprova CIDE-Digital e texto volta ao Senado - G1", "sinal"),
+        ("Reforma tributária: setor de serviços pede adiamento da CBS "
+         "- NCNews", "ruido"),
+    ]
+    for titulo, esperado in casos:
+        cls, why, tema = classify({"title": titulo})
+        assert cls == esperado, (titulo, cls, esperado, why)
+        print(f"  {cls:9s} [{tema}] {titulo} ({why})")
+    # estado controlado: sinal já visto não acorda; novo de fonte semeada
+    # acorda; novo de fonte estreante é baseline e acorda na rodada seguinte
+    def item(titulo, via):
+        cls, why, tema = classify({"title": titulo})
+        it = {"title": titulo, "link": "https://exemplo.invalid/x",
+              "source": "teste", "published": None, "via": via,
+              "class": cls, "why": why, "tema": tema}
+        it["id"] = item_id(it)
+        return it
+    norma_nova = "Nova resolução fixa alíquota da CBS em 11,9% - G1"
+    semeadas = {"google-news:1-cbs-ibs"}
+    fresh, base = selecionar_fresh(
+        [item(norma_nova, "google-news:1-cbs-ibs")], set(), semeadas)
+    assert len(fresh) == 1 and not base, "norma nova deveria acordar"
+    fresh, base = selecionar_fresh(
+        [item(norma_nova, "google-news:1-cbs-ibs")],
+        {item(norma_nova, "google-news:1-cbs-ibs")["id"]}, semeadas)
+    assert not fresh and not base, "sinal já visto não acorda de novo"
+    fresh, base = selecionar_fresh(
+        [item(norma_nova, "oficial:planalto")], set(), semeadas)
+    assert not fresh and len(base) == 1, "fonte estreante = baseline"
+    fresh, base = selecionar_fresh(
+        [item(norma_nova, "oficial:planalto")], set(),
+        semeadas | {"oficial:planalto"})
+    assert len(fresh) == 1, "rodada seguinte, fonte semeada acorda"
+    print("test_offline OK: conhecido não acorda; norma nova acordaria; "
+          "fonte estreante vira baseline por 1 rodada")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--test-offline", action="store_true",
+                    help="simulação de baseline sem rede nem estado")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+
+    if args.test_offline:
+        return test_offline()
 
     items, errors, fontes = collect()
     now = datetime.now(timezone.utc)
@@ -285,13 +440,22 @@ def main():
     state = load_state()
     first_run = state is None
     seen_ids = set(state.get("seen", [])) if state else set()
-    fresh = [c for c in classified
-             if c["class"] == "sinal" and c["id"] not in seen_ids]
+    if state and "fontes_semeadas" in state:
+        fontes_semeadas = set(state["fontes_semeadas"])
+    elif state:  # migração: fontes antigas já estavam semeadas
+        fontes_semeadas = {via for via in fontes if fonte_antiga(via)}
+    else:
+        fontes_semeadas = set()
+    fresh, baseline = selecionar_fresh(classified, seen_ids, fontes_semeadas)
     wake = bool(fresh) and not first_run
 
     if not args.dry_run:
-        new_seen = seen_ids | {c["id"] for c in classified}
+        # baseline de fonte estreante fica fora do 'vistos' de propósito
+        ids_baseline = {c["id"] for c in baseline}
+        new_seen = seen_ids | {c["id"] for c in classified
+                               if c["id"] not in ids_baseline}
         save_state({"seen": sorted(new_seen)[-3000:],
+                    "fontes_semeadas": sorted(fontes_semeadas | set(fontes)),
                     "updated_at": now.isoformat()})
         try:
             os.makedirs(os.path.dirname(LOG), exist_ok=True)
@@ -308,6 +472,7 @@ def main():
     payload = {
         "wake": wake,
         "first_run_baseline": first_run,
+        "baseline_fontes_novas": len(baseline),
         "counts": counts,
         "fontes_ok": sum(1 for v in fontes.values() if isinstance(v, int)),
         "fontes_total": len(fontes),

@@ -756,7 +756,7 @@
   "pressoes_simultaneas": [
    "Reoneração da folha",
    "Redução da jornada (fim da 6x1)",
-   "Reforma tributária (CBS a partir de 2027)",
+   "Reforma tributária (CBS 2027: referência 10,5%; padrão cobrada 10,4% + IBS 0,1%)",
    "Juros elevados (Selic 13,75%)",
    "Inflação acima da meta"
   ],
@@ -765,7 +765,9 @@
   "fontes": [
    "Lei 14.973/2024",
    "EC 141/2026",
-   "Simulação de @BrandiYeda (post citado)"
+   "Simulação de @BrandiYeda (post citado)",
+   "Resolução do Senado Federal nº 61/2026",
+   "LC 214/2025"
   ],
   "reoneracao_folha": {
    "lei": "Lei 14.973/2024",
@@ -785,6 +787,22 @@
     "2028": 0
    },
    "nota": "De 2026 para 2027 a contribuição sobre a folha sobe 50% (10% para 15%); em 2028 dobra vs 2026 (20%)."
+  },
+  "cbs_2027": {
+   "aliquota_referencia_pct": 10.5,
+   "base_legal": "Resolução do Senado Federal nº 61/2026, art. 1º (aprovada 09/12/2026, promulgada 10/12/2026, DOU 11/12/2026)",
+   "significado": "Alíquota de referência da CBS para 2027: parâmetro que, sem lei da União fixando outra, vale como alíquota-padrão (LC 214/2025, art. 14). Não é, sozinha, o percentual destacado na nota em 2027.",
+   "cbs_padrao_cobrada_2027_2028_pct": 10.4,
+   "reducao_pp": "0,1 ponto percentual em 2027 e 2028 (LC 214/2025, art. 347)",
+   "ibs_2027_2028_pct": 0.1,
+   "ibs_detalhe": "0,05% estadual + 0,05% municipal (LC 214/2025, art. 344)",
+   "total_padrao_cbs_mais_ibs_pct": 10.5,
+   "calculo_tcu_pct": 11.3,
+   "nota": "CBS substitui PIS/Cofins a partir de 01/01/2027. Regimes com redução e exceções têm conta própria.",
+   "fontes": [
+    "Resolução do Senado Federal nº 61/2026 (DOU 11/12/2026)",
+    "LC 214/2025, arts. 14, 344 e 347"
+   ]
   }
  },
  "estabelecimentos_fechados": {

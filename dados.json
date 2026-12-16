@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-15",
+ "atualizado_em": "2026-12-16",
  "autor": "Matheus Farias (@matheusfs1992)",
  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
  "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
@@ -11,7 +11,7 @@
   "repositorio": "https://github.com/matheusfs92/emprego-no-brasil"
  },
  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
- "total_empresas": 60,
+ "total_empresas": 61,
  "vagas_afetadas_aprox": 18581,
  "caged": {
   "mes": "2026-10",
@@ -404,6 +404,12 @@
    "empresa": "Grupo COT / Hospital COT",
    "cidade_uf": "Salvador/BA",
    "vagas": "não informado (falência decretada 14/12/2026)"
+  },
+  {
+   "n": 61,
+   "empresa": "Ecopaper",
+   "cidade_uf": "Manaus/AM",
+   "vagas": "não informado (demissão em massa; rescisões e FGTS cobrados em protesto em 14/12/2026)"
   }
  ],
  "redes": {
@@ -413,7 +419,7 @@
  },
  "fontes": {
   "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",
-  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 15/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
+  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 16/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
   "rotatividade": "Método DIEESE a partir do Novo CAGED (movimentação total, incluindo pedidos de demissão)",
   "moradores_de_rua": "OBPopRua/UFMG a partir do CadÚnico (cadastro, não censo; parte da alta é melhor registro)",
   "volume_servicos": "PMS/IBGE, variação anual; outubro/2026 -1,3% ano contra ano",
@@ -512,9 +518,15 @@
   "GO": 3,
   "BA": 2,
   "DF": 1,
-  "RN": 1
+  "RN": 1,
+  "AM": 1
  },
  "noticias_relevantes": [
+  {
+   "data": "2026-12-16",
+   "titulo": "61 empresas fechando ou cortando no Brasil",
+   "detalhe": "Atualização de 16/12/2026 com ~18.581 vagas afetadas. Entrou a Ecopaper (Manaus/AM, demissão em massa com rescisões e FGTS cobrados em protesto em 14/12/2026; demissões a partir de 20/08/2026; número de demitidos não informado)."
+  },
   {
    "data": "2026-12-16",
    "titulo": "Fim da escala 6x1 começa: 42h semanais e 2 folgas",
@@ -966,8 +978,8 @@
  },
  "mapa_empresas": {
   "descricao": "Pontos do mapa das empresas da lista: coordenadas aproximadas do município (tabela própria do script, sem API externa). Casos nacionais/sem cidade única ficam em sem_ponto, sem coordenada inventada.",
-  "total_empresas": 60,
-  "com_ponto": 48,
+  "total_empresas": 61,
+  "com_ponto": 49,
   "sem_ponto_total": 12,
   "pontos": [
    {
@@ -1497,6 +1509,17 @@
     "data_nota": "falência decretada em 14/12/2026",
     "lat": -12.97,
     "lon": -38.5
+   },
+   {
+    "n": 61,
+    "empresa": "Ecopaper",
+    "cidade_uf": "Manaus/AM",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "não informado (demissão em massa; rescisões e FGTS cobrados em protesto em 14/12/2026)",
+    "mes_anuncio": "2026-12",
+    "data_nota": "protesto/notícia em 14/12/2026; demissões a partir de 20/08/2026",
+    "lat": -3.12,
+    "lon": -60.02
    }
   ],
   "sem_ponto": [
@@ -1747,9 +1770,9 @@
    },
    {
     "mes": "2026-12",
-    "empresas": 20,
+    "empresas": 21,
     "vagas_aprox": 2509,
-    "sem_numero": 5,
+    "sem_numero": 6,
     "nomes": [
      "Grupo Bimbo",
      "Medabil",
@@ -1770,19 +1793,20 @@
      "+Energia",
      "Hélios Coletivos e Cargas",
      "R2 Injetados Nordeste (RDois)",
-     "Grupo COT / Hospital COT"
+     "Grupo COT / Hospital COT",
+     "Ecopaper"
     ],
-    "acumulado_empresas": 60,
+    "acumulado_empresas": 61,
     "acumulado_vagas_aprox": 18581
    }
   ],
-  "total_empresas": 60,
+  "total_empresas": 61,
   "total_vagas_aprox": 18581
  },
  "termometro_emprego": {
   "nota_0_100": 27,
   "rotulo": "frio",
-  "atualizado_em": "2026-12-15",
+  "atualizado_em": "2026-12-16",
   "componentes": [
    {
     "nome": "CAGED do mês",
@@ -1792,7 +1816,7 @@
    },
    {
     "nome": "Empresas fechando/cortando",
-    "valor": "média de 21.5 casos/mês nos 2 meses mais recentes da lista",
+    "valor": "média de 22.0 casos/mês nos 2 meses mais recentes da lista",
     "nota": 15,
     "fonte": "Varredura do projeto (linha do tempo)"
    },

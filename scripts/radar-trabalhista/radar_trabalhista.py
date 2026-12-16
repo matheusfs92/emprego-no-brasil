@@ -93,10 +93,12 @@ CLEAR = ["demissao em massa", "demissoes em massa", "demissao coletiva",
 WORKERS_RE = re.compile(
     r"(\d[\d.]*)\s*(trabalhadores|funcionarios|empregados|demitidos|"
     r"colaboradores|pessoas|vagas|postos de trabalho)")
+# Ruído conhecido (esporte etc.): manchete com estes termos não acorda.
 EXCLUDE = ["futebol", "tecnico", "treinador", "jogador", "clube", "selecao",
            "pede demissao", "pediu demissao", "entrega o cargo", "ministro",
            "secretario", "concurso", "e fake", "e falso", "checamos",
            "fact-check", "boato", "novela", "reality"]
+# Caso fora do Brasil não entra no projeto.
 FOREIGN = ["na alemanha", "nos estados unidos", "na argentina", "no paraguai",
            "na china", "no mexico", "no canada", "na europa", "em portugal",
            "na espanha", "no japao", "na coreia", "america do norte",

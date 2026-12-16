@@ -30,6 +30,7 @@ from pathlib import Path
 
 try:
     from PIL import Image, ImageDraw, ImageFont
+    from PIL.PngImagePlugin import PngInfo
 except ImportError:
     sys.exit("Falta o Pillow. Instale com:  pip install Pillow"
              "   (no Windows:  py -m pip install Pillow)")
@@ -60,6 +61,41 @@ VERMELHO = (200, 0, 0)
 VERDE = (0, 120, 60)
 AZUL_BARRA = (10, 90, 180)
 LARANJA = (220, 120, 20)
+
+# ============================================================
+# TESTE VISUAL AUTOMATICO (16/12/2026, autorizado pelo Matheus)
+# Padrao aprovado gravado como literais independentes: se alguem
+# mexer nas constantes acima (ex.: TAM_LISTA=24), a validacao
+# compara com ESTES valores e BARRA antes de salvar qualquer PNG.
+# Nao ha flag para pular a validacao de proposito.
+# ============================================================
+PADRAO_VISUAL = {
+    "largura_px": 1200,
+    "margem_px": 20,
+    "pad_px": 25,
+    "tam_lista_px": 30,          # regra do Matheus: lista sempre 30px
+    "alt_linha_lista_px": 46,
+    "recuo_quebra_lista_px": 45,
+    "tam_titulo_lista_px": 32,
+    "altura_cabecalho_px": 150,
+    "tam_minimo_texto_px": 23,   # legibilidade minima de qualquer texto
+    "altura_minima_px": 600,
+}
+FUNDO_RESUMO = (235, 238, 245)
+CABECALHO_RESUMO = (10, 25, 60)
+
+
+class ErroVisual(ValueError):
+    """Imagem fora do padrao aprovado. Barra a geracao/pacote."""
+
+
+# Registro do que foi REALMENTE desenhado (texto, posicao, tamanho da
+# fonte usada, largura medida e limite direito da caixa). E assim que
+# o tamanho da fonte da lista e conferido de forma confiavel: no ato
+# do desenho, nao tentando adivinhar o tamanho olhando o PNG pronto
+# (OCR/medicao de glifo no PNG final nao e confiavel para isso).
+_REGISTRO_VISUAL = {"textos": [], "listas": [], "imagens": {},
+                    "imagem_atual": None}
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
          "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -106,6 +142,22 @@ _MEDIDOR = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 
 def largura_texto(texto, fnt):
     return _MEDIDOR.textlength(texto, font=fnt)
+
+
+def _reset_registro_visual():
+    _REGISTRO_VISUAL["textos"] = []
+    _REGISTRO_VISUAL["listas"] = []
+    _REGISTRO_VISUAL["imagens"] = {}
+    _REGISTRO_VISUAL["imagem_atual"] = None
+
+
+def _registrar_texto(origem, texto, x, y, fnt, limite_direita):
+    _REGISTRO_VISUAL["textos"].append({
+        "imagem": _REGISTRO_VISUAL["imagem_atual"], "origem": origem,
+        "texto": str(texto), "x": x, "y": y,
+        "tam_fonte": getattr(fnt, "size", None),
+        "largura": largura_texto(str(texto), fnt),
+        "limite_direita": limite_direita})
 
 
 def quebrar(texto, fnt, max_larg):
@@ -205,6 +257,8 @@ def bloco_caixa(paragrafos, preenchimento=BRANCO, contorno=None,
         for linhas, fnt, cor, lh, espaco in preparados:
             yy += espaco
             for linha in linhas:
+                _registrar_texto("caixa", linha, x + PAD, yy, fnt,
+                                 x + larg - PAD)
                 d.text((x + PAD, yy), linha, font=fnt, fill=cor)
                 yy += lh
         return y + altura
@@ -267,12 +321,24 @@ def bloco_lista(titulo, itens):
         d.rounded_rectangle([MARGEM, y, MARGEM + LARG_CAIXA, y + altura],
                             radius=16, fill=BRANCO)
         yy = y + PAD
+        _registrar_texto("titulo-lista", titulo, MARGEM + PAD, yy,
+                         fonte(TAM_TITULO_LISTA, True),
+                         MARGEM + LARG_CAIXA - PAD)
         d.text((MARGEM + PAD, yy), titulo,
                font=fonte(TAM_TITULO_LISTA, True), fill=AZUL_ESCURO)
         yy += 44 + 14
+        _REGISTRO_VISUAL["listas"].append({
+            "imagem": _REGISTRO_VISUAL["imagem_atual"], "titulo": titulo,
+            "itens": list(itens), "linhas": [list(l) for l in preparados],
+            "tam_fonte": getattr(fnt, "size", None),
+            "alt_linha": ALT_LINHA_LISTA, "recuo": RECUO_QUEBRA_LISTA,
+            "larguras": [[largura_texto(linha, fnt) for linha in linhas]
+                         for linhas in preparados]})
         for linhas in preparados:
             for i, linha in enumerate(linhas):
                 recuo = RECUO_QUEBRA_LISTA if i else 0
+                _registrar_texto("lista", linha, MARGEM + PAD + recuo, yy,
+                                 fnt, MARGEM + LARG_CAIXA - PAD)
                 d.text((MARGEM + PAD + recuo, yy), linha, font=fnt,
                        fill=PRETO)
                 yy += ALT_LINHA_LISTA
@@ -304,16 +370,22 @@ def bloco_grafico(titulo, linhas_grafico, notas, preenchimento, contorno,
                             width=3)
         yy = y + PAD
         for linha in titulo_linhas:
+            _registrar_texto("titulo-grafico", linha, MARGEM + PAD, yy,
+                             fonte(30, True), MARGEM + LARG_CAIXA - PAD)
             d.text((MARGEM + PAD, yy), linha, font=fonte(30, True),
                    fill=cor_titulo)
             yy += 42
         yy += 10
         for rotulo, fracao, valor, cor in linhas_grafico:
             bw = max(4, int(680 * min(max(fracao, 0.0), 1.0)))
+            _registrar_texto("grafico-rotulo", rotulo, MARGEM + PAD,
+                             yy + 8, fonte(28, True), 170)
             d.text((MARGEM + PAD, yy + 8), rotulo, font=fonte(28, True),
                    fill=AZUL_ESCURO)
             d.rounded_rectangle([170, yy + 6, 170 + bw, yy + 44], radius=8,
                                 fill=cor)
+            _registrar_texto("grafico-valor", valor, 182 + bw, yy + 8,
+                             fonte(28, True), MARGEM + LARG_CAIXA - PAD)
             d.text((182 + bw, yy + 8), valor, font=fonte(28, True),
                    fill=VERMELHO if cor == VERMELHO else AZUL_ESCURO)
             yy += 60
@@ -321,6 +393,8 @@ def bloco_grafico(titulo, linhas_grafico, notas, preenchimento, contorno,
         for linhas, fnt, cor, lh in notas_prep:
             yy += 8
             for linha in linhas:
+                _registrar_texto("grafico-nota", linha, MARGEM + PAD, yy,
+                                 fnt, MARGEM + LARG_CAIXA - PAD)
                 d.text((MARGEM + PAD, yy), linha, font=fnt, fill=cor)
                 yy += lh
         return y + altura
@@ -330,16 +404,220 @@ def bloco_grafico(titulo, linhas_grafico, notas, preenchimento, contorno,
 
 def montar(titulo, subtitulo, blocos):
     altura = 150 + 20 + sum(a for a, _ in blocos) + 20 * (len(blocos) - 1) + 30
-    img = Image.new("RGB", (W, altura), FUNDO)
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 150], fill=AZUL_ESCURO)
-    # cabeçalho fixo: título 42px negrito, subtítulo 28px (nunca encolhe)
-    d.text((30, 24), titulo, font=fonte(42, True), fill=BRANCO)
-    d.text((30, 90), subtitulo, font=fonte(28), fill=(180, 200, 230))
-    y = 170
-    for _, desenhar in blocos:
-        y = desenhar(d, y) + 20
+    tipo = next((f"parte{n}de3" for n in (1, 2, 3)
+                 if f"PARTE {n} DE 3" in titulo), titulo)
+    _REGISTRO_VISUAL["imagens"][tipo] = altura
+    _REGISTRO_VISUAL["imagem_atual"] = tipo
+    try:
+        img = Image.new("RGB", (W, altura), FUNDO)
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 0, W, 150], fill=AZUL_ESCURO)
+        # cabeçalho fixo: título 42px negrito, subtítulo 28px (nunca encolhe)
+        _registrar_texto("cabecalho-titulo", titulo, 30, 24,
+                         fonte(42, True), W - 30)
+        d.text((30, 24), titulo, font=fonte(42, True), fill=BRANCO)
+        _registrar_texto("cabecalho-subtitulo", subtitulo, 30, 90,
+                         fonte(28), W - 30)
+        d.text((30, 90), subtitulo, font=fonte(28), fill=(180, 200, 230))
+        y = 170
+        for _, desenhar in blocos:
+            y = desenhar(d, y) + 20
+    finally:
+        _REGISTRO_VISUAL["imagem_atual"] = None
     return img
+
+
+
+# ---------------------------------------------------------------- validacao visual
+def validar_parametros_padrao():
+    """Constantes atuais x padrao aprovado (literais). Lista de erros."""
+    atuais = {"largura_px": W, "margem_px": MARGEM, "pad_px": PAD,
+              "tam_lista_px": TAM_LISTA, "alt_linha_lista_px": ALT_LINHA_LISTA,
+              "recuo_quebra_lista_px": RECUO_QUEBRA_LISTA,
+              "tam_titulo_lista_px": TAM_TITULO_LISTA}
+    # margem: a global muda p/ 40 so durante o resumo e e restaurada
+    # depois; esta funcao so e chamada fora desse trecho.
+    return [f"parametro {k}={v}, padrao aprovado e {PADRAO_VISUAL[k]}"
+            for k, v in atuais.items() if v != PADRAO_VISUAL[k]]
+
+
+def _erros_pixels(nome, img, tipo):
+    """Dimensoes, cabecalho, bordas limpas e presenca de conteudo."""
+    erros = []
+    fundo = FUNDO_RESUMO if tipo == "resumo" else FUNDO
+    cabecalho = CABECALHO_RESUMO if tipo == "resumo" else AZUL_ESCURO
+    w, h = img.size
+    if w != PADRAO_VISUAL["largura_px"]:
+        erros.append(f"{nome}: largura {w}px, padrao e "
+                     f"{PADRAO_VISUAL['largura_px']}px")
+    if h < PADRAO_VISUAL["altura_minima_px"]:
+        erros.append(f"{nome}: altura {h}px abaixo do minimo "
+                     f"{PADRAO_VISUAL['altura_minima_px']}px (conteudo faltando?)")
+    if img.mode not in ("RGB", "RGBA"):
+        erros.append(f"{nome}: modo {img.mode}, esperado RGB")
+        return erros
+    rgb = img.convert("RGB")
+    if rgb.getpixel((5, 5)) != cabecalho:
+        erros.append(f"{nome}: cabecalho nao e a faixa azul do padrao "
+                     f"(pixel 5,5 = {rgb.getpixel((5, 5))})")
+    # bordas laterais abaixo do cabecalho e rodape: so fundo.
+    # Texto cortado/overflow encostando na borda aparece aqui.
+    for rotulo, caixa in (("borda esquerda", (0, 151, 10, h)),
+                          ("borda direita", (w - 10, 151, w, h)),
+                          ("rodape", (0, h - 15, w, h))):
+        cores = rgb.crop(caixa).getcolors(maxcolors=100000)
+        if cores is None or len(cores) != 1 or cores[0][1] != fundo:
+            erros.append(f"{nome}: {rotulo} nao esta limpa "
+                         f"(possivel texto cortado/overflow)")
+    # presenca de conteudo: pixels escuros de texto abaixo do cabecalho
+    hist = rgb.crop((0, 150, w, h)).convert("L").histogram()
+    escuros = sum(hist[:120])
+    if escuros < 3000:
+        erros.append(f"{nome}: quase sem texto abaixo do cabecalho "
+                     f"({escuros} pixels escuros; imagem vazia?)")
+    return erros
+
+
+def validar_conjunto_visual(imagens, total_empresas, itens_por_parte):
+    """Barra o conjunto ANTES de salvar. imagens: {tipo: (nome, img)}.
+
+    Confere: parametros do padrao; 4 imagens; dimensoes/bordas/conteudo
+    (pixels); registro do desenho — fonte da lista 30px em TODOS os
+    itens, linha de 46px, itens por parte e total batendo, nenhum texto
+    passando do limite direito da caixa (overflow) nem abaixo do
+    tamanho minimo legivel.
+    """
+    erros = validar_parametros_padrao()
+    if sorted(imagens) != ["parte1de3", "parte2de3", "parte3de3", "resumo"]:
+        erros.append(f"conjunto incompleto: {sorted(imagens)}")
+    for tipo, (nome, img) in imagens.items():
+        erros += _erros_pixels(nome, img, tipo)
+        esperada = _REGISTRO_VISUAL["imagens"].get(tipo)
+        if esperada is not None and img.size[1] != esperada:
+            erros.append(f"{nome}: altura {img.size[1]}px difere da "
+                         f"calculada pelos blocos ({esperada}px)")
+    listas = _REGISTRO_VISUAL["listas"]
+    if len(listas) != 3:
+        erros.append(f"esperadas 3 listas (uma por parte), "
+                     f"registradas {len(listas)}")
+    total_itens = 0
+    for lista, esperado in zip(listas, itens_por_parte):
+        total_itens += len(lista["itens"])
+        if len(lista["itens"]) != esperado:
+            erros.append(f"{lista['imagem']}: lista com "
+                         f"{len(lista['itens'])} itens, esperado {esperado}")
+        if lista["tam_fonte"] != PADRAO_VISUAL["tam_lista_px"]:
+            erros.append(f"{lista['imagem']}: fonte da lista "
+                         f"{lista['tam_fonte']}px, padrao e "
+                         f"{PADRAO_VISUAL['tam_lista_px']}px")
+        if lista["alt_linha"] != PADRAO_VISUAL["alt_linha_lista_px"]:
+            erros.append(f"{lista['imagem']}: altura de linha da lista "
+                         f"{lista['alt_linha']}px, padrao e "
+                         f"{PADRAO_VISUAL['alt_linha_lista_px']}px")
+        for item, linhas, larguras in zip(lista["itens"], lista["linhas"],
+                                          lista["larguras"]):
+            for i, (linha, larg) in enumerate(zip(linhas, larguras)):
+                recuo = lista["recuo"] if i else 0
+                if recuo + larg > LARG_TEXTO + 0.5:
+                    erros.append(f"{lista['imagem']}: item nao cabe na caixa "
+                                 f"({recuo + larg:.0f}px > {LARG_TEXTO}px): "
+                                 f"{linha[:60]!r}")
+    if total_itens != total_empresas:
+        erros.append(f"lista soma {total_itens} itens, total de empresas "
+                     f"e {total_empresas} (empresa de fora ou duplicada)")
+    for t in _REGISTRO_VISUAL["textos"]:
+        if t["tam_fonte"] is None or \
+                t["tam_fonte"] < PADRAO_VISUAL["tam_minimo_texto_px"]:
+            erros.append(f"{t['imagem']}/{t['origem']}: fonte "
+                         f"{t['tam_fonte']}px abaixo do minimo legivel "
+                         f"{PADRAO_VISUAL['tam_minimo_texto_px']}px: "
+                         f"{t['texto'][:60]!r}")
+        if t["x"] < 0 or t["x"] + t["largura"] > t["limite_direita"] + 0.5:
+            erros.append(f"{t['imagem']}/{t['origem']}: texto passa da "
+                         f"caixa ({t['x'] + t['largura']:.0f}px > "
+                         f"{t['limite_direita']}px, overflow/corte): "
+                         f"{t['texto'][:60]!r}")
+    if erros:
+        raise ErroVisual("IMAGEM FORA DO PADRAO — geracao barrada, nada "
+                         "salvo:\n- " + "\n- ".join(erros))
+    return {"ok": True, "imagens": {t: list(img.size)
+                                    for t, (_, img) in imagens.items()},
+            "itens_lista": total_itens,
+            "tam_lista_px": PADRAO_VISUAL["tam_lista_px"],
+            "textos_conferidos": len(_REGISTRO_VISUAL["textos"])}
+
+
+def _tipo_do_nome(nome):
+    for tipo in ("parte1de3", "parte2de3", "parte3de3", "resumo"):
+        if tipo in nome:
+            return tipo
+    return None
+
+
+def validar_arquivo_png(caminho, exigir_metadados=True):
+    """Valida um PNG ja gerado (dimensoes, bordas, conteudo, metadados).
+
+    Limite honesto: o tamanho da fonte da lista NAO e medido no PNG
+    pronto (nao e confiavel); ele e conferido no desenho
+    (validar_conjunto_visual) e gravado nos metadados do PNG, que sao
+    conferidos aqui. PNG sem metadados (gerado antes de 16/12/2026 ou
+    por outro programa) e barrado quando exigir_metadados=True.
+    """
+    caminho = Path(caminho)
+    tipo = _tipo_do_nome(caminho.name)
+    erros = []
+    if tipo is None:
+        erros.append(f"{caminho.name}: nome fora do padrao "
+                     f"(parte1de3/parte2de3/parte3de3/resumo)")
+    try:
+        with Image.open(caminho) as img:
+            img.load()
+            if img.format != "PNG":
+                erros.append(f"{caminho.name}: formato {img.format}, "
+                             f"esperado PNG")
+            erros += _erros_pixels(caminho.name, img, tipo or "parte1de3")
+            meta = dict(img.info)
+            tamanho = img.size
+    except Exception as e:  # arquivo ilegivel tambem barra
+        raise ErroVisual(f"{caminho}: nao abre como imagem ({e})")
+    if exigir_metadados:
+        esperado = {"tam_lista_px": str(PADRAO_VISUAL["tam_lista_px"]),
+                    "largura_px": str(PADRAO_VISUAL["largura_px"]),
+                    "tipo": tipo, "validacao_visual": "aprovada-v1"}
+        for chave, valor in esperado.items():
+            if str(meta.get(chave)) != valor:
+                erros.append(f"{caminho.name}: metadado {chave}="
+                             f"{meta.get(chave)!r}, esperado {valor!r} "
+                             f"(imagem nao passou pelo teste visual)")
+        total = meta.get("total_empresas")
+        if not str(total).isdigit() or int(total) <= 0:
+            erros.append(f"{caminho.name}: metadado total_empresas="
+                         f"{total!r} invalido")
+    if erros:
+        raise ErroVisual("IMAGEM FORA DO PADRAO:\n- " + "\n- ".join(erros))
+    return {"arquivo": str(caminho), "tipo": tipo, "tamanho": list(tamanho),
+            "metadados": {k: str(v) for k, v in meta.items()}}
+
+
+def validar_pasta_visual(pasta):
+    """Valida as 4 imagens de uma pasta; barra se faltar alguma."""
+    pasta = Path(pasta)
+    achados = {}
+    for caminho in sorted(pasta.glob("caged-empresas-*.png")):
+        tipo = _tipo_do_nome(caminho.name)
+        if tipo:
+            achados[tipo] = caminho
+    faltam = [t for t in ("parte1de3", "parte2de3", "parte3de3", "resumo")
+              if t not in achados]
+    if faltam:
+        raise ErroVisual(f"pasta {pasta}: faltam imagens {faltam} "
+                         f"(achadas: {sorted(achados)})")
+    relatorios = [validar_arquivo_png(achados[t]) for t in
+                  ("parte1de3", "parte2de3", "parte3de3", "resumo")]
+    totais = {r["metadados"].get("total_empresas") for r in relatorios}
+    if len(totais) != 1:
+        raise ErroVisual(f"totais divergem entre as 4 imagens: {totais}")
+    return relatorios
 
 
 # ---------------------------------------------------------------- dados
@@ -417,6 +695,11 @@ def serie(dados, chave):
 
 # ---------------------------------------------------------------- imagens
 def gerar(dados, pasta_saida, data_iso):
+    _reset_registro_visual()
+    erros_param = validar_parametros_padrao()
+    if erros_param:
+        raise ErroVisual("PARAMETRO FORA DO PADRAO — geracao barrada, "
+                         "nada salvo:\n- " + "\n- ".join(erros_param))
     empresas = validar(dados)
     total = dados.get("total_empresas", len(empresas))
     vagas = dados.get("vagas_afetadas_aprox")
@@ -712,30 +995,56 @@ def gerar(dados, pasta_saida, data_iso):
             bloco_caixa(caixa_ultimas, preenchimento=(255, 235, 235),
                         x=40, larg=W - 80)]
         altura = 150 + 30 + sum(a for a, _ in blocos_resumo) + 20 * 2 + 40
-        resumo = Image.new("RGB", (W, altura), (235, 238, 245))
+        _REGISTRO_VISUAL["imagens"]["resumo"] = altura
+        _REGISTRO_VISUAL["imagem_atual"] = "resumo"
+        resumo = Image.new("RGB", (W, altura), FUNDO_RESUMO)
         d = ImageDraw.Draw(resumo)
-        d.rectangle([0, 0, W, 150], fill=(10, 25, 60))
+        d.rectangle([0, 0, W, 150], fill=CABECALHO_RESUMO)
+        _registrar_texto("cabecalho-titulo", "EMPREGO NO BRASIL", 40, 25,
+                         fonte(58, True), W - 40)
         d.text((40, 25), "EMPREGO NO BRASIL", font=fonte(58, True), fill=BRANCO)
-        d.text((40, 95), f"Novo CAGED + empresas fechando  •  {data_txt}",
+        subtitulo_resumo = f"Novo CAGED + empresas fechando  •  {data_txt}"
+        _registrar_texto("cabecalho-subtitulo", subtitulo_resumo, 40, 95,
+                         fonte(30), W - 40)
+        d.text((40, 95), subtitulo_resumo,
                font=fonte(30), fill=(170, 190, 220))
         y = 180
         for _, desenhar in blocos_resumo:
             y = desenhar(d, y) + 20
+        _REGISTRO_VISUAL["imagem_atual"] = None
     finally:
         MARGEM, LARG_CAIXA, LARG_TEXTO = margem_antiga
 
+    arquivos = {
+        "parte1de3": (f"caged-empresas-parte1de3-{data_iso}.png", img1),
+        "parte2de3": (f"caged-empresas-parte2de3-{data_iso}.png", img2),
+        "parte3de3": (f"caged-empresas-parte3de3-{data_iso}.png", img3),
+        "resumo": (f"caged-empresas-resumo-{data_iso}.png", resumo),
+    }
+    # TESTE VISUAL: barra ANTES de salvar se algo sair do padrao.
+    relatorio = validar_conjunto_visual(
+        arquivos, len(empresas),
+        [len(parte_a), len(parte_b), len(parte_c)])
+    print(f"validacao visual aprovada: lista "
+          f"{relatorio['tam_lista_px']}px, {relatorio['itens_lista']} "
+          f"itens, {relatorio['textos_conferidos']} textos sem overflow, "
+          f"dimensoes {relatorio['imagens']}")
     pasta_saida = Path(pasta_saida)
     pasta_saida.mkdir(parents=True, exist_ok=True)
-    arquivos = {
-        f"caged-empresas-parte1de3-{data_iso}.png": img1,
-        f"caged-empresas-parte2de3-{data_iso}.png": img2,
-        f"caged-empresas-parte3de3-{data_iso}.png": img3,
-        f"caged-empresas-resumo-{data_iso}.png": resumo,
-    }
     caminhos = []
-    for nome, imagem in arquivos.items():
+    for tipo, (nome, imagem) in arquivos.items():
+        meta = PngInfo()
+        for chave, valor in (
+                ("projeto", "Emprego no Brasil"), ("tipo", tipo),
+                ("data", str(data_iso)),
+                ("total_empresas", str(len(empresas))),
+                ("tam_lista_px", str(PADRAO_VISUAL["tam_lista_px"])),
+                ("largura_px", str(PADRAO_VISUAL["largura_px"])),
+                ("validacao_visual", "aprovada-v1")):
+            meta.add_text(chave, valor)
         caminho = pasta_saida / nome
-        imagem.save(caminho)
+        imagem.save(caminho, pnginfo=meta)
+        validar_arquivo_png(caminho)  # relê do disco e confere de novo
         caminhos.append(caminho)
         print(f"gerada: {caminho}  ({imagem.size[0]}x{imagem.size[1]})")
     print(f"OK: {total} empresas, ~{num(vagas) if vagas is not None else '?'} "
@@ -767,10 +1076,30 @@ def main():
                              "lado do script e nas pastas do projeto)")
     parser.add_argument("--saida", default=None,
                         help="pasta de saída (padrão: ./saida)")
+    parser.add_argument("--validar", default=None, metavar="PASTA_OU_PNG",
+                        help="so valida imagem(ns) ja gerada(s) contra o "
+                             "padrao visual e sai (0=ok, 1=fora do padrao); "
+                             "nao gera nada")
     parser.add_argument("--data", default=None,
                         help="data AAAA-MM-DD para o nome dos arquivos e o "
                              "cabeçalho (padrão: atualizado_em do dados.json)")
     args = parser.parse_args()
+
+    if args.validar:
+        alvo = Path(args.validar)
+        try:
+            if alvo.is_dir():
+                relatorios = validar_pasta_visual(alvo)
+            else:
+                relatorios = [validar_arquivo_png(alvo)]
+        except ErroVisual as e:
+            print(str(e), file=sys.stderr)
+            sys.exit(1)
+        for r in relatorios:
+            print(f"OK visual: {r['arquivo']} {r['tamanho'][0]}x"
+                  f"{r['tamanho'][1]} lista={r['metadados'].get('tam_lista_px')}px "
+                  f"total={r['metadados'].get('total_empresas')}")
+        return
 
     caminho_dados = Path(args.dados) if args.dados else dados_padrao()
     if not caminho_dados.exists():
@@ -781,7 +1110,11 @@ def main():
                                 or date.today().isoformat())[:10]
     pasta_saida = args.saida or str(Path.cwd() / "saida")
     print(f"dados: {caminho_dados}  (atualizado_em={dados.get('atualizado_em')})")
-    gerar(dados, pasta_saida, data_iso)
+    try:
+        gerar(dados, pasta_saida, data_iso)
+    except ErroVisual as e:
+        print(str(e), file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -429,6 +429,7 @@ Gerado pela esteira em {agora().isoformat(timespec='seconds')} a partir de sinal
 ## Validações automáticas
 - Erros (barram): {validacao['erros'] or 'nenhum'}
 - Avisos: {validacao['avisos'] or 'nenhum'}
+- Imagens: teste visual automático (3 partes + resumo, 1200px, lista sempre 30px, sem texto cortado/overflow) — ver `etapas.json` (`validacao_visual`); se barrar, o pacote não segue.
 
 ## A Muse confirma (julgamento, script não faz)
 - [ ] A fonte diz mesmo isso? Abrir a matéria, conferir empresa, cidade, data e número.
@@ -518,6 +519,26 @@ def preparar(args):
     etapas["imagens"] = rodar([sys.executable, str(WORKSPACE / "gerador-imagens" / "gerar_imagens.py"),
                                "--dados", str(pasta / "dados-rascunho.json"),
                                "--saida", str(pasta / "imagens"), "--data", sinal["data"]])
+    # teste visual automatico (16/12/2026): o gerador ja barra antes de
+    # salvar; aqui a esteira confere os PNGs do disco de novo e BARRA o
+    # pacote inteiro se algo sair do padrao (1200px, lista 30px, sem
+    # overflow). Imagem fora do padrao nao segue para legenda/video/post.
+    etapas["validacao_visual"] = rodar(
+        [sys.executable, str(WORKSPACE / "gerador-imagens" / "gerar_imagens.py"),
+         "--validar", str(pasta / "imagens")])
+    if etapas["imagens"]["rc"] != 0 or etapas["validacao_visual"]["rc"] != 0:
+        resultado.update(status="barrado_imagens_fora_do_padrao",
+                         pasta=str(pasta), etapas_rc={k: v["rc"] for k, v in etapas.items()},
+                         detalhe=(etapas["validacao_visual"]["erro"]
+                                  or etapas["imagens"]["erro"])[-800:])
+        (pasta / "etapas.json").write_text(json.dumps(etapas, ensure_ascii=False, indent=1), encoding="utf-8")
+        (pasta / "checklist-confirmacao.md").write_text(
+            checklist_md(sinal, {"erros": erros, "avisos": avisos},
+                         sorted(str(q.relative_to(pasta)) for q in pasta.rglob("*") if q.is_file()))
+            + "\n## BARRADO: imagens fora do padrao visual\n"
+            + resultado["detalhe"] + "\n", encoding="utf-8")
+        print(json.dumps(resultado, ensure_ascii=False, indent=1))
+        return 2
     # legenda FB + X <=280 (legenda automática existente)
     etapas["legenda"] = rodar([sys.executable, str(WORKSPACE / "legenda-automatica" / "legenda.py"),
                                "--dados", str(pasta / "dados-rascunho.json"),

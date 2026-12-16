@@ -742,3 +742,16 @@ https://matheusfs92.github.io/emprego-no-brasil/
 - **Prazos:** em `dados.json: arquivo_promessas.casos[].prazo`, só quando a
   promessa/fonte documenta; sem prazo confiável, `data` é null e o texto
   diz isso. Nunca inventar prazo.
+
+---
+
+## Fábrica de Scripts (16/12/2026, pedido do Matheus: "Tudo no git")
+
+Repositório público separado, para ele ou qualquer pessoa criar script sem a Muse:
+https://github.com/matheusfs92/fabrica-de-scripts
+Página: https://matheusfs92.github.io/fabrica-de-scripts/
+
+Tem modelos Python comentados (vigia de notícias, vigia de preço, resumo diário,
+coletor de links, organizador de arquivos, imagem com texto, legenda automática),
+trilha de aprendizado do zero em 10 lições e catálogo dos scripts deste projeto
+apontando para cá. Cópia local: `~/workspace/fabrica-de-scripts/`.

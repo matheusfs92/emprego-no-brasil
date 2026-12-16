@@ -826,7 +826,7 @@
   }
  },
  "estabelecimentos_fechados": {
-  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 60 empresas principais nem nas vagas afetadas.",
+  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 61 empresas principais nem nas vagas afetadas.",
   "total": 6,
   "casos": [
    {

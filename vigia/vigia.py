@@ -36,6 +36,9 @@ DADOS = next((c for c in DADOS_CANDIDATOS if os.path.exists(c)),
 STATE = os.path.join(HOME, "hooks/state/vigia-empresas-state.json")
 LOG = os.path.join(HOME, "workspace/vigia-empresas/vigia.log")
 
+# Consultas ao Google News (fechamento/demissão no Brasil). Para cobrir um
+# setor/cidade que escapou, adicione uma consulta aqui e teste com --test.
+# Consulta nova pode trazer ruído: confira o resultado antes de deixar rodando.
 QUERIES = [
     '"fechamento de fábrica" Brasil',
     '"fecha fábrica" demite trabalhadores Brasil',
@@ -78,6 +81,8 @@ MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras",
               "pro-matre", "pró-matre"]
 
+# Termo forte de fechamento/demissão na manchete (sem acento, minúsculo).
+# Sozinho não basta: precisa de CONTEXT junto e nenhum EXCLUDE.
 STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",
           "demite", "demissoes", "demissao em massa", "demissao coletiva",
           "demitidos", "desligamentos", "layoff", "lay-off", "pdv",
@@ -101,15 +106,57 @@ EXCLUDE = ["tecnico", "treinador", "jogador", "futebol", "clube", "selecao",
            "bbb", "novela", "reality", "e fake", "e falso", "checamos",
            "fact-check", "boato"]
 # Fechamento fora do Brasil não entra (padrão Casa Americana/Stellantis/Danone).
-FOREIGN = ["na alemanha", "nos estados unidos", "na argentina", "no paraguai",
-           "na china", "no mexico", "no canada", "na europa", "em portugal",
-           "na espanha", "no japao", "na coreia", "america do norte"]
+# 16/12/2026: país/cidade estrangeira em qualquer posição ("Ciudad del Este,
+# Paraguai" escapava do antigo "no paraguai"). Exceção em classify(): empresa
+# SAINDO do Brasil para fora é caso brasileiro (categoria oficial).
+FOREIGN = ["alemanha", "estados unidos", "argentina", "paraguai", "china",
+           "mexico", "canada", "europa", "portugal", "espanha", "japao",
+           "coreia", "america do norte", "ciudad del este", "uruguai",
+           "bolivia", "peru", "colombia", "venezuela", "chile"]
+SAINDO_DO_BRASIL = ["sai do brasil", "saindo do brasil", "deixa o brasil",
+                    "deixando o brasil", "encerra operacao no brasil",
+                    "encerra operacoes no brasil", "fecha fabrica no brasil",
+                    "fecha unidade no brasil", "saiu do brasil"]
+
+# Contexto que NÃO é caso novo (checados 15-16/12/2026, fora da lista):
+# fechar aos domingos != fechamento; redução de horário/escala != demissão;
+# sair da recuperação judicial != falência nova (fechamentos antigos reciclados).
+EXCLUDE_CONTEXTO = [
+    ("fecha aos domingos", "fechamento só aos domingos, não é fechamento (Preta Supermercados)"),
+    ("fechar aos domingos", "fechamento só aos domingos, não é fechamento (Preta Supermercados)"),
+    ("fechamento aos domingos", "fechamento só aos domingos, não é fechamento (Preta Supermercados)"),
+    ("nao abrira aos domingos", "não abrir aos domingos não é fechamento (Preta Supermercados)"),
+    ("nao abre aos domingos", "não abrir aos domingos não é fechamento (Preta Supermercados)"),
+    ("deixa de abrir aos domingos", "não abrir aos domingos não é fechamento (Preta Supermercados)"),
+    ("reducao de horario", "redução de horário não é demissão (Ceasa Natal 5x2)"),
+    ("reduz horario", "redução de horário não é demissão (Ceasa Natal 5x2)"),
+    ("horario reduzido", "redução de horário não é demissão (Ceasa Natal 5x2)"),
+    ("escala 5x2", "mudança de escala 5x2 não é demissão (Ceasa Natal)"),
+    ("jornada 5x2", "mudança de escala 5x2 não é demissão (Ceasa Natal)"),
+    ("sai da recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+    ("saiu da recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+    ("deixa a recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+    ("deixou a recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+    ("encerra recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+    ("fim da recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+]
 
 
+def contexto_nao_e_caso(texto_norm):
+    """(motivo|None) p/ padrões reais que não viram caso novo. Reusado pela esteira."""
+    for padrao, motivo in EXCLUDE_CONTEXTO:
+        if padrao in texto_norm:
+            return motivo
+    return None
+
+
+# Estabelecimento pequeno: termo forte + contexto de comércio local.
+# Vai para a contagem separada, nunca para a lista de empresas.
 STRONG_ESTAB = ["fecha as portas", "fechar as portas", "fechou as portas",
                 "encerra atividades", "encerramento", "anuncia fechamento",
                 "fechamento", "ultimo dia", "despedida", "encerra",
                 "fecha", "fechou"]
+# Tipo de comércio que conta como estabelecimento (café, restaurante, loja).
 CONTEXT_ESTAB = ["restaurante", "cafe", "cafeteria", "pizzaria", "padaria",
                  "sorveteria", "lanchonete", "barbearia", "livraria",
                  "papelaria", "loja", "comercio", "mercado", "bar ",
@@ -210,6 +257,9 @@ def classify(item, known, known_estab=()):
     head = t.rsplit(" - ", 1)[0] if " - " in t else t
     if any(x in head for x in EXCLUDE):
         return "ruido", "termo excluído"
+    nao_caso = contexto_nao_e_caso(head)
+    if nao_caso:
+        return "ruido", nao_caso
     if item.get("kind") == "estabelecimento":
         if any(x in head for x in EXCLUDE_ESTAB):
             return "ruido", "fecha de finanças/acordo, não estabelecimento"
@@ -223,7 +273,7 @@ def classify(item, known, known_estab=()):
             return "ruido", "sem palavra de fechamento (estabelecimento)"
         if not any(x in head for x in CONTEXT_ESTAB):
             return "ruido", "sem contexto de comércio (estabelecimento)"
-        if any(x in head for x in FOREIGN) and "brasil" not in head:
+        if any(x in head for x in FOREIGN) and "no brasil" not in head and not any(x in head for x in SAINDO_DO_BRASIL):
             return "estrangeiro", "fechamento fora do Brasil"
         return "estabelecimento", ("comércio pequeno fechando: vai para a aba "
                                     "separada, fora da contagem principal")
@@ -231,7 +281,7 @@ def classify(item, known, known_estab=()):
         return "ruido", "sem palavra-chave forte"
     if not any(x in head for x in CONTEXT):
         return "ruido", "sem contexto de empresa/emprego"
-    if any(x in head for x in FOREIGN) and "brasil" not in head:
+    if any(x in head for x in FOREIGN) and "no brasil" not in head and not any(x in head for x in SAINDO_DO_BRASIL):
         return "estrangeiro", "fechamento fora do Brasil"
     for name in MONITORING:
         if name in head:

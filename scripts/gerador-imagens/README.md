@@ -78,3 +78,21 @@ Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheus
 ## Estrutura dividida do site (15/12/2026)
 
 O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **as imagens vão para a página principal (index.html) e para os posts; nenhuma página temática usa as imagens em 3 partes**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.
+
+## Teste visual automático (16/12/2026)
+
+Toda geração passa por validação visual **antes de salvar** — imagem fora do padrão é barrada e nenhum PNG sai (não há flag para pular). O que é conferido:
+
+- **Parâmetros do padrão** (`PADRAO_VISUAL` no script, literais independentes): largura 1200px, margem 20px, respiro 25px, **lista sempre 30px**, linha da lista 46px, recuo de quebra 45px, título da lista 32px. Mexer numa constante (ex.: `TAM_LISTA = 24`) barra a geração.
+- **Registro do desenho:** cada texto desenhado é registrado com o tamanho real da fonte usada, a largura medida e o limite direito da caixa. Barra se algum item da lista não estiver em 30px, se os itens por parte/total não baterem com a lista, se algum texto passar da caixa (overflow/corte) ou ficar abaixo do mínimo legível (23px). É assim que a fonte é conferida de forma confiável — **no ato do desenho**, porque medir o tamanho da fonte olhando o PNG pronto (OCR/glifo) não é confiável.
+- **Pixels:** dimensões (1200px de largura, altura mínima e igual à calculada pelos blocos), faixa azul do cabeçalho, bordas laterais e rodapé limpos (texto encostando na borda = corte/overflow) e presença de conteúdo (imagem vazia barra).
+- **Metadados no PNG:** `projeto`, `tipo`, `data`, `total_empresas`, `tam_lista_px=30`, `largura_px=1200`, `validacao_visual=aprovada-v1`. Depois de salvar, cada arquivo é relido do disco e reconferido.
+
+Para conferir imagens já geradas (a esteira faz isso e barra o pacote inteiro se falhar):
+
+```bash
+python3 gerar_imagens.py --validar pasta-das-imagens   # ou um PNG só
+# saída 0 = ok; 1 = fora do padrão (motivo no terminal)
+```
+
+Limite honesto: PNG gerado antes de 16/12/2026 ou por outro programa não tem os metadados e é barrado pelo `--validar` — regenere com este script. Evidências (certa passa; fonte 24px, largura 1000px, sem metadados e overflow barram): pasta `teste-visual-2026-12-16/` no computador da Muse, com `RELATORIO.md`. A suíte `esteira-automatica/testes.py` cobre o teste visual (41/41 em 16/12/2026).

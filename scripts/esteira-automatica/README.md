@@ -51,3 +51,14 @@ nova testada e registrada em `correcoes.md`. É assim que a esteira melhora.
 
 Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992) —
 https://matheusfs92.github.io/emprego-no-brasil/
+
+## Testes (rode depois de qualquer mudança)
+
+```bash
+python3 testes.py            # 36 testes de regressão, sem internet
+python3 testes.py --com-rede # inclui a parte com rede (pulável)
+```
+
+Erro de script vira regra nova + teste aqui + registro em `correcoes.md`,
+no mesmo dia. Guia completo do projeto (todos os scripts, hooks e crons):
+`~/workspace/LEIA-ME-SCRIPTS-EMPREGO.md` (GitHub: `scripts/README.md`).

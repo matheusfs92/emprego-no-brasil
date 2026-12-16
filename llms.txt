@@ -105,3 +105,8 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 - `comparador_br_ar_mx`: Brasil x Argentina x México (inflação, desemprego, indústria, salário mínimo) com fonte oficial e período
 - `custo_vida_sao_leopoldo`: cesta básica DIEESE Porto Alegre e aluguel (São Leopoldo sem dado confiável ainda, referências rotuladas)
 - `vagas_regiao`: vagas de indústria/ofício em São Leopoldo/Vale do Sinos com fonte e data de coleta
+- `relogio_caged`: próximo CAGED esperado (nov/2026, 30/12/2026, data esperada) + previsão registrada antes e veredito depois
+- `termometro_historico`: série do termômetro desde 15/12/2026 (sem passado fabricado)
+- `salario_minimo_real`: cesta Porto Alegre mês a mês x salário mínimo, sobra; aluguel São Leopoldo sem dado confiável ainda
+- `calendario_falencias`: datas documentadas de falências/recuperações/prazos; sem data confiável, o item diz isso
+- Páginas novas 16/12/2026: mapa-calor.html, relogio-caged.html, termometro.html, quem-contratou.html, salario-real.html, fontes-busca.html, calendario-falencias.html

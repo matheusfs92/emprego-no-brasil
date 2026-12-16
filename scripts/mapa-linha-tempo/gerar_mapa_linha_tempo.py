@@ -84,6 +84,7 @@ METADADOS = {
  58:("Cortando vagas / demitindo","2026-12","anúncio em 10/12/2026"),
  59:("Cortando vagas / demitindo","2026-11","19/11/2026"),
  60:("Saindo do Brasil / encerrando operação","2026-12","falência decretada em 14/12/2026"),
+ 61:("Cortando vagas / demitindo","2026-12","protesto/notícia em 14/12/2026; demissões a partir de 20/08/2026"),
 }
 
 # cidade_uf (como está no dados.json) -> (lat, lon) aproximados do município
@@ -111,7 +112,7 @@ COORDENADAS = {
  "Três Coroas/RS":(-29.51,-50.78),"Carazinho/RS":(-28.29,-52.79),
  "Currais Novos/RN":(-6.26,-36.51),"Pirapora/MG":(-17.35,-44.94),
  "Várzea da Palma/MG":(-17.60,-44.73),"Nazaré/BA":(-13.04,-39.01),
- "Salvador/BA":(-12.97,-38.50),
+ "Salvador/BA":(-12.97,-38.50),"Manaus/AM":(-3.12,-60.02),
 }
 # Cabo Verde Mineração também é "MG" no dados.json; coordenada própria por n:
 COORD_POR_N = {14:(-21.47,-46.35)}  # Cabo Verde/Muzambinho-MG

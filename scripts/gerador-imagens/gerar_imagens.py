@@ -34,11 +34,22 @@ except ImportError:
     sys.exit("Falta o Pillow. Instale com:  pip install Pillow"
              "   (no Windows:  py -m pip install Pillow)")
 
-W = 1200
-MARGEM = 20
+# ============================================================
+# PARÂMETROS DE FORMATO (padrão aprovado em 16/12/2026)
+# Para mudar o visual na mão, mexa SÓ aqui e nos tamanhos
+# citados no README.md desta pasta. Regra do Matheus: a lista
+# de empresas tem SEMPRE o mesmo tamanho de letra (30px);
+# item longo quebra de linha, NUNCA encolhe a fonte.
+# ============================================================
+W = 1200                             # largura de todas as imagens
+MARGEM = 20                          # margem lateral das caixas
 LARG_CAIXA = W - 2 * MARGEM          # 1160
-PAD = 25
-LARG_TEXTO = LARG_CAIXA - 2 * PAD    # 1110
+PAD = 25                             # respiro interno das caixas
+LARG_TEXTO = LARG_CAIXA - 2 * PAD    # 1110 (largura útil do texto)
+TAM_LISTA = 30                       # fonte da lista: igual p/ todos
+ALT_LINHA_LISTA = 46                 # altura de cada linha da lista
+RECUO_QUEBRA_LISTA = 45              # recuo da 2ª linha de item longo
+TAM_TITULO_LISTA = 32                # título da caixa da lista (negrito)
 
 AZUL_ESCURO = (10, 30, 70)
 FUNDO = (240, 243, 248)
@@ -221,29 +232,50 @@ def bloco_duas_colunas(esquerda, direita):
 
 
 def bloco_lista(titulo, itens):
-    """Lista numerada de empresas, fonte ~30px (encolhe só se não couber)."""
-    LH = 46
+    """Lista numerada de empresas.
+
+    REGRA (Matheus, 16/12/2026): TODOS os itens na mesma fonte
+    (TAM_LISTA = 30px). Item longo NÃO encolhe: quebra de linha
+    mantendo os 30px, com recuo de RECUO_QUEBRA_LISTA na linha
+    seguinte, e a caixa cresce em altura (ALT_LINHA_LISTA por
+    linha). Era o encolhimento (30 -> 28 -> 24px) que deixava
+    os itens 59/60/61 menores que o resto da lista.
+    """
+    fnt = fonte(TAM_LISTA)           # uma fonte só para a lista inteira
     preparados = []
     for item in itens:
-        tam = 30
-        while tam > 24 and largura_texto(item, fonte(tam)) > LARG_TEXTO:
-            tam -= 1
-        fnt = fonte(tam)
-        linhas = quebrar(item, fnt, LARG_TEXTO)
-        preparados.append((linhas, fnt))
-    altura = PAD + 44 + 14 + sum(len(l) * LH for l, _ in preparados) + PAD - 10
+        # 1ª linha usa a largura toda; as seguintes descontam o recuo,
+        # para o texto nunca encostar na borda da caixa.
+        linhas = []
+        atual = ""
+        for palavra in str(item).split():
+            limite = LARG_TEXTO if not linhas else \
+                LARG_TEXTO - RECUO_QUEBRA_LISTA
+            tentativa = (atual + " " + palavra).strip()
+            if largura_texto(tentativa, fnt) <= limite or not atual:
+                atual = tentativa
+            else:
+                linhas.append(atual)
+                atual = palavra
+        if atual:
+            linhas.append(atual)
+        preparados.append(linhas or [""])
+    altura = PAD + 44 + 14 + \
+        sum(len(l) * ALT_LINHA_LISTA for l in preparados) + PAD - 10
 
     def desenhar(d, y):
         d.rounded_rectangle([MARGEM, y, MARGEM + LARG_CAIXA, y + altura],
                             radius=16, fill=BRANCO)
         yy = y + PAD
-        d.text((MARGEM + PAD, yy), titulo, font=fonte(32, True), fill=AZUL_ESCURO)
+        d.text((MARGEM + PAD, yy), titulo,
+               font=fonte(TAM_TITULO_LISTA, True), fill=AZUL_ESCURO)
         yy += 44 + 14
-        for linhas, fnt in preparados:
+        for linhas in preparados:
             for i, linha in enumerate(linhas):
-                recuo = 45 if i else 0
-                d.text((MARGEM + PAD + recuo, yy), linha, font=fnt, fill=PRETO)
-                yy += LH
+                recuo = RECUO_QUEBRA_LISTA if i else 0
+                d.text((MARGEM + PAD + recuo, yy), linha, font=fnt,
+                       fill=PRETO)
+                yy += ALT_LINHA_LISTA
         return y + altura
 
     return altura, desenhar
@@ -253,7 +285,11 @@ def bloco_grafico(titulo, linhas_grafico, notas, preenchimento, contorno,
                   cor_titulo):
     """linhas_grafico: (rótulo, fração 0..1 da barra, texto do valor, cor).
        notas: lista de (texto, tamanho, negrito, cor)."""
-    altura = PAD + 42 + 10 + len(linhas_grafico) * 60 + 6
+    # título sempre 30px negrito; se for longo, quebra de linha
+    # (nunca encolhe a fonte — mesma regra da lista)
+    titulo_linhas = quebrar(titulo, fonte(30, True), LARG_TEXTO)
+    altura = PAD + len(titulo_linhas) * 42 + 10 + \
+        len(linhas_grafico) * 60 + 6
     notas_prep = []
     for texto, tam, negrito, cor in notas:
         fnt = fonte(tam, negrito)
@@ -267,12 +303,11 @@ def bloco_grafico(titulo, linhas_grafico, notas, preenchimento, contorno,
                             radius=16, fill=preenchimento, outline=contorno,
                             width=3)
         yy = y + PAD
-        # título pode ser longo: encolhe até caber
-        tam = 30
-        while tam > 22 and largura_texto(titulo, fonte(tam, True)) > LARG_TEXTO:
-            tam -= 1
-        d.text((MARGEM + PAD, yy), titulo, font=fonte(tam, True), fill=cor_titulo)
-        yy += 42 + 10
+        for linha in titulo_linhas:
+            d.text((MARGEM + PAD, yy), linha, font=fonte(30, True),
+                   fill=cor_titulo)
+            yy += 42
+        yy += 10
         for rotulo, fracao, valor, cor in linhas_grafico:
             bw = max(4, int(680 * min(max(fracao, 0.0), 1.0)))
             d.text((MARGEM + PAD, yy + 8), rotulo, font=fonte(28, True),
@@ -298,10 +333,8 @@ def montar(titulo, subtitulo, blocos):
     img = Image.new("RGB", (W, altura), FUNDO)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 150], fill=AZUL_ESCURO)
-    tam = 42
-    while tam > 26 and largura_texto(titulo, fonte(tam, True)) > W - 60:
-        tam -= 1
-    d.text((30, 24), titulo, font=fonte(tam, True), fill=BRANCO)
+    # cabeçalho fixo: título 42px negrito, subtítulo 28px (nunca encolhe)
+    d.text((30, 24), titulo, font=fonte(42, True), fill=BRANCO)
     d.text((30, 90), subtitulo, font=fonte(28), fill=(180, 200, 230))
     y = 170
     for _, desenhar in blocos:

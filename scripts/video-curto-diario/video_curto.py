@@ -36,6 +36,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+# Voz da narração (pt-BR, masculina, calma). Não trocar sem o Matheus pedir.
 VOZ_TTS = "avocado_v2:vdc_31875_pt_br"
 TTS_BIN = "/opt/hatch/bin/tts"
 W, H = 1080, 1920

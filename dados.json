@@ -1837,7 +1837,7 @@
   "leitura": "Perto de 0 = emprego fraco (pouca vaga nova, muito fechamento, troca-troca alto, serviços caindo). Perto de 100 = emprego forte."
  },
  "quem_investiu": {
-  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 60 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
+  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 61 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
   "casos": [
    {
     "data": "2026-12-10",
@@ -1982,6 +1982,42 @@
     "status": "em andamento até 2030",
     "vagas": "não informado para o plano (empresa informou mais de 2.500 empregos gerados nos 2 anos anteriores ao anúncio)",
     "valor": "R$ 20 bilhões até 2030 em conjunto com o Governo Federal (aprox. US$ 3,5 bilhões no comunicado da empresa)"
+   },
+   {
+    "data": "2026-12-02",
+    "data_fonte": "2026-12-02",
+    "empresa": "Kingspan Isoeste",
+    "fonte_nome": "Prefeitura de Leme",
+    "fonte_url": "https://www.leme.sp.gov.br/noticia/kingspan-isoeste-inaugura-nova-unidade-fabril-em-leme-e-reforca-vocacao-do-municipio-na-industria-da-construcao",
+    "local": "Leme/SP",
+    "o_que": "Nova fábrica inaugurada às margens da Rodovia Anhanguera; lei municipal de incentivos registra compromisso de manter a operação por 15 anos",
+    "status": "inaugurado",
+    "vagas": "~200 empregos diretos + 300 indiretos (anúncio anterior da prefeitura falava 200 diretos + 500 indiretos — divergência registrada)",
+    "valor": "mais de R$ 100 milhões segundo a Prefeitura; a lei de incentivos registra compromisso de R$ 150 milhões de investimento inicial"
+   },
+   {
+    "data": "2026-09",
+    "data_fonte": "2026-09",
+    "empresa": "Skala Cosméticos",
+    "fonte_nome": "Prefeitura de Uberaba",
+    "fonte_url": "https://portal.uberaba.mg.gov.br/res/doc/desenvolvimento/index.html",
+    "local": "Uberaba/MG",
+    "o_que": "Nova fábrica com conclusão prevista para 2028 e +60% de capacidade; RESSALVA: substitui a unidade atual na área urbana, então nem todos os empregos são necessariamente vagas novas",
+    "status": "anunciado, conclusão prevista 2028",
+    "vagas": "~600 empregos diretos e indiretos (nem todos novos, pois substitui a unidade atual)",
+    "valor": "R$ 150 milhões"
+   },
+   {
+    "data": "2025-12",
+    "data_fonte": "2026-12-16",
+    "empresa": "Inpasa",
+    "fonte_nome": "Prefeitura de Rondonópolis",
+    "fonte_url": "https://www.rondonopolis.mt.gov.br/noticias/obras-da-inpasa-ja-estao-em-ritmo-acelerado-em-rondonopolis/",
+    "local": "Rondonópolis/MT",
+    "o_que": "Biorrefinaria de etanol de milho em obra; operação prevista para o 1º trimestre de 2027. Licenciamento de ampliação em dez/2026 com valor revisado e número de empregos diferente (fonte mais fraca — divergência registrada)",
+    "status": "em obra",
+    "vagas": "~2.500 empregos na obra e ~400 permanentes na operação (licenciamento de ampliação fala em ~250 diretos — divergência registrada)",
+    "valor": "R$ 2,77 bilhões no anúncio de dez/2025; ampliação licenciada em dez/2026 revisa para R$ 3,008 bilhões"
    }
   ]
  },
@@ -2075,6 +2111,28 @@
     "quem_prometeu": "Asia Motors do Brasil (grupo Kia)",
     "status": "não cumprida",
     "tema": "Asia Motors/Kia — fábrica na Bahia dos anos 1990"
+   },
+   {
+    "data_fonte": "2026-12-15",
+    "data_promessa": "2026-12-15",
+    "fonte_nome": "Governo do Paraná (Agência Estadual de Notícias)",
+    "fonte_url": "https://www.parana.pr.gov.br/aen/Noticia/Cooperativa-Agraria-preve-investimento-de-R-17-bilhao-na-producao-de-frango-no-Parana",
+    "o_que_aconteceu": "Carta de intenções assinada em 15/12/2026. Implantação em cerca de 4 anos, condicionada à confirmação de viabilidade e com parceiro ainda não nomeado — é promessa, não gasto executado. A acompanhar.",
+    "promessa": "Complexo integrado de frango de corte em Guarapuava/PR: R$ 1,7 bilhão na 1ª fase, frigorífico de até 200 mil aves/dia e mais de 2,7 mil empregos diretos previstos",
+    "quem_prometeu": "Cooperativa Agrária / Governo do Paraná",
+    "status": "em andamento (carta de intenções)",
+    "tema": "Cooperativa Agrária Guarapuava/PR — complexo de frango de R$ 1,7 bilhão"
+   },
+   {
+    "data_fonte": "2026-12-15",
+    "data_promessa": "2026-12-15",
+    "fonte_nome": "Prefeito de Novo Hamburgo (Instagram) e DuduNews (vídeo); sem release oficial localizado",
+    "fonte_url": "https://www.instagram.com/reel/Dg-8nYSy3f5/",
+    "o_que_aconteceu": "Anúncio/assinatura em 15/12/2026, primeiro acordo do Invest NH, com montagem/fabricação prevista a partir de 2027 na RS-239. Sem release oficial localizado até 16/12/2026. A acompanhar se a produção começa em 2027.",
+    "promessa": "Montagem/fabricação de tratores de 80/100 HP em Novo Hamburgo/RS a partir de 2027, com \"centenas de empregos\" (sem número fechado). \"Mais de R$ 100 milhões\" aparece como investimento no vídeo de notícia e como faturamento esperado em 2027 na fala do prefeito — divergência registrada, número não fechado",
+    "quem_prometeu": "Michigan (empresa argentina de tratores) / Prefeitura de Novo Hamburgo",
+    "status": "em andamento (anunciado)",
+    "tema": "Michigan tratores Novo Hamburgo/RS — fábrica a partir de 2027"
    }
   ]
  },

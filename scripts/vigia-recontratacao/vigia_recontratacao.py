@@ -68,6 +68,7 @@ POSITIVE = ["reabertura", "reabre", "reabriu", "recontratacao", "recontrata",
 NEGATIVE = ["demissao", "demissoes", "demite", "fechamento", "fecha fabrica",
             "falencia", "recuperacao judicial", "layoff", "corte de vagas",
             "desligamentos"]
+# Ruído conhecido (esporte etc.): manchete com estes termos não acorda.
 EXCLUDE = ["futebol", "tecnico", "treinador", "jogador", "clube", "selecao",
            "concurso", "e fake", "e falso", "checamos", "fact-check",
            "boato", "novela", "reality", "bolsa", "acoes sobem",
@@ -81,6 +82,7 @@ GENERIC = {"inter", "record", "globo", "ancora", "vetorial", "mosaic",
 CONTEXT = ["empresa", "fabrica", "unidade", "vagas", "empregos",
            "trabalhadores", "funcionarios", "industria", "planta",
            "lojas", "banco", "emissora", "supermercado", "mineracao"]
+# Reabertura fora do Brasil não é caso do projeto.
 FOREIGN = ["singapura", "vietna", "na argentina", "nos estados unidos",
            "na china", "no paraguai", "na alemanha", "em portugal",
            "na espanha", "no mexico", "america do norte"]

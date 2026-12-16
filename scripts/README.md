@@ -271,16 +271,17 @@ ffmpeg para vídeo).
   sinais já vistos em `esteira-automatica/sinais-vistos.json`.
 - **Validações que barram erro:** duplicado empresa+cidade, caso fora do
   Brasil, estabelecimento na lista errada, vagas estimadas sem fonte, fonte
-  ausente/inválida. Se barrar, leia o motivo — não force.
+  ausente/inválida e imagem fora do padrão visual (teste visual do gerador,
+  acima). Se barrar, leia o motivo — não force.
 - **Ajustar:** `CATEGORIAS` e `TIPOS_CASO` no topo (não invente categoria nova
   sem mudar site e dados juntos).
 
-#### esteira-automatica/testes.py — testes de regressão (36 testes)
+#### esteira-automatica/testes.py — testes de regressão (41 testes)
 - **Faz:** roda os casos reais de erro/limite de 15–16/12/2026 contra os
   vigias e a esteira, sem internet. Se algo quebrar, ele falha alto.
 - **Na mão:** `python3 ~/workspace/esteira-automatica/testes.py`
   (com internet: `--com-rede`). **Rode depois de qualquer mudança em filtro,
-  consulta ou regra.** Tem que terminar com `36/36 testes passaram` (ou mais,
+  consulta ou regra.** Tem que terminar com `41/41 testes passaram` (ou mais,
   se você adicionar teste novo).
 
 #### esteira-automatica/correcoes.md — o diário de erros que viraram regra
@@ -299,6 +300,19 @@ ffmpeg para vídeo).
 - **Na mão:** `python3 ~/workspace/gerador-imagens/gerar_imagens.py --dados ~/workspace/site-emprego/dados.json --saida pasta-de-saida`
 - **Ajustar:** constantes comentadas no topo (`TAM_LISTA = 30` é regra do
   Matheus — não diminua). Formato padrão completo no README da pasta.
+- **Teste visual automático (16/12/2026):** antes de salvar, o gerador
+  confere parâmetros do padrão (1200px, lista 30px, linha 46px), o registro
+  de cada texto desenhado (fonte real usada, largura, limite da caixa —
+  overflow e fonte abaixo de 23px barram), dimensões/bordas/conteúdo nos
+  pixels e grava metadados no PNG (`tam_lista_px=30`,
+  `validacao_visual=aprovada-v1`). Fora do padrão = **barrado, nenhum PNG
+  sai**, sem flag para pular. Conferir pasta já gerada:
+  `python3 ~/workspace/gerador-imagens/gerar_imagens.py --validar pasta`
+  (0 = ok, 1 = fora do padrão; PNG antigo sem metadados barra — regenere).
+  A esteira roda esse `--validar` e barra o pacote inteiro se falhar
+  (`etapas.json` → `validacao_visual`). Limite honesto: a fonte é conferida
+  no desenho + metadados, não medida no PNG pronto (não é confiável).
+  Evidências em `gerador-imagens/teste-visual-2026-12-16/RELATORIO.md`.
 
 #### legenda-automatica/legenda.py — legenda Facebook + X
 - **Faz:** monta a legenda completa do Facebook e a versão curta do X

@@ -112,6 +112,24 @@ SE ALGO DER ERRADO
 - Python não instalado? Baixe em python.org e marque "Add Python to PATH"
   na instalação (mesmo passo das instruções do vigia).
 
+----------------------------------------------------------------------
+DOCUMENTAÇÃO COMPLETA DOS SCRIPTS (16/12/2026)
+----------------------------------------------------------------------
+Pedido do Matheus: "Deixa tudo documentado para caso eu ou alguém queira
+fazer mudança manuais de fácil entendimento".
+
+O mapa de TODOS os scripts, vigias, hooks e crons do projeto — o que cada
+um faz, como rodar na mão, como adicionar empresa/monitoramento/consulta/
+fonte, como corrigir falso positivo e o que nunca fazer — está em:
+
+  - No GitHub: scripts/README.md
+    https://github.com/matheusfs92/emprego-no-brasil/blob/main/scripts/README.md
+  - No computador da Muse: ~/workspace/LEIA-ME-SCRIPTS-EMPREGO.md
+
+Cada pasta de script em scripts/ também tem um README curto próprio.
+Comece pelo guia completo; este arquivo aqui é o passo a passo de
+emergência para atualizar a página sem a Muse.
+
 Você não depende de nenhuma IA para manter isso no ar, Matheus. A página é
 sua, os dados são seus, e este pacote é o manual. Boa sorte — e que a lista
 pare de crescer.

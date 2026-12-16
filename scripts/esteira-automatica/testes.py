@@ -7,9 +7,11 @@ lista de falhas. Não altera oficial, não posta, não grava estado de vigia.
 
 Uso: python3 testes.py [--com-rede]
 """
+import copy
 import importlib.util
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -29,6 +31,7 @@ esteira = carregar("esteira", BASE / "esteira.py")
 vigia = carregar("vigia", WS / "vigia-empresas" / "vigia.py")
 regionais = carregar("vigia_regionais", WS / "vigia-empresas" / "vigia_regionais.py")
 legenda = carregar("legenda", WS / "legenda-automatica" / "legenda.py")
+gerador = carregar("gerar_imagens", WS / "gerador-imagens" / "gerar_imagens.py")
 
 OFICIAL = esteira.carregar_oficial()
 KNOWN = vigia.known_names()
@@ -150,7 +153,60 @@ depois = esteira.carregar_oficial()
 check("oficial intacto (total/vagas)", depois["total_empresas"] == OFICIAL["total_empresas"]
       and depois["vagas_afetadas_aprox"] == OFICIAL["vagas_afetadas_aprox"])
 
-# 10. Rede opcional, marcada
+# 10. Teste visual das imagens (16/12/2026): certa passa, errada barra
+check("visual: parametros no padrao (lista 30px)",
+      gerador.validar_parametros_padrao() == []
+      and gerador.PADRAO_VISUAL["tam_lista_px"] == 30)
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    caminhos = gerador.gerar(copy.deepcopy(OFICIAL), td / "certa",
+                             OFICIAL["atualizado_em"])
+    rel = gerador.validar_pasta_visual(td / "certa")
+    check("visual: 4 imagens certas passam (1200px, lista 30px)",
+          len(caminhos) == 4 and len(rel) == 4
+          and all(r["tamanho"][0] == 1200 for r in rel)
+          and all(r["metadados"]["tam_lista_px"] == "30" for r in rel)
+          and all(r["metadados"]["total_empresas"] == str(OFICIAL["total_empresas"])
+                  for r in rel), str(rel))
+    # dimensao errada: parte3 encolhida para 1000px de largura
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    certa3 = next(c for c in caminhos if "parte3de3" in c.name)
+    with Image.open(certa3) as im:
+        meta = PngInfo()
+        for k, v in im.info.items():
+            meta.add_text(k, str(v))
+        im.resize((1000, round(im.size[1] * 1000 / 1200))).save(
+            td / certa3.name, pnginfo=meta)
+    try:
+        gerador.validar_arquivo_png(td / certa3.name)
+        check("visual: largura 1000px barrada", False, "nao barrou")
+    except gerador.ErroVisual as e:
+        check("visual: largura 1000px barrada", "largura 1000px" in str(e), str(e))
+    # fonte da lista menor: TAM_LISTA=24 barra antes de salvar
+    gerador.TAM_LISTA = 24
+    try:
+        gerador.gerar(copy.deepcopy(OFICIAL), td / "fonte-menor",
+                      OFICIAL["atualizado_em"])
+        check("visual: lista 24px barrada sem salvar", False, "nao barrou")
+    except gerador.ErroVisual as e:
+        check("visual: lista 24px barrada sem salvar",
+              "tam_lista_px=24" in str(e)
+              and not list((td / "fonte-menor").glob("*.png")), str(e))
+    finally:
+        gerador.TAM_LISTA = 30
+    # overflow: nome de empresa numa palavra gigante nao cabe na caixa
+    dados_ruim = copy.deepcopy(OFICIAL)
+    dados_ruim["empresas"][0]["empresa"] = "X" * 90
+    try:
+        gerador.gerar(dados_ruim, td / "overflow", OFICIAL["atualizado_em"])
+        check("visual: overflow de texto barrado sem salvar", False, "nao barrou")
+    except gerador.ErroVisual as e:
+        check("visual: overflow de texto barrado sem salvar",
+              "overflow" in str(e)
+              and not list((td / "overflow").glob("*.png")), str(e))
+
+# 11. Rede opcional, marcada
 if "--com-rede" in sys.argv:
     ev = esteira.pre_confirmar(json.loads((BASE / "rascunhos/2026-12-16-ecopaper/sinal.json")
                                            .read_text(encoding="utf-8")), OFICIAL, buscar_rede=True)

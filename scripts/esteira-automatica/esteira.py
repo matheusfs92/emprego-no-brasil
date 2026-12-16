@@ -41,6 +41,8 @@ DADOS_OFICIAL = WORKSPACE / "site-emprego" / "dados.json"
 RASCUNHOS = BASE / "rascunhos"
 SINAIS_VISTOS = BASE / "sinais-vistos.json"
 
+# Categorias oficiais da lista de empresas (as mesmas do dados.json/site).
+# Não invente categoria nova aqui sem mudar também site e dados.
 CATEGORIAS = [
     "Fechando fábrica / unidade",
     "Saindo do Brasil / encerrando operação",
@@ -48,6 +50,9 @@ CATEGORIAS = [
     "Cortando vagas / demitindo",
     "Fechando lojas / varejo",
 ]
+# Tipo do caso: só 'empresa' entra na lista/total. 'estabelecimento' é
+# contagem separada; 'monitoramento', 'investimento' e 'promessa' ficam
+# fora do total até confirmação (ver README principal, seção dos tipos).
 TIPOS_CASO = ["empresa", "estabelecimento", "monitoramento", "investimento", "promessa"]
 UFS = set("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split())
 
@@ -81,6 +86,83 @@ def parse_vagas(v):
     return None, s  # texto livre da fonte (ex.: "não informado (demissão em massa)")
 
 
+# --- Regras de contexto/tipo (casos reais 15-16/12/2026) -------------------
+# Espelho dos padrões do vigia (vigia.py EXCLUDE_CONTEXTO) para a esteira
+# barrar mesmo quando o sinal chega estruturado, sem passar pelo vigia.
+NAO_E_CASO = [
+    ("fecha aos domingos", "fechamento só aos domingos não é fechamento (Preta Supermercados)"),
+    ("fechar aos domingos", "fechamento só aos domingos não é fechamento (Preta Supermercados)"),
+    ("fechamento aos domingos", "fechamento só aos domingos não é fechamento (Preta Supermercados)"),
+    ("nao abrira aos domingos", "não abrir aos domingos não é fechamento (Preta Supermercados)"),
+    ("deixa de abrir aos domingos", "não abrir aos domingos não é fechamento (Preta Supermercados)"),
+    ("reducao de horario", "redução de horário não é demissão (Ceasa Natal 5x2)"),
+    ("reduz horario", "redução de horário não é demissão (Ceasa Natal 5x2)"),
+    ("escala 5x2", "mudança de escala 5x2 não é demissão (Ceasa Natal)"),
+    ("sai da recuperacao judicial", "saída da RJ não é falência nova (Americanas)"),
+    ("saiu da recuperacao judicial", "saída da RJ não é falência nova (Americanas)"),
+    ("deixa a recuperacao judicial", "saída da RJ não é falência nova (Americanas)"),
+    ("deixou a recuperacao judicial", "saída da RJ não é falência nova (Americanas)"),
+    ("encerra recuperacao judicial", "saída da RJ não é falência nova (Americanas)"),
+]
+ESTRANGEIRO_TXT = ["ciudad del este", "paraguai", "argentina", "uruguai",
+                   "estados unidos", "alemanha", "china"]
+
+
+def contexto_nao_e_caso(texto):
+    t = norm(texto)
+    for padrao, motivo in NAO_E_CASO:
+        if padrao in t:
+            return motivo
+    return None
+
+
+def sugerir_tipo_categoria(texto):
+    """Tipo/categoria prováveis a partir de sinais no texto (não decide:
+    a Muse confirma). Retorna dict com tipo, categoria, sinais, justificativa."""
+    t = norm(texto)
+    sinais = []
+    def tem(*ps):
+        achou = [p for p in ps if p in t]
+        sinais.extend(achou)
+        return bool(achou)
+    # promessa: anúncio futuro de investimento (Michigan/Novo Hamburgo)
+    if tem("vai investir", "anuncia investimento", "anunciou investimento",
+           "promete investir", "previsao de inicio", "producao em 2027",
+           "inicio da producao", "deve gerar empregos", "gerara empregos") \
+            and not tem("inaugurou", "inaugura fabrica", "ja investiu", "investiu r"):
+        return {"tipo": "promessa", "categoria": None, "sinais": sinais,
+                "justificativa": "investimento anunciado para o futuro, sem operação/emprego ainda (padrão Michigan)"}
+    if tem("investiu", "inaugurou", "nova fabrica inaugurada", "contratou",
+           "gerou empregos", "ampliou a fabrica"):
+        return {"tipo": "investimento", "categoria": None, "sinais": sinais,
+                "justificativa": "investimento/contratação já realizado, não promessa"}
+    # monitoramento: sofrimento sem corte/fechamento confirmado (Pró-Matre)
+    corte_confirmado = any(p in t for p in (
+        "demissao em massa", "demitiu", "demite", "fechamento da fabrica",
+        "fecha fabrica", "fechou", "encerra atividades", "falencia decretada"))
+    if tem("salario atrasado", "salarios atrasados", "meses de salario",
+           "recuperacao judicial", "queda das acoes", "acoes caem",
+           "risco de fechamento", "pode fechar") and not corte_confirmado:
+        return {"tipo": "monitoramento", "categoria": None, "sinais": sinais,
+                "justificativa": "salário atrasado/RJ/risco sem demissão em massa nem fechamento confirmado (padrão Pró-Matre)"}
+    categoria = None
+    if tem("sai do brasil", "saindo do brasil", "deixa o brasil", "encerra operacao no brasil"):
+        categoria = "Saindo do Brasil / encerrando operação"
+    elif tem("fecha fabrica", "fechamento da fabrica", "fecha unidade", "fechamento de fabrica"):
+        categoria = "Fechando fábrica / unidade"
+    elif tem("fecha lojas", "fechamento de lojas", "fecha loja"):
+        categoria = "Fechando lojas / varejo"
+    elif tem("paralisa", "paralisacao", "reduz producao", "suspende a producao", "layoff"):
+        categoria = "Reduzindo produção / paralisando"
+    elif tem("demissao", "demite", "demitiu", "corta vagas", "desligamentos", "pdv"):
+        categoria = "Cortando vagas / demitindo"
+    if categoria or corte_confirmado:
+        return {"tipo": "empresa", "categoria": categoria, "sinais": sinais,
+                "justificativa": "corte/fechamento confirmado no texto"}
+    return {"tipo": "monitoramento", "categoria": None, "sinais": sinais,
+            "justificativa": "sem sinal de corte/fechamento confirmado: tratar como monitoramento até a fonte provar"}
+
+
 def validar(sinal, oficial):
     """Validações duras. Retorna (erros, avisos). Erro = pacote barrado."""
     erros, avisos = [], []
@@ -96,6 +178,14 @@ def validar(sinal, oficial):
         erros.append("fonte obrigatória: URL http(s) válida da matéria (sem fonte, não entra)")
     if norm(pais) not in ("brasil", "brazil", "br"):
         erros.append(f"fora do Brasil ({pais}): não entra na lista (regra Casa Americana/Paraguai)")
+    # estrangeiro inferido do texto/cidade mesmo sem campo pais (Casa Americana)
+    texto_sinal = " ".join(str(sinal.get(k) or "") for k in ("empresa", "cidade_uf", "detalhe"))
+    if any(x in norm(texto_sinal) for x in ESTRANGEIRO_TXT) \
+            and not any(x in norm(texto_sinal) for x in ("sai do brasil", "deixa o brasil", "no brasil")):
+        erros.append("fora do Brasil (local estrangeiro no sinal): não entra na lista (regra Casa Americana/Paraguai)")
+    nao_caso = contexto_nao_e_caso(texto_sinal)
+    if nao_caso and tipo == "empresa":
+        erros.append(f"contexto não é caso novo: {nao_caso}")
     if tipo not in TIPOS_CASO:
         erros.append(f"tipo_caso inválido: {tipo} (use {', '.join(TIPOS_CASO)})")
     if tipo == "empresa":
@@ -112,15 +202,27 @@ def validar(sinal, oficial):
             avisos.append("categoria não informada: Muse define na confirmação (lista oficial em CATEGORIAS)")
     vagas_txt = str(sinal.get("vagas") or "")
     if re.search(r"estimativ|estimad|chute|aproximadamente\s+\d", vagas_txt, re.I) and not sinal.get("vagas_estimativa_atribuida"):
-        avisos.append("vagas parecem estimativa: só entra se a fonte atribuir (ex.: ex-funcionários) e ficar rotulado; senão 'não informado'")
+        erros.append("vagas estimadas sem atribuição da fonte: barrado — sem número explícito na fonte é 'não informado', nunca estimativa nossa")
 
-    # duplicado empresa+cidade (lista principal e estabelecimentos)
+    # duplicado empresa+cidade E empresa sozinha (lista principal e estabelecimentos).
+    # Empresa sozinha barra porque manchete reciclada muda a cidade (Grupo Mateus
+    # 6.673, Norte/Nordeste, reapareceu como caso novo); unidade nova de verdade
+    # exige flag explícita de confirmação da Muse.
     chave = (norm(empresa), norm(cidade_uf))
     for e in oficial.get("empresas", []):
-        if (norm(e.get("empresa")), norm(e.get("cidade_uf"))) == chave:
-            msg = f"DUPLICADO: {empresa} ({cidade_uf}) já é a empresa nº {e.get('n')} da lista oficial"
-            (avisos if sinal.get("simulacao_conhecido") else erros).append(
-                msg + (" — em modo simulação, a entrada é refeita no rascunho" if sinal.get("simulacao_conhecido") else ""))
+        if norm(e.get("empresa")) == norm(empresa):
+            mesma_cidade = norm(e.get("cidade_uf")) == norm(cidade_uf)
+            msg = (f"DUPLICADO: {empresa} ({cidade_uf}) já é a empresa nº {e.get('n')} da lista oficial"
+                   if mesma_cidade else
+                   f"PROVÁVEL DUPLICADO/RECICLADO: {empresa} já é a empresa nº {e.get('n')} "
+                   f"({e.get('cidade_uf')}, vagas {e.get('vagas')}); cidade diferente não basta "
+                   f"(padrão Grupo Mateus) — unidade nova exige confirmação explícita")
+            if sinal.get("simulacao_conhecido"):
+                avisos.append(msg + " — em modo simulação, a entrada é refeita no rascunho")
+            elif not mesma_cidade and sinal.get("mesma_empresa_nova_unidade_confirmada"):
+                avisos.append(msg + " — liberado pela flag mesma_empresa_nova_unidade_confirmada")
+            else:
+                erros.append(msg)
     for c in oficial.get("estabelecimentos_fechados", {}).get("casos", []):
         if (norm(c.get("nome")), norm(c.get("cidade_uf"))) == chave:
             erros.append(f"DUPLICADO: {empresa} ({cidade_uf}) já está nos estabelecimentos (contagem separada)")
@@ -186,6 +288,129 @@ def montar_rascunho_dados(sinal, oficial):
         est["total"] = len(est["casos"])
     dados["atualizado_em"] = sinal.get("data") or agora().date().isoformat()
     return dados, entrada, vagas_n, vagas_txt
+
+
+def _extrair_data_texto(html, texto):
+    """Data da matéria: meta article:published_time, JSON-LD ou dd/mm/aaaa."""
+    for padrao in (r'article:published_time"[^>]*content="([^"]+)"',
+                   r'"datePublished"\s*:\s*"([^"]+)"',
+                   r'(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}'):
+        m = re.search(padrao, html or "")
+        if m:
+            return m.group(1)[:10]
+    m = re.search(r"\b(\d{2})/(\d{2})/(\d{4})\b", texto or "")
+    if m:
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    return None
+
+
+def pre_confirmar(sinal, oficial, buscar_rede=True, texto_fonte=None):
+    """Pré-confirmação assistida: evidências automáticas, sem decidir.
+    Retorna dict serializável; quem confirma continua sendo a Muse."""
+    import urllib.request
+    fonte = (sinal.get("fonte") or "").strip()
+    ev = {"empresa": sinal.get("empresa"), "cidade_uf": sinal.get("cidade_uf"),
+          "fonte": fonte, "gerado_em": agora().isoformat(timespec="seconds"),
+          "rede_buscada": bool(buscar_rede and not texto_fonte)}
+    html, texto = "", texto_fonte or ""
+    ev["fonte_http"] = {"ok": None, "status": None, "url_final": None, "erro": None}
+    if texto_fonte:
+        ev["fonte_http"] = {"ok": True, "status": "texto fornecido (sem rede)",
+                            "url_final": fonte or None, "erro": None}
+    elif buscar_rede and fonte:
+        try:
+            req = urllib.request.Request(fonte, headers={"User-Agent": "Mozilla/5.0 esteira-pre-confirmacao"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                bruto = resp.read(600_000)
+                ev["fonte_http"] = {"ok": 200 <= resp.status < 400, "status": resp.status,
+                                    "url_final": resp.geturl(), "erro": None}
+            html = bruto.decode("utf-8", "ignore")
+            # corpo do artigo quando existe: sidebar/relacionados geram
+            # número-lixo de "vagas" (contadores, outras matérias)
+            m_art = re.search(r"<article[^>]*>(.*?)</article>", html, flags=re.S | re.I)
+            corpo = m_art.group(1) if m_art and len(m_art.group(1)) > 500 else html
+            texto = re.sub(r"<(script|style|nav|header|footer|aside)[^>]*>.*?</\1>",
+                           " ", corpo, flags=re.S | re.I)
+            texto = re.sub(r"<[^>]+>", " ", texto)
+            texto = re.sub(r"\s+", " ", texto)
+        except Exception as e:  # fonte fora do ar/bloqueio não decide nada
+            ev["fonte_http"]["erro"] = f"{type(e).__name__}: {e}"
+            ev["fonte_http"]["ok"] = False
+    ev["data_materia"] = _extrair_data_texto(html, texto)
+    ev["data_fato_sinal"] = sinal.get("data")
+    if ev["data_materia"] and sinal.get("data"):
+        try:
+            delta = (datetime.fromisoformat(sinal["data"]).date()
+                     - datetime.fromisoformat(ev["data_materia"]).date()).days
+            ev["data_vs_fato"] = (f"matéria {abs(delta)} dia(s) "
+                                  + ("antes" if delta > 0 else "depois" if delta < 0 else "no mesmo dia")
+                                  + " da data do sinal"
+                                  + (" — ATENÇÃO: pode ser notícia reciclada/antiga" if delta > 30 else ""))
+        except ValueError:
+            ev["data_vs_fato"] = "datas não comparáveis automaticamente"
+    else:
+        ev["data_vs_fato"] = "data da matéria não extraída automaticamente — conferir na fonte"
+    # cidade/UF e empresa aparecem no texto?
+    cidade = (sinal.get("cidade_uf") or "").rsplit("/", 1)[0].strip()
+    uf = (sinal.get("cidade_uf") or "").rsplit("/", 1)[-1].strip()
+    t_norm = norm(texto)
+    ev["cidade_no_texto"] = bool(cidade and norm(cidade) in t_norm) if texto else None
+    ev["uf_no_texto"] = bool(uf and re.search(r"\b" + re.escape(uf) + r"\b", texto)) if texto else None
+    ev["empresa_no_texto"] = bool(norm(sinal.get("empresa")) in t_norm) if texto else None
+    # vagas: número explícito perto de demissão/vagas/funcionários, ou n/i
+    achados = []
+    for m in re.finditer(r"(\d[\d.]*)\s*(?:vagas|funcionarios|trabalhadores|empregos|demissoes|desligamentos|postos de trabalho)", t_norm):
+        n = int(m.group(1).replace(".", ""))
+        # ano de data colado na palavra seguinte não é vagas ("14/12/2026 Funcionários")
+        if 1900 <= n <= 2099 and re.search(r"\d{1,2} \d{1,2} $", t_norm[:m.start()]):
+            continue
+        achados.append(m.group(0))
+    for m in re.finditer(r"(?:demite|demitiu|demitir|desliga|desligou|corta|cortou)\s+(?:cerca de\s+|mais de\s+)?(\d[\d.]*)", t_norm):
+        achados.append(m.group(0))
+    vagas_n, vagas_txt = parse_vagas(sinal.get("vagas"))
+    ev["vagas"] = {"sinal": sinal.get("vagas"), "numero_sinal": vagas_n,
+                   "texto_lista": vagas_txt,
+                   "explicitas_no_texto": sorted(set(achados))[:10],
+                   "regra": "sem número explícito na fonte = 'não informado', nunca estimativa"}
+    # duplicado contra dados.json (empresa e empresa+cidade)
+    dups = [{"n": e.get("n"), "empresa": e.get("empresa"), "cidade_uf": e.get("cidade_uf"),
+             "vagas": e.get("vagas"), "mesma_cidade": norm(e.get("cidade_uf")) == norm(sinal.get("cidade_uf"))}
+            for e in oficial.get("empresas", []) if norm(e.get("empresa")) == norm(sinal.get("empresa"))]
+    ev["duplicado"] = {"duplicado": bool(dups), "correspondencias": dups}
+    erros, avisos = validar(sinal, oficial)
+    ev["validacao"] = {"erros": erros, "avisos": avisos}
+    texto_julgamento = " ".join([str(sinal.get("empresa") or ""), str(sinal.get("detalhe") or ""),
+                                 texto[:4000]])
+    ev["sugestao"] = sugerir_tipo_categoria(texto_julgamento)
+    ev["nao_e_caso"] = contexto_nao_e_caso(texto_julgamento)
+    ev["estrangeiro_no_texto"] = [x for x in ESTRANGEIRO_TXT if x in norm(texto_julgamento)]
+    ev["decisao"] = "PENDENTE: Muse confirma fonte/julgamento; Matheus autoriza aplicar/postar"
+    return ev
+
+
+def pre_confirmacao_md(ev):
+    def sim_nao(v):
+        return "não verificado (sem texto da fonte)" if v is None else ("sim" if v else "NÃO")
+    dup = ev["duplicado"]
+    return f"""# Pré-confirmação assistida — {ev['empresa']} ({ev['cidade_uf']})
+
+Gerada em {ev['gerado_em']} pela esteira. **Evidência automática, não decisão:**
+a Muse confirma, o Matheus autoriza. Nada aplicado no oficial, nada postado.
+
+- [ ] Fonte responde: {ev['fonte']} → ok={ev['fonte_http']['ok']} status={ev['fonte_http']['status']} url_final={ev['fonte_http']['url_final']} erro={ev['fonte_http']['erro']}
+- [ ] Data da matéria: {ev['data_materia'] or 'não extraída'} | data do sinal/fato: {ev['data_fato_sinal']} | {ev['data_vs_fato']}
+- [ ] Empresa aparece no texto da fonte: {sim_nao(ev['empresa_no_texto'])}
+- [ ] Cidade aparece no texto: {sim_nao(ev['cidade_no_texto'])} | UF aparece: {sim_nao(ev['uf_no_texto'])}
+- [ ] Vagas: sinal={ev['vagas']['sinal']!r} número={ev['vagas']['numero_sinal']} texto da lista={ev['vagas']['texto_lista']!r}; explícitas no texto: {ev['vagas']['explicitas_no_texto'] or 'nenhuma'} ({ev['vagas']['regra']})
+- [ ] Duplicado contra dados.json: {'SIM ' + str(dup['correspondencias']) if dup['duplicado'] else 'não'}
+- [ ] Tipo provável: **{ev['sugestao']['tipo']}** — {ev['sugestao']['justificativa']} (sinais: {ev['sugestao']['sinais'] or 'nenhum'})
+- [ ] Categoria provável: **{ev['sugestao']['categoria'] or '(nenhuma — fora da lista principal ou definir)'}**
+- [ ] Contexto que não é caso novo: {ev['nao_e_caso'] or 'não detectado'}
+- [ ] Sinais de estrangeiro no texto: {ev['estrangeiro_no_texto'] or 'nenhum'}
+- Validação dura: erros={ev['validacao']['erros'] or 'nenhum'} avisos={ev['validacao']['avisos'] or 'nenhum'}
+
+**{ev['decisao']}**
+"""
 
 
 def checklist_md(sinal, validacao, pacote):
@@ -331,6 +556,15 @@ def preparar(args):
              "arquivado_via": "arquivo-fontes/arquivar_fontes.py", "resultado": etapas["fonte"]["saida"][-400:]},
             ensure_ascii=False, indent=1), encoding="utf-8")
 
+    # pré-confirmação assistida (evidências; falha de rede não derruba o pacote)
+    try:
+        ev = pre_confirmar(sinal, oficial, buscar_rede=not args.sem_rede_pre_confirmacao)
+        (pasta / "pre-confirmacao.json").write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
+        (pasta / "pre-confirmacao.md").write_text(pre_confirmacao_md(ev), encoding="utf-8")
+        etapas["pre_confirmacao"] = {"rc": 0, "saida": f"tipo provável {ev['sugestao']['tipo']}", "erro": ""}
+    except Exception as e:
+        etapas["pre_confirmacao"] = {"rc": -1, "saida": "", "erro": str(e)}
+
     pacote = sorted(str(p.relative_to(pasta)) for p in pasta.rglob("*") if p.is_file())
     (pasta / "checklist-confirmacao.md").write_text(
         checklist_md(sinal, {"erros": erros, "avisos": avisos}, pacote), encoding="utf-8")
@@ -408,6 +642,20 @@ def registrar_sinal(args):
     return 0
 
 
+def pre_confirmar_cli(args):
+    sinal = json.loads(Path(args.sinal_json).read_text(encoding="utf-8"))
+    texto = Path(args.texto_fonte).read_text(encoding="utf-8") if args.texto_fonte else None
+    ev = pre_confirmar(sinal, carregar_oficial(),
+                       buscar_rede=not args.sem_rede, texto_fonte=texto)
+    if args.saida_dir:
+        pasta = Path(args.saida_dir)
+        pasta.mkdir(parents=True, exist_ok=True)
+        (pasta / "pre-confirmacao.json").write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
+        (pasta / "pre-confirmacao.md").write_text(pre_confirmacao_md(ev), encoding="utf-8")
+    print(pre_confirmacao_md(ev))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -421,6 +669,8 @@ def main():
     p.add_argument("--simulacao-conhecido", action="store_true",
                    help="teste com caso já na lista: refaz a entrada só no rascunho")
     p.add_argument("--sem-video", action="store_true")
+    p.add_argument("--sem-rede-pre-confirmacao", action="store_true",
+                   help="pré-confirmação sem buscar a fonte na rede")
     p.add_argument("--sem-arquivar-fonte", action="store_true")
     p.add_argument("--forcar", action="store_true", help="regera pacote mesmo se já existir")
     p.set_defaults(fn=preparar)
@@ -428,6 +678,12 @@ def main():
     r.add_argument("--origem", required=True)
     r.add_argument("--arquivo", help="arquivo JSON; sem ele, lê stdin")
     r.set_defaults(fn=registrar_sinal)
+    pc = sub.add_parser("pre-confirmar", help="pré-confirmação assistida de um sinal (evidências, sem decidir)")
+    pc.add_argument("--sinal-json", required=True)
+    pc.add_argument("--saida-dir", help="pasta do rascunho onde gravar pre-confirmacao.md/json")
+    pc.add_argument("--sem-rede", action="store_true", help="não buscar a fonte (offline)")
+    pc.add_argument("--texto-fonte", help="arquivo com texto da fonte (teste offline)")
+    pc.set_defaults(fn=pre_confirmar_cli)
     args = ap.parse_args()
     return args.fn(args)
 

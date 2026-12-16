@@ -46,6 +46,9 @@ QUERIES = [
     '"demissões" funcionários fábrica manifestação sindicato interior Brasil',
     # monitoramento: ainda fora da lista, entram se confirmarem corte/fechamento
     'Marcopolo OR Bograntex OR "Engenharia do Corpo" OR AgroGalaxy demissões fechamento',
+    # 16/12/2026: Vulcabras entrou em monitoramento (ação -55% em 12 meses,
+    # sem demissão/fechamento confirmado; pedido do Matheus)
+    'Vulcabras demissões OR fechamento OR fábrica OR trabalhadores',
 ]
 
 # Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
@@ -62,7 +65,7 @@ ESTAB_QUERIES = [
 
 # Empresas em monitoramento (fora das 60): novidade confirmada aqui DEVE acordar.
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
-              "agrogalaxy", "grupo dolly", "tv cultura"]
+              "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras"]
 
 STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",
           "demite", "demissoes", "demissao em massa", "demissao coletiva",

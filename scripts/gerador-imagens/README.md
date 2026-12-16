@@ -9,6 +9,19 @@ Gera automaticamente, direto do `dados.json`, as imagens do projeto:
 
 A junção é **sempre em 3 partes, com letra maior** (lista em ~30px), como definido pelo Matheus. A lista sai completa e numerada do `dados.json` — nenhuma empresa fica de fora, e o programa avisa no terminal se `total_empresas`, a numeração ou `empresas_por_estado` não baterem com a lista. Ele **não altera** o `dados.json` nem os totais, e **não publica** nada: só gera os PNGs na pasta que você indicar.
 
+## Formato padrão (aprovado em 16/12/2026)
+
+Estes são os parâmetros exatos das imagens aprovadas. Para mudar o visual na mão, mexa nas constantes no topo de `gerar_imagens.py` (estão comentadas lá) e nos tamanhos citados abaixo — não precisa caçar número no meio do código.
+
+- **Largura:** 1200px em todas. Caixas com margem lateral de 20px, respiro interno de 25px, cantos arredondados de raio 16, espaço de 20px entre caixas. No resumo, a margem é de 40px.
+- **Fonte:** DejaVu Sans (Linux) / Arial ou Segoe UI (Windows), normal e negrito.
+- **Cabeçalho azul:** faixa de 150px, título 42px negrito branco, subtítulo 28px azul-claro `(180, 200, 230)`.
+- **Lista de empresas (regra principal):** TODOS os itens em **30px**, altura de linha de **46px**, título da caixa 32px negrito. Item longo **nunca encolhe a fonte**: quebra de linha mantendo os 30px, com recuo de 45px na linha seguinte, e a caixa cresce em altura. (Até 16/12/2026 o script encolhia item longo até 24px — foi o que deixou os itens 59, 60 e 61 menores que o resto. Corrigido: uma fonte só para a lista inteira, constante `TAM_LISTA`.)
+- **Títulos de caixa de gráfico:** 30px negrito; se forem longos, quebram de linha (também nunca encolhem).
+- **Outros tamanhos:** saldo do CAGED 38px negrito, total de empresas 36px negrito, vagas 32px negrito, textos das colunas 27px, conclusão 29px, notas de gráfico 28px negrito e 24px, rótulos e valores das barras 28px negrito (barras com 60px de altura por linha). Resumo: título 58px negrito, saldo 44px, empresas 48px, vagas 44px, últimas entradas 30px negrito.
+- **Cores:** azul-escuro `(10, 30, 70)` (cabeçalho e títulos), fundo `(240, 243, 248)`, caixas brancas, texto `(30, 30, 30)`, cinza `(90, 90, 90)`, vermelho `(200, 0, 0)`, verde `(0, 120, 60)`, barra azul `(10, 90, 180)`, laranja `(220, 120, 20)`. Caixas coloridas: conclusão azul-clara `(220, 235, 250)`, rotatividade amarela `(255, 243, 205)`, situação de rua `(235, 240, 250)`, serviços `(255, 243, 230)`, últimas entradas do resumo rosa `(255, 235, 235)`.
+- **Divisão da lista:** sempre 3 partes (ex.: 61 empresas = 1–20, 21–40, 41–61).
+
 ## Como rodar
 
 Pré-requisito: Python 3 com Pillow.

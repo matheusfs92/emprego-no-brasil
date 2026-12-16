@@ -25,7 +25,14 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 HOME = os.path.expanduser("~")
-DADOS = os.path.join(HOME, "workspace/site-emprego/dados.json")
+DADOS_CANDIDATOS = [
+    os.path.join(HOME, "workspace/site-emprego/dados.json"),
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "dados.json"),
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dados.json"),
+    "dados.json",
+]
+DADOS = next((c for c in DADOS_CANDIDATOS if os.path.exists(c)),
+             DADOS_CANDIDATOS[0])
 STATE = os.path.join(HOME, "hooks/state/vigia-empresas-state.json")
 LOG = os.path.join(HOME, "workspace/vigia-empresas/vigia.log")
 

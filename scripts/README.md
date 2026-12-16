@@ -158,6 +158,32 @@ ffmpeg para vídeo).
   `LIMIAR_DIA` (-10% no pregão), `LIMIAR_30D` (-25% em ~30 dias),
   `CARENCIA_DIAS`/`PIORA_PP` (não repetir o mesmo aviso).
 
+#### vigia-risco/vigia_risco.py — empresa grande em risco, antes da demissão
+- **Faz:** procura sinais precoces (dívida alta, recuperação judicial,
+  atraso de salário, ação caindo forte na notícia, leilão de planta/fábrica)
+  nas empresas monitoradas (Vulcabras, Pró-Matre Juazeiro/BA, Marcopolo,
+  Bograntex/Boca Grande, Engenharia do Corpo, AgroGalaxy, Grupo Dolly,
+  TV Cultura; Medabil já está na lista) e em empresa grande genérica no
+  Brasil. Nasceu em 16/12/2026 (item 5 autorizado pelo Matheus). **Sinal
+  daqui é monitoramento para confirmação humana — nunca entra direto na
+  lista oficial.** Baseline do já conhecido não acorda (Vulcabras -55% em
+  12m, Pró-Matre atraso de 5 meses — atraso maior fura o baseline —,
+  Medabil leilão/dívida, Engenharia do Corpo RJ concedida, Marcopolo PDV
+  sem número, AgroGalaxy RJ/dívida, Grupo Dolly RJ/falência/dívida,
+  TV Cultura demissão sem número); empresa já nas 61 também não acorda de
+  novo; mesmo evento em vários veículos acorda uma vez só.
+- **Sozinho:** hook `vigia-risco`, a cada 12h (registra o sinal na esteira
+  ao acordar).
+- **Na mão:** `python3 ~/workspace/vigia-risco/vigia_risco.py --test` ·
+  `--test-offline` (filtros/baseline, sem internet) · `--simulacao`
+  (prova que sinal novo acordaria, sem gravar) · `--dry-run`.
+- **Arquivos:** estado `~/hooks/state/vigia-risco-state.json`, log
+  `~/workspace/vigia-risco/vigia-risco.log`.
+- **Ajustar:** `QUERIES`, `MONITORADAS`, `SINAIS`/`CONTEXT`/`EXCLUDE`,
+  `_baseline()`/`KNOWN_PATTERNS` (ao tratar caso novo, some ao baseline),
+  `JANELA_DIAS` (7). Limite: manchete genérica sem nome pode ser caso já
+  tratado com outro título — a confirmação humana filtra.
+
 #### radar-trabalhista/radar_trabalhista.py — sinais antes da manchete
 - **Faz:** procura demissão coletiva, ação trabalhista coletiva e recuperação
   judicial via Google News + RSS de centrais sindicais — sinais que aparecem
@@ -451,6 +477,7 @@ automaticamente.
 | radar-trabalhista | 6h | radar-trabalhista/radar_trabalhista.py |
 | curtidas-comentarios | 6h | curtidas-comentarios/coletor.py |
 | vigia-leis | 12h | vigia-leis/vigia_leis.py |
+| vigia-risco | 12h | vigia-risco/vigia_risco.py |
 | vigia-investimentos | 12h | vigia-investimentos/vigia_investimentos.py |
 | vigia-recontratacao | 12h | vigia-recontratacao/vigia_recontratacao.py |
 | vigia-importados | 12h | vigia-importados/vigia_importados.py |
@@ -698,3 +725,20 @@ abrindo Issue quando aparecer sinal novo, mesmo sem ninguém olhando.
 
 Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992) —
 https://matheusfs92.github.io/emprego-no-brasil/
+
+### painel-scripts/gerar_paginas.py — painel, correções, promessas com prazo e CSVs (16/12/2026)
+- **Faz:** gera `painel-scripts.html` (última rodada de cada vigia dos logs
+  reais, contador de acertos, estimativa de tokens evitados rotulada,
+  sinais de hoje com botão "acordar a Muse" que copia o texto pronto —
+  não há link direto garantido do site para a conversa), `correcoes.html`
+  (de `esteira-automatica/correcoes.md`), `promessas.html` com coluna de
+  prazo e alerta 30/60/90 dias, e `dados-csv/*.csv` (empresas,
+  quem-investiu, promessas, estabelecimentos) a partir de `dados.json`.
+- **Sozinho:** o cron `resumo-scripts-dia` (18:33) regenera e publica todo
+  dia; havendo sinal pendente, o resumo vem com botão de um toque para o
+  Matheus, e promessa vencendo em até 90 dias é citada no resumo.
+- **Na mão:** `python3 ~/workspace/painel-scripts/gerar_paginas.py`, depois
+  publicar os arquivos gerados no GitHub (put-file) e verificar ao vivo.
+- **Prazos:** em `dados.json: arquivo_promessas.casos[].prazo`, só quando a
+  promessa/fonte documenta; sem prazo confiável, `data` é null e o texto
+  diz isso. Nunca inventar prazo.

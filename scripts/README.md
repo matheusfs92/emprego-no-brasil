@@ -49,6 +49,7 @@ postar é o Matheus.**
 | `monitoramento` | Sinal preocupante sem fechamento/demissão em massa confirmado (ex.: salário atrasado, ação caindo) | Não — só acompanha |
 | `investimento` | Empresa que investiu/inaugurou/contratou de verdade | Não — vai para "quem investiu" |
 | `promessa` | Investimento anunciado, ainda não realizado | Não — vai para "promessas" |
+| `regime-emprego` | Mudança de escala/jornada, CLT/PJ, terceirização, intermitente/temporário, home office, banco de horas, adicional ou regime de contratação | Não — **avisar o Matheus explicitamente** se confirmada ou proposta relevante, com fonte; repetida não acorda |
 
 ### Onde ficam as coisas
 
@@ -131,7 +132,12 @@ ffmpeg para vídeo).
 
 #### vigia-leis/vigia_leis.py — leis e normas que mudam o custo de empregar
 - **Faz:** vigia CBS/IBS, reoneração da folha, fim da escala 6x1 (EC 141),
-  salário mínimo, CIDE-Digital e reforma tributária. Nasceu em 16/12/2026
+  salário mínimo, CIDE-Digital, reforma tributária e, desde 16/12/2026,
+  **regime de emprego** (escala/jornada, CLT/PJ/pejotização, terceirização,
+  intermitente/temporário, home office, banco de horas, adicional, regime
+  de contratação) como sinal separado `regime-emprego`. Mudança confirmada
+  ou proposta relevante = **avisar o Matheus explicitamente** com fonte;
+  notícia repetida, vaga, concurso e dica não acordam. Nasceu em 16/12/2026
   porque a alíquota da CBS 2027 (10,5%) foi pega pela varredura com IA, não
   por script. O que já é conhecido (baseline) não acorda; percentual novo de
   CBS fura o baseline.
@@ -755,3 +761,16 @@ Tem modelos Python comentados (vigia de notícias, vigia de preço, resumo diár
 coletor de links, organizador de arquivos, imagem com texto, legenda automática),
 trilha de aprendizado do zero em 10 lições e catálogo dos scripts deste projeto
 apontando para cá. Cópia local: `~/workspace/fabrica-de-scripts/`.
+
+---
+
+## Economia de créditos — os 6 combinados (16/12/2026)
+
+1. **Script primeiro, IA depois:** vigia filtra; só sinal novo relevante acorda a Muse. Sem novidade, silêncio.
+2. **Resumo curto automático:** `contador-scripts/resumo_dia.py` monta; IA só exceção/pendência.
+3. **Imagem, capa e legenda sempre na ferramenta do site** (`emprego-no-brasil-ferramenta.html`), nunca na mão sem motivo.
+4. **Conferência automática antes de atualizar:** total, estados, duplicado, link e visual (lista 30px); divergiu, corrige antes.
+5. **Respostas prontas** para caso repetido: página `economia-de-creditos.html` na Fábrica.
+6. **Juntar pedidos** numa mensagem só (montador na mesma página).
+
+Guia completo: `fabrica-de-scripts/economia-de-creditos.md`.

@@ -162,16 +162,16 @@ with tempfile.TemporaryDirectory() as td:
     caminhos = gerador.gerar(copy.deepcopy(OFICIAL), td / "certa",
                              OFICIAL["atualizado_em"])
     rel = gerador.validar_pasta_visual(td / "certa")
-    check("visual: 4 imagens certas passam (1200px, lista 30px)",
-          len(caminhos) == 4 and len(rel) == 4
+    check("visual: 5 imagens certas passam (4 partes+resumo, 1200px, lista 30px)",
+          len(caminhos) == 5 and len(rel) == 5
           and all(r["tamanho"][0] == 1200 for r in rel)
           and all(r["metadados"]["tam_lista_px"] == "30" for r in rel)
           and all(r["metadados"]["total_empresas"] == str(OFICIAL["total_empresas"])
                   for r in rel), str(rel))
-    # dimensao errada: parte3 encolhida para 1000px de largura
+    # dimensao errada: parte4 encolhida para 1000px de largura
     from PIL import Image
     from PIL.PngImagePlugin import PngInfo
-    certa3 = next(c for c in caminhos if "parte3de3" in c.name)
+    certa3 = next(c for c in caminhos if "parte4de4" in c.name)
     with Image.open(certa3) as im:
         meta = PngInfo()
         for k, v in im.info.items():

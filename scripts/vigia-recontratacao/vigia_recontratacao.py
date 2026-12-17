@@ -49,7 +49,10 @@ LOG = os.environ.get("VIGIA_RECONTRATACAO_LOG") or os.path.join(
 
 # Monitoradas (fora da lista principal; pedido 16/12/2026)
 MONITORADAS = ["Vulcabras", "Marcopolo", "Engenharia do Corpo", "Bograntex",
-               "AgroGalaxy", "Grupo Dolly"]
+               "AgroGalaxy", "Grupo Dolly",
+               # 17/12/2026: Grupo GT (Caeté/MG), monitoramento aprovado
+               # pelo Matheus; fora da lista oficial das 61
+               "Grupo GT"]
 
 TERMOS_BUSCA = ('(reabertura OR recontratação OR "volta a contratar" OR '
                 'investimento OR expansão OR "retoma produção" OR '

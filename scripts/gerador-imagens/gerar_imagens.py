@@ -4,13 +4,16 @@
 Gerador automático de imagens do projeto Emprego no Brasil.
 
 Lê o dados.json e gera, com um comando só:
-  - caged-empresas-parte1de3-AAAA-MM-DD.png  (CAGED + resumo + início da lista)
-  - caged-empresas-parte2de3-AAAA-MM-DD.png  (lista continua + rotatividade)
-  - caged-empresas-parte3de3-AAAA-MM-DD.png  (fim da lista + situação de rua
-                                              + volume de serviços + conclusão)
+  - caged-empresas-parte1de4-AAAA-MM-DD.png  (CAGED + resumo + início da lista)
+  - caged-empresas-parte2de4-AAAA-MM-DD.png  (lista continua + rotatividade)
+  - caged-empresas-parte3de4-AAAA-MM-DD.png  (lista continua + situação de rua)
+  - caged-empresas-parte4de4-AAAA-MM-DD.png  (fim da lista + volume de
+                                              serviços + conclusão)
   - caged-empresas-resumo-AAAA-MM-DD.png     (resumo menor, para Story)
 
-Regra do Matheus: junção SEMPRE em 3 partes, letra maior (lista ~30px).
+Regra do Matheus (17/12/2026): junção em 4 PARTES por padrão (em 3 a
+imagem estava ficando muito longa), letra maior (lista sempre 30px).
+--partes 3 mantém o formato antigo só para reproduzir pacote velho.
 Nada aqui altera o dados.json nem os totais: tudo é lido dele.
 
 Uso:
@@ -24,6 +27,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -51,6 +55,7 @@ TAM_LISTA = 30                       # fonte da lista: igual p/ todos
 ALT_LINHA_LISTA = 46                 # altura de cada linha da lista
 RECUO_QUEBRA_LISTA = 45              # recuo da 2ª linha de item longo
 TAM_TITULO_LISTA = 32                # título da caixa da lista (negrito)
+PARTES_PADRAO = 4                    # Matheus, 17/12/2026: 4 partes (era 3)
 
 AZUL_ESCURO = (10, 30, 70)
 FUNDO = (240, 243, 248)
@@ -404,8 +409,8 @@ def bloco_grafico(titulo, linhas_grafico, notas, preenchimento, contorno,
 
 def montar(titulo, subtitulo, blocos):
     altura = 150 + 20 + sum(a for a, _ in blocos) + 20 * (len(blocos) - 1) + 30
-    tipo = next((f"parte{n}de3" for n in (1, 2, 3)
-                 if f"PARTE {n} DE 3" in titulo), titulo)
+    m = re.search(r"PARTE (\d+) DE (\d+)", titulo)
+    tipo = f"parte{m.group(1)}de{m.group(2)}" if m else titulo
     _REGISTRO_VISUAL["imagens"][tipo] = altura
     _REGISTRO_VISUAL["imagem_atual"] = tipo
     try:
@@ -478,17 +483,20 @@ def _erros_pixels(nome, img, tipo):
     return erros
 
 
-def validar_conjunto_visual(imagens, total_empresas, itens_por_parte):
+def validar_conjunto_visual(imagens, total_empresas, itens_por_parte,
+                            partes=PARTES_PADRAO):
     """Barra o conjunto ANTES de salvar. imagens: {tipo: (nome, img)}.
 
-    Confere: parametros do padrao; 4 imagens; dimensoes/bordas/conteudo
+    Confere: parametros do padrao; partes+resumo; dimensoes/bordas/conteudo
     (pixels); registro do desenho — fonte da lista 30px em TODOS os
     itens, linha de 46px, itens por parte e total batendo, nenhum texto
     passando do limite direito da caixa (overflow) nem abaixo do
     tamanho minimo legivel.
     """
     erros = validar_parametros_padrao()
-    if sorted(imagens) != ["parte1de3", "parte2de3", "parte3de3", "resumo"]:
+    esperado_tipos = sorted([f"parte{i}de{partes}" for i in range(1, partes + 1)]
+                            + ["resumo"])
+    if sorted(imagens) != esperado_tipos:
         erros.append(f"conjunto incompleto: {sorted(imagens)}")
     for tipo, (nome, img) in imagens.items():
         erros += _erros_pixels(nome, img, tipo)
@@ -497,8 +505,8 @@ def validar_conjunto_visual(imagens, total_empresas, itens_por_parte):
             erros.append(f"{nome}: altura {img.size[1]}px difere da "
                          f"calculada pelos blocos ({esperada}px)")
     listas = _REGISTRO_VISUAL["listas"]
-    if len(listas) != 3:
-        erros.append(f"esperadas 3 listas (uma por parte), "
+    if len(listas) != partes:
+        erros.append(f"esperadas {partes} listas (uma por parte), "
                      f"registradas {len(listas)}")
     total_itens = 0
     for lista, esperado in zip(listas, itens_por_parte):
@@ -548,10 +556,10 @@ def validar_conjunto_visual(imagens, total_empresas, itens_por_parte):
 
 
 def _tipo_do_nome(nome):
-    for tipo in ("parte1de3", "parte2de3", "parte3de3", "resumo"):
-        if tipo in nome:
-            return tipo
-    return None
+    m = re.search(r"parte\d+de\d+", nome)
+    if m:
+        return m.group()
+    return "resumo" if "resumo" in nome else None
 
 
 def validar_arquivo_png(caminho, exigir_metadados=True):
@@ -568,14 +576,14 @@ def validar_arquivo_png(caminho, exigir_metadados=True):
     erros = []
     if tipo is None:
         erros.append(f"{caminho.name}: nome fora do padrao "
-                     f"(parte1de3/parte2de3/parte3de3/resumo)")
+                     f"(parteNde4/resumo; legado parteNde3)")
     try:
         with Image.open(caminho) as img:
             img.load()
             if img.format != "PNG":
                 erros.append(f"{caminho.name}: formato {img.format}, "
                              f"esperado PNG")
-            erros += _erros_pixels(caminho.name, img, tipo or "parte1de3")
+            erros += _erros_pixels(caminho.name, img, tipo or "parte1de4")
             meta = dict(img.info)
             tamanho = img.size
     except Exception as e:  # arquivo ilegivel tambem barra
@@ -600,23 +608,27 @@ def validar_arquivo_png(caminho, exigir_metadados=True):
 
 
 def validar_pasta_visual(pasta):
-    """Valida as 4 imagens de uma pasta; barra se faltar alguma."""
+    """Valida partes+resumo de uma pasta; barra se faltar alguma.
+
+    Padrão atual: 4 partes. Pasta antiga em 3 partes (pacote já
+    publicado) continua validável como legado.
+    """
     pasta = Path(pasta)
     achados = {}
     for caminho in sorted(pasta.glob("caged-empresas-*.png")):
         tipo = _tipo_do_nome(caminho.name)
         if tipo:
             achados[tipo] = caminho
-    faltam = [t for t in ("parte1de3", "parte2de3", "parte3de3", "resumo")
-              if t not in achados]
+    partes = 4 if any(t.endswith("de4") for t in achados) else 3
+    ordem = [f"parte{i}de{partes}" for i in range(1, partes + 1)] + ["resumo"]
+    faltam = [t for t in ordem if t not in achados]
     if faltam:
         raise ErroVisual(f"pasta {pasta}: faltam imagens {faltam} "
                          f"(achadas: {sorted(achados)})")
-    relatorios = [validar_arquivo_png(achados[t]) for t in
-                  ("parte1de3", "parte2de3", "parte3de3", "resumo")]
+    relatorios = [validar_arquivo_png(achados[t]) for t in ordem]
     totais = {r["metadados"].get("total_empresas") for r in relatorios}
     if len(totais) != 1:
-        raise ErroVisual(f"totais divergem entre as 4 imagens: {totais}")
+        raise ErroVisual(f"totais divergem entre as imagens: {totais}")
     return relatorios
 
 
@@ -662,11 +674,31 @@ def linha_empresa(e):
     return linha
 
 
-def dividir_lista(empresas):
-    """3 partes como nas imagens publicadas: 57 -> 18 / 18 / 21."""
+def dividir_lista(empresas, partes=PARTES_PADRAO):
+    """Divide a lista equilibrando a altura final de cada imagem.
+
+    4 partes (padrão desde 17/12/2026): a parte 1 carrega CAGED+resumo
+    e a última carrega serviços+conclusão, então recebem menos itens;
+    as do meio, com um gráfico só, recebem mais. 67 -> 12/21/21/13.
+    3 partes (legado, como nas imagens até 17/12): 57 -> 18/18/21.
+    """
     n = len(empresas)
-    corte = max(1, math.ceil(n / 3) - 1)
-    return empresas[:corte], empresas[corte:2 * corte], empresas[2 * corte:]
+    if partes == 3:
+        corte = max(1, math.ceil(n / 3) - 1)
+        return [empresas[:corte], empresas[corte:2 * corte],
+                empresas[2 * corte:]]
+    if partes != 4:
+        raise ValueError(f"partes deve ser 3 ou 4, veio {partes}")
+    pesos = (0.18, 0.31, 0.31, 0.20)
+    cortes, acumulado = [], 0
+    for peso in pesos[:-1]:
+        acumulado += max(1, round(n * peso))
+        cortes.append(min(acumulado, n))
+    fatias, inicio = [], 0
+    for corte in cortes + [n]:
+        fatias.append(empresas[inicio:corte])
+        inicio = corte
+    return fatias
 
 
 def ultimas_entradas(dados, empresas):
@@ -694,7 +726,7 @@ def serie(dados, chave):
 
 
 # ---------------------------------------------------------------- imagens
-def gerar(dados, pasta_saida, data_iso):
+def gerar(dados, pasta_saida, data_iso, partes=PARTES_PADRAO):
     _reset_registro_visual()
     erros_param = validar_parametros_padrao()
     if erros_param:
@@ -805,7 +837,8 @@ def gerar(dados, pasta_saida, data_iso):
                          f"Fechamentos e cortes são notícias ruins.",
                          23, False, CINZA, 6))
 
-    parte_a, parte_b, parte_c = dividir_lista(empresas)
+    fatias = dividir_lista(empresas, partes)
+    parte_a, parte_b = fatias[0], fatias[1]
 
     def faixa(parte):
         return f"({parte[0].get('n')} a {parte[-1].get('n')})" if parte else ""
@@ -815,9 +848,9 @@ def gerar(dados, pasta_saida, data_iso):
         f"{num_sinal(saldo) if saldo is not None else '—'} vagas, enquanto a "
         f"lista de notícias ruins já soma {total} empresas e "
         f"~{num(vagas) if vagas is not None else '—'} vagas afetadas. "
-        f"A lista completa continua nas partes 2 e 3 — nenhuma empresa de fora.")
+        f"A lista completa continua nas partes 2 a {partes} — nenhuma empresa de fora.")
     img1 = montar(
-        "EMPREGO NO BRASIL — PARTE 1 DE 3",
+        f"EMPREGO NO BRASIL — PARTE 1 DE {partes}",
         f"Novo CAGED {mes_caged}  •  Empresas fechando  •  {data_txt}",
         [bloco_duas_colunas(col_caged, col_empresas),
          bloco_lista(f"TODAS AS EMPRESAS — PARTE 1 {faixa(parte_a)}",
@@ -853,15 +886,18 @@ def gerar(dados, pasta_saida, data_iso):
         blocos2.append(bloco_grafico(
             "TAXA DE ROTATIVIDADE (método DIEESE — Novo CAGED)", linhas,
             notas, (255, 243, 205), (230, 190, 80), (120, 80, 0)))
-    img2 = montar("EMPREGO NO BRASIL — PARTE 2 DE 3",
+    img2 = montar(f"EMPREGO NO BRASIL — PARTE 2 DE {partes}",
                   f"Empresas {faixa(parte_b)}  •  Rotatividade  •  {data_txt}",
                   blocos2)
 
-    # ---------- parte 3: lista + rua + serviços + conclusão ----------
-    blocos3 = [bloco_lista(f"TODAS AS EMPRESAS — PARTE 3 {faixa(parte_c)}",
-                           [linha_empresa(e) for e in parte_c])]
-    rua = serie(dados, "moradores_de_rua")
-    if rua:
+    # ---------- partes finais: rua / serviços / conclusão ----------
+    # Em 4 partes: parte 3 = lista + situação de rua;
+    #              parte 4 = fim da lista + serviços + conclusão.
+    # Em 3 partes (legado): parte 3 junta rua + serviços + conclusão.
+    def bloco_rua():
+        rua = serie(dados, "moradores_de_rua")
+        if not rua:
+            return None, rua
         teto = max(v for _, v in rua) * 1.1
         linhas = [(r, v / teto, num(v), AZUL_BARRA) for r, v in rua]
         (ano0, v0), (ano1, v1) = rua[0], rua[-1]
@@ -872,12 +908,14 @@ def gerar(dados, pasta_saida, data_iso):
                  ("CadÚnico é um registro, não um censo. Parte do aumento é "
                   "o fortalecimento do cadastro e da busca ativa "
                   "(OBPopRua/UFMG).", 24, False, CINZA)]
-        blocos3.append(bloco_grafico(
+        return bloco_grafico(
             "PESSOAS EM SITUAÇÃO DE RUA (CadÚnico — OBPopRua/UFMG)", linhas,
-            notas, (235, 240, 250), (120, 150, 200), AZUL_ESCURO))
+            notas, (235, 240, 250), (120, 150, 200), AZUL_ESCURO), rua
 
-    servicos = serie(dados, "volume_servicos_pct")
-    if servicos:
+    def bloco_servicos():
+        servicos = serie(dados, "volume_servicos_pct")
+        if not servicos:
+            return None
         teto = max(abs(v) for _, v in servicos) * 1.1 or 1
         linhas = []
         for rotulo, valor in servicos:
@@ -893,12 +931,14 @@ def gerar(dados, pasta_saida, data_iso):
                  (f"Serviços é o maior setor da economia e o que segura o "
                   f"CAGED — e agora {leitura}. Fonte: IBGE/PMS.",
                   24, False, (90, 80, 50))]
-        blocos3.append(bloco_grafico(
+        return bloco_grafico(
             "VOLUME DE SERVIÇOS (PMS/IBGE) — VARIAÇÃO ANUAL", linhas, notas,
-            (255, 243, 230), (220, 140, 60), (120, 60, 0)))
+            (255, 243, 230), (220, 140, 60), (120, 60, 0))
 
-    conclusao3 = dados.get("texto_o_que_mostra")
-    if not conclusao3:
+    graf_rua, rua = bloco_rua()
+    graf_servicos = bloco_servicos()
+    conclusao_final = dados.get("texto_o_que_mostra")
+    if not conclusao_final:
         frases = [f"São {total} empresas fechando ou cortando vagas "
                   f"(~{num(vagas) if vagas is not None else '—'} vagas "
                   f"afetadas) — notícias ruins, não novidades."]
@@ -911,17 +951,46 @@ def gerar(dados, pasta_saida, data_iso):
             frases.append(f"Focus {data_br(focus.get('data', data_iso))[:5]}: "
                           f"IPCA 2026 a {pct(focus['ipca_2026_pct'], 2)}; "
                           f"PIB 2027 a {pct(focus['pib_2027_pct'], 2)}.")
-        conclusao3 = " ".join(frases)
-    blocos3.append(bloco_caixa(
+        conclusao_final = " ".join(frases)
+    bloco_conclusao = bloco_caixa(
         [("O QUE ISSO MOSTRA", 32, True, AZUL_ESCURO, 0),
-         (str(conclusao3), 29, False, PRETO, 8),
+         (str(conclusao_final), 29, False, PRETO, 8),
          (f"~{num(vagas) if vagas is not None else '—'} são os casos "
           f"encontrados, não o total do Brasil. CAGED é o dado oficial "
           f"nacional.", 25, True, AZUL_ESCURO, 10)],
-        preenchimento=(220, 235, 250)))
-    img3 = montar("EMPREGO NO BRASIL — PARTE 3 DE 3",
-                  f"Empresas {faixa(parte_c)}  •  Situação de rua  •  "
-                  f"Serviços  •  {data_txt}", blocos3)
+        preenchimento=(220, 235, 250))
+
+    imagens_partes = [img1, img2]
+    if partes == 4:
+        blocos3 = [bloco_lista(f"TODAS AS EMPRESAS — PARTE 3 {faixa(fatias[2])}",
+                               [linha_empresa(e) for e in fatias[2]])]
+        if graf_rua:
+            blocos3.append(graf_rua)
+        imagens_partes.append(montar(
+            "EMPREGO NO BRASIL — PARTE 3 DE 4",
+            f"Empresas {faixa(fatias[2])}  •  Situação de rua  •  {data_txt}",
+            blocos3))
+        blocos4 = [bloco_lista(f"TODAS AS EMPRESAS — PARTE 4 {faixa(fatias[3])}",
+                               [linha_empresa(e) for e in fatias[3]])]
+        if graf_servicos:
+            blocos4.append(graf_servicos)
+        blocos4.append(bloco_conclusao)
+        imagens_partes.append(montar(
+            "EMPREGO NO BRASIL — PARTE 4 DE 4",
+            f"Empresas {faixa(fatias[3])}  •  Serviços  •  {data_txt}",
+            blocos4))
+    else:
+        blocos3 = [bloco_lista(f"TODAS AS EMPRESAS — PARTE 3 {faixa(fatias[2])}",
+                               [linha_empresa(e) for e in fatias[2]])]
+        if graf_rua:
+            blocos3.append(graf_rua)
+        if graf_servicos:
+            blocos3.append(graf_servicos)
+        blocos3.append(bloco_conclusao)
+        imagens_partes.append(montar(
+            "EMPREGO NO BRASIL — PARTE 3 DE 3",
+            f"Empresas {faixa(fatias[2])}  •  Situação de rua  •  "
+            f"Serviços  •  {data_txt}", blocos3))
 
     # ---------- resumo (Story) ----------
     caixa_caged = [(f"NOVO CAGED — {mes_caged.upper()}", 34, True,
@@ -1016,15 +1085,13 @@ def gerar(dados, pasta_saida, data_iso):
         MARGEM, LARG_CAIXA, LARG_TEXTO = margem_antiga
 
     arquivos = {
-        "parte1de3": (f"caged-empresas-parte1de3-{data_iso}.png", img1),
-        "parte2de3": (f"caged-empresas-parte2de3-{data_iso}.png", img2),
-        "parte3de3": (f"caged-empresas-parte3de3-{data_iso}.png", img3),
-        "resumo": (f"caged-empresas-resumo-{data_iso}.png", resumo),
-    }
+        f"parte{i}de{partes}": (f"caged-empresas-parte{i}de{partes}-{data_iso}.png",
+                                imagens_partes[i - 1])
+        for i in range(1, partes + 1)}
+    arquivos["resumo"] = (f"caged-empresas-resumo-{data_iso}.png", resumo)
     # TESTE VISUAL: barra ANTES de salvar se algo sair do padrao.
     relatorio = validar_conjunto_visual(
-        arquivos, len(empresas),
-        [len(parte_a), len(parte_b), len(parte_c)])
+        arquivos, len(empresas), [len(f) for f in fatias], partes)
     print(f"validacao visual aprovada: lista "
           f"{relatorio['tam_lista_px']}px, {relatorio['itens_lista']} "
           f"itens, {relatorio['textos_conferidos']} textos sem overflow, "
@@ -1036,6 +1103,7 @@ def gerar(dados, pasta_saida, data_iso):
         meta = PngInfo()
         for chave, valor in (
                 ("projeto", "Emprego no Brasil"), ("tipo", tipo),
+                ("partes", str(partes)),
                 ("data", str(data_iso)),
                 ("total_empresas", str(len(empresas))),
                 ("tam_lista_px", str(PADRAO_VISUAL["tam_lista_px"])),
@@ -1048,8 +1116,8 @@ def gerar(dados, pasta_saida, data_iso):
         caminhos.append(caminho)
         print(f"gerada: {caminho}  ({imagem.size[0]}x{imagem.size[1]})")
     print(f"OK: {total} empresas, ~{num(vagas) if vagas is not None else '?'} "
-          f"vagas, lista {faixa(parte_a)} / {faixa(parte_b)} / "
-          f"{faixa(parte_c)} — nenhuma empresa de fora.")
+          f"vagas, lista em {partes} partes "
+          f"{' / '.join(faixa(f) for f in fatias)} — nenhuma empresa de fora.")
     return caminhos
 
 
@@ -1069,7 +1137,7 @@ def dados_padrao():
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Gera as 3 partes + resumo do Emprego no Brasil "
+        description="Gera as 4 partes + resumo do Emprego no Brasil "
                     "a partir do dados.json.")
     parser.add_argument("--dados", default=None,
                         help="caminho do dados.json (padrão: procura ao "
@@ -1080,6 +1148,10 @@ def main():
                         help="so valida imagem(ns) ja gerada(s) contra o "
                              "padrao visual e sai (0=ok, 1=fora do padrao); "
                              "nao gera nada")
+    parser.add_argument("--partes", type=int, choices=(3, 4),
+                        default=PARTES_PADRAO,
+                        help="número de partes da junção (padrão: 4, "
+                             "regra de 17/12/2026; 3 = formato antigo)")
     parser.add_argument("--data", default=None,
                         help="data AAAA-MM-DD para o nome dos arquivos e o "
                              "cabeçalho (padrão: atualizado_em do dados.json)")
@@ -1111,7 +1183,7 @@ def main():
     pasta_saida = args.saida or str(Path.cwd() / "saida")
     print(f"dados: {caminho_dados}  (atualizado_em={dados.get('atualizado_em')})")
     try:
-        gerar(dados, pasta_saida, data_iso)
+        gerar(dados, pasta_saida, data_iso, args.partes)
     except ErroVisual as e:
         print(str(e), file=sys.stderr)
         sys.exit(1)

@@ -62,6 +62,10 @@ QUERIES = [
     # 16/12/2026: Hospital Pró-Matre Juazeiro/BA em monitoramento (salário atrasado 5 meses,
     # demitidos sem número, sem fechamento confirmado; sinal do radar trabalhista, pedido do Matheus)
     '"Pró-Matre" Juazeiro demissões OR fechamento OR salário OR hospital',
+    # 17/12/2026: Grupo GT (Caeté/MG) em monitoramento aprovado pelo
+    # Matheus (plano de RJ homologado 15/12/2026, ~400 funcionários,
+    # sem demissão/fechamento confirmado; fora da lista oficial)
+    '"Grupo GT" OR "GT Bios" OR Sebominas demissões OR fechamento OR falência OR trabalhadores',
 ]
 
 # Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
@@ -79,7 +83,11 @@ ESTAB_QUERIES = [
 # Empresas em monitoramento (fora das 60): novidade confirmada aqui DEVE acordar.
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras",
-              "pro-matre", "pró-matre"]
+              "pro-matre", "pró-matre", "grupo gt", "gt bios", "sebominas",
+              # 16/12/2026: Ditália (Monte Belo do Sul/RS) sinalizada pelo
+              # vigia-regionais, fora das 61, aguardando decisão do Matheus;
+              # se entrar na lista, o check de conhecido roda antes e vence.
+              "ditalia"]
 
 # Termo forte de fechamento/demissão na manchete (sem acento, minúsculo).
 # Sozinho não basta: precisa de CONTEXT junto e nenhum EXCLUDE.
@@ -139,6 +147,18 @@ EXCLUDE_CONTEXTO = [
     ("deixou a recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
     ("encerra recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
     ("fim da recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+]
+
+
+# Título genérico sem nome da empresa (checados 16/12/2026): o dedupe por
+# nome não pega e republicação vira "novo". Padrão específico -> classe certa.
+TITULO_GENERICO = [
+    ("empresa de moda e vestuario fecha fabrica e transfere producao",
+     "conhecido",
+     "título genérico da Lunelli (Luiz Alves/SC), já nº 28 da lista"),
+    ("imbroglio na venda da fabrica leiloada apos ter ido a falencia",
+     "monitoramento",
+     "título genérico da Ditália (Monte Belo do Sul/RS), aguardando decisão"),
 ]
 
 
@@ -283,12 +303,15 @@ def classify(item, known, known_estab=()):
         return "ruido", "sem contexto de empresa/emprego"
     if any(x in head for x in FOREIGN) and "no brasil" not in head and not any(x in head for x in SAINDO_DO_BRASIL):
         return "estrangeiro", "fechamento fora do Brasil"
-    for name in MONITORING:
-        if name in head:
-            return "monitoramento", f"empresa em monitoramento: {name}"
+    for padrao, classe, motivo in TITULO_GENERICO:
+        if padrao in head:
+            return classe, motivo
     for name in known:
         if re.search(r"\b" + re.escape(name) + r"\b", head):
             return "conhecido", f"já está na lista: {name}"
+    for name in MONITORING:
+        if name in head:
+            return "monitoramento", f"empresa em monitoramento: {name}"
     return "novo", "palavra-chave forte + contexto, empresa fora da lista"
 
 

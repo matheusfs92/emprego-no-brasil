@@ -31,7 +31,11 @@ Baseline do já conhecido em 16/12/2026 (NÃO acorda repetido):
     (sinal de risco novo dela acorda normalmente);
   - Grupo Dolly: recuperação judicial antiga já conhecida;
   - TV Cultura: "demissão em massa" sem número/fonte já vista
-    (com número de demitidos ou fechamento, acorda).
+    (com número de demitidos ou fechamento, acorda);
+  - Grupo GT (Caeté/MG): plano de recuperação judicial homologado em
+    15/12/2026, ~400 funcionários, sem demissão/fechamento confirmado
+    (monitoramento aprovado pelo Matheus em 17/12/2026; falência,
+    demissão em massa, fechamento, atraso de salário ou leilão acordam).
 
 Uso:
   vigia_risco.py --test         # varre ao vivo e mostra classificação, sem gravar
@@ -98,6 +102,10 @@ QUERIES = [
      'ações despencam OR "ação despenca" empresa demissões OR dívida OR "recuperação judicial" Brasil'),
     ("geral-falencia",
      '"falência decretada" OR "decreta falência" empresa OR fábrica OR indústria OR rede Brasil'),
+    # 17/12/2026: Grupo GT em monitoramento (plano de RJ homologado
+    # 15/12/2026 em Caeté/MG, ~400 funcionários; aprovado pelo Matheus)
+    ("monitorada-grupo-gt",
+     '"Grupo GT" OR "GT Bios" OR Sebominas dívida OR "recuperação judicial" OR "salário atrasado" OR leilão OR falência OR demissões OR fechamento'),
 ]
 
 # Empresas nomeadas: (nome exibido, termos normalizados na manchete)
@@ -110,6 +118,7 @@ MONITORADAS = [
     ("AgroGalaxy", ["agrogalaxy", "agro galaxy"]),
     ("Grupo Dolly", ["grupo dolly", "dolly"]),
     ("TV Cultura", ["tv cultura", "cultura tambem corta", "cultura corta funcionarios"]),
+    ("Grupo GT (Caeté/MG)", ["grupo gt", "gt bios", "sebominas"]),
     ("Medabil (já na lista oficial)", ["medabil"]),
 ]
 
@@ -226,6 +235,12 @@ def _baseline(head, empresa, tipos):
         if "demissao em massa" not in head and "fechamento" not in head \
                 and "atraso_salario" not in tipos:
             return "Grupo Dolly: RJ/falência/dívida já conhecidas, monitoramento"
+    if empresa and empresa.startswith("Grupo GT"):
+        # Plano de RJ homologado em 15/12/2026 já conhecido; piora
+        # (falência/demissão em massa/fechamento/atraso/leilão) acorda.
+        if not forte_novo and "atraso_salario" not in tipos \
+                and "leilao_planta" not in tipos:
+            return "Grupo GT: plano de RJ homologado em 15/12/2026 já conhecido, monitoramento"
     if empresa == "TV Cultura":
         tem_numero = bool(re.search(r"\d+\s*(demitid|funcionari|trabalhador|empregad)", head))
         if not tem_numero and "fechamento" not in head and "falencia" not in head:
@@ -242,6 +257,13 @@ KNOWN_PATTERNS = [
     (r"falencia.*(rejeitada|negada)", "falência rejeitada/negada não é piora nova"),
     (r"(estruturas metalicas|construcao metalica|gigante da construcao).*(leilao|divida|fecha|demite|encerra)",
      "Medabil (estruturas metálicas, leilão/dívida/fechamento) já na lista oficial"),
+    # 17/12/2026: título genérico sem nome acordou de novo — é a Maré Mansa
+    # (Currais Novos/RN, falência 26/11/2026, já na lista oficial desde
+    # 13/12), republicada pela PGFN em 15/12 e pelo Portal Contábeis em 16/12.
+    (r"(rede varejista|varejista de moveis).*(rn|rio grande do norte|currais novos)",
+     "Maré Mansa (Currais Novos/RN, falência 26/11/2026) já na lista oficial"),
+    (r"(rn|rio grande do norte|currais novos).*(rede varejista|varejista de moveis)",
+     "Maré Mansa (Currais Novos/RN, falência 26/11/2026) já na lista oficial"),
 ]
 
 DADOS = os.environ.get("VIGIA_RISCO_DADOS") or os.path.join(
@@ -459,6 +481,13 @@ CASOS_OFFLINE = [
     ("Funcionários da APAE denunciam salários atrasados e incerteza sobre o 13º - Portal", "ruido"),
     ("Primeiro leilão de baterias do Brasil impulsiona a indústria com investimentos - gov.br", "ruido"),
     ("Empresa gaúcha de estruturas metálicas encerra unidade após leilão e enfrenta dívida de R$ 830 milhões - Agência GBC", "conhecido"),
+    # 17/12/2026: Maré Mansa já listada (título genérico); Grupo GT entrou
+    # em monitoramento aprovado pelo Matheus: homologação é baseline,
+    # piora (demissão/fechamento/atraso) acorda.
+    ("Justiça decreta falência de rede varejista no RN - Portal Contábeis", "conhecido"),
+    ("Com mais de 32 anos de história e 400 funcionários, Grupo GT tem plano de recuperação judicial homologado - CompreRural", "conhecido"),
+    ("Grupo GT anuncia demissão em massa de funcionários em Caeté - Portal MG", "sinal"),
+    ("GT Bios atrasa salários de funcionários e trabalhadores protestam - Portal MG", "sinal"),
 ]
 
 

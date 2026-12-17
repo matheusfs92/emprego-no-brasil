@@ -55,7 +55,10 @@ MONITORADAS = ["Vulcabras", "Marcopolo", "Engenharia do Corpo", "Bograntex",
                "Grupo GT",
                # 17/12/2026: Qintess (São Paulo/SP), monitoramento aprovado
                # pelo Matheus; fora da lista oficial
-               "Qintess"]
+               "Qintess",
+               # 17/12/2026: JP Serviços Integrados (RJ), monitoramento
+               # aprovado pelo Matheus; fora da lista oficial
+               "JP Serviços Integrados"]
 
 TERMOS_BUSCA = ('(reabertura OR recontratação OR "volta a contratar" OR '
                 'investimento OR expansão OR "retoma produção" OR '

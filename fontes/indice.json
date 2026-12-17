@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-16T11:10:10-03:00",
- "total": 99,
+ "atualizado_em": "2026-12-17T10:03:51-03:00",
+ "total": 103,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -31,6 +31,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Aclara Resources (Projeto Carina)",
+   "cidade_uf": "Nova Roma/GO",
+   "tipo": "empresa",
+   "url_original": "https://cristalinatv.com.br/noticia/perto-da-chapada-dos-veadeiros-e-previsao-de-2-mil-postos-de-trabalho-veja-projeto-de-mineradora-que-preve-investir-r-417-bilhoes-em-terras-raras",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T07:45:20-03:00",
+   "status": "parcial",
+   "titulo": "Perto da Chapada dos Veadeiros e previsão de 2 mil postos de trabalho: veja projeto de mineradora que prevê investir R$ 4,17 bilhões em terras raras",
+   "copia": "copias/aclara-resources-projeto-carina-796e7f67.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://cristalinatv.com.br/noticia/perto-da-chapada-dos-veadeiros-e-previsao-de-2-mil-postos-de-trabalho-veja-projeto-de-mineradora-que-preve-investir-r-417-bilhoes-em-terras-raras"
   },
   {
    "empresa": "Adama",
@@ -434,6 +448,19 @@
    "url_final": "https://aloalobahia.com/noticias/2026/12/15/justica-decreta-falencia-de-clinicas-do-grupo-cot-em-salvador-apos-crise-financeira/"
   },
   {
+   "empresa": "Grupo GT",
+   "cidade_uf": "Caeté/MG",
+   "tipo": "empresa",
+   "url_original": "https://www.comprerural.com/com-mais-de-32-anos-de-historia-e-400-funcionarios-grupo-gt-tem-plano-de-recuperacao-judicial-homologado/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:03:48-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
    "empresa": "Grupo Mateus",
    "cidade_uf": "Norte/Nordeste",
    "tipo": "empresa",
@@ -608,6 +635,33 @@
    "http": 200,
    "detalhe": "1610 caracteres de texto extraídos.",
    "url_final": "https://exclusivo.com.br/negocios/fabricante-de-calcados-demite-80-funcionarios/"
+  },
+  {
+   "empresa": "Jacaúna (Indústria-Escola)",
+   "cidade_uf": "Macapá/Santana/AP",
+   "tipo": "empresa",
+   "url_original": "https://www.agenciaamapa.com.br/noticia/38813/com-articulacao-do-governador-clecio-luis-amapa-fortalece-ambiente-de-negocios-e-amplia-industrializacao-com-fabrica-da-jacauna",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T07:45:18-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Jacaúna (Indústria-Escola)",
+   "cidade_uf": "Macapá/Santana/AP",
+   "tipo": "empresa",
+   "url_original": "http://ncnews.com.br/2026/12/16/fabrica-jacauna-amapa-130-empregos-macapa/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T07:45:27-03:00",
+   "status": "arquivada",
+   "titulo": "Fábrica Jacaúna no Amapá prevê 130 empregos diretos",
+   "copia": "copias/jacauna-industria-escola-13053862.md",
+   "http": 200,
+   "detalhe": "1620 caracteres de texto extraídos.",
+   "url_final": "https://ncnews.com.br/2026/12/16/fabrica-jacauna-amapa-130-empregos-macapa/"
   },
   {
    "empresa": "JMN Mineração",
@@ -1342,10 +1396,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 39,
+  "arquivada": 40,
   "sem_url_registrada": 40,
-  "bloqueada": 8,
-  "erro": 3,
-  "parcial": 9
+  "parcial": 10,
+  "bloqueada": 10,
+  "erro": 3
  }
 }

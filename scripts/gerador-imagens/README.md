@@ -2,12 +2,13 @@
 
 Gera automaticamente, direto do `dados.json`, as imagens do projeto:
 
-- `caged-empresas-parte1de3-AAAA-MM-DD.png` — Novo CAGED + resumo das empresas + início da lista numerada
-- `caged-empresas-parte2de3-AAAA-MM-DD.png` — lista continua + caixa de rotatividade
-- `caged-empresas-parte3de3-AAAA-MM-DD.png` — fim da lista + pessoas em situação de rua + volume de serviços + "o que isso mostra"
+- `caged-empresas-parte1de4-AAAA-MM-DD.png` — Novo CAGED + resumo das empresas + início da lista numerada
+- `caged-empresas-parte2de4-AAAA-MM-DD.png` — lista continua + caixa de rotatividade
+- `caged-empresas-parte3de4-AAAA-MM-DD.png` — lista continua + pessoas em situação de rua
+- `caged-empresas-parte4de4-AAAA-MM-DD.png` — fim da lista + volume de serviços + "o que isso mostra"
 - `caged-empresas-resumo-AAAA-MM-DD.png` — resumo menor e limpo, para o Story
 
-A junção é **sempre em 3 partes, com letra maior** (lista em ~30px), como definido pelo Matheus. A lista sai completa e numerada do `dados.json` — nenhuma empresa fica de fora, e o programa avisa no terminal se `total_empresas`, a numeração ou `empresas_por_estado` não baterem com a lista. Ele **não altera** o `dados.json` nem os totais, e **não publica** nada: só gera os PNGs na pasta que você indicar.
+A junção é **em 4 partes por padrão, com letra maior** (lista sempre 30px): regra do Matheus de 17/12/2026, porque em 3 partes a imagem estava ficando muito longa (parte 3 das 67 tinha 3.426px de altura; em 4 partes a maior fica em 2.326px). `--partes 3` reproduz o formato antigo só para pacote já publicado. A lista sai completa e numerada do `dados.json` — nenhuma empresa fica de fora, e o programa avisa no terminal se `total_empresas`, a numeração ou `empresas_por_estado` não baterem com a lista. Ele **não altera** o `dados.json` nem os totais, e **não publica** nada: só gera os PNGs na pasta que você indicar.
 
 ## Formato padrão (aprovado em 16/12/2026)
 
@@ -20,7 +21,7 @@ Estes são os parâmetros exatos das imagens aprovadas. Para mudar o visual na m
 - **Títulos de caixa de gráfico:** 30px negrito; se forem longos, quebram de linha (também nunca encolhem).
 - **Outros tamanhos:** saldo do CAGED 38px negrito, total de empresas 36px negrito, vagas 32px negrito, textos das colunas 27px, conclusão 29px, notas de gráfico 28px negrito e 24px, rótulos e valores das barras 28px negrito (barras com 60px de altura por linha). Resumo: título 58px negrito, saldo 44px, empresas 48px, vagas 44px, últimas entradas 30px negrito.
 - **Cores:** azul-escuro `(10, 30, 70)` (cabeçalho e títulos), fundo `(240, 243, 248)`, caixas brancas, texto `(30, 30, 30)`, cinza `(90, 90, 90)`, vermelho `(200, 0, 0)`, verde `(0, 120, 60)`, barra azul `(10, 90, 180)`, laranja `(220, 120, 20)`. Caixas coloridas: conclusão azul-clara `(220, 235, 250)`, rotatividade amarela `(255, 243, 205)`, situação de rua `(235, 240, 250)`, serviços `(255, 243, 230)`, últimas entradas do resumo rosa `(255, 235, 235)`.
-- **Divisão da lista:** sempre 3 partes (ex.: 61 empresas = 1–20, 21–40, 41–61).
+- **Divisão da lista:** 4 partes equilibrando a altura (parte 1 com CAGED+resumo e parte 4 com serviços+conclusão recebem menos itens; ex.: 67 empresas = 1–12, 13–33, 34–54, 55–67).
 
 ## Como rodar
 
@@ -77,7 +78,7 @@ Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheus
 
 ## Estrutura dividida do site (15/12/2026)
 
-O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **as imagens vão para a página principal (index.html) e para os posts; nenhuma página temática usa as imagens em 3 partes**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.
+O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **as imagens vão para a página principal (index.html) e para os posts; nenhuma página temática usa as imagens em 4 partes**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.
 
 ## Teste visual automático (16/12/2026)
 

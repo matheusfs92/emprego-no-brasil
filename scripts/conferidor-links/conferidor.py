@@ -29,11 +29,23 @@ agente corrigir (trocar link/thumbnail/cache-bust, verificar ao vivo)
 e avisar o Matheus. Atualizado ou inconclusivo (falha de rede/RSS):
 silêncio.
 
+Também confere a ATUALIZAÇÃO do site de emprego (17/12/2026, bug que o
+Matheus pegou: imagem e vídeo das 61 com texto/dados já nas 62, e o
+conferidor não avisou porque só testava se o link respondia): baixa ao
+vivo as imagens 3 partes + resumo e compara hash/tamanho com o pacote
+atual; confere a identidade do vídeo (link, capa, texto e data têm que
+bater com o vídeo mais novo; nota "pendente" é erro); e barra texto
+velho de total/vagas/data nas seções principais quando o dados.json já
+mudou. Divergência = status "erro", wake=true e, com --so-atualizacao,
+código de saída 1: NÃO dizer "atualizado" enquanto isso não passar.
+
 Saída: uma linha JSON no stdout (para o hook) ou resumo com --humano.
 Estado e log em arquivo (--state/--log; padrão: ao lado do script).
 Com --dry-run não grava estado (não consome a detecção).
 """
 import argparse
+import glob
+import hashlib
 import json
 import os
 import re
@@ -222,6 +234,268 @@ def conferir_video_site(timeout):
             "verificar ao vivo e avisar o Matheus")
     return resultado
 
+# --- Conferência da atualização (17/12/2026) ---------------------------
+# AJUSTE AQUI: onde ficam os pacotes de atualização e como as imagens do
+# site se chamam dentro de cada pacote.
+PASTA_PACOTES = os.path.expanduser("~/workspace")
+IMAGENS_SITE = {  # nome no site -> padrão do arquivo no pacote
+    "imagens/parte1de3.png": "caged-empresas-parte1de3-{data}.png",
+    "imagens/parte2de3.png": "caged-empresas-parte2de3-{data}.png",
+    "imagens/parte3de3.png": "caged-empresas-parte3de3-{data}.png",
+    "imagens/resumo.png": "caged-empresas-resumo-{data}.png",
+}
+CAPA_VIDEO_SITE = "imagens/video-thumb.jpg"
+CAPA_VIDEO_PACOTE = "thumbnail-youtube-{data}.jpg"
+
+
+def _md5(b):
+    return hashlib.md5(b).hexdigest()
+
+
+def baixar_bytes(url, timeout):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(20_000_000)
+
+
+def achar_pacote(data_iso, pacote=None):
+    """Pasta do pacote da atualização daquela data (ou a indicada)."""
+    if pacote:
+        return pacote if os.path.isdir(pacote) else None
+    achados = sorted(glob.glob(os.path.join(
+        PASTA_PACOTES, f"atualizacao-*-{data_iso}")))
+    return achados[-1] if achados else None
+
+
+def _secoes_principais(html):
+    """HTML sem Notícias/Histórico: lá total antigo é registro, não erro."""
+    partes = re.split(r"(?=<h2[ >])", html)
+    fora = ("notícias relevantes", "noticias relevantes",
+            "histórico de atualizações", "historico de atualizacoes")
+    return "".join(p for p in partes
+                   if not any(f in p[:300].lower() for f in fora))
+
+
+def conferir_atualizacao(html, dados, baixar, pacote=None,
+                         video_esperado=None, base=SITE_VIDEO):
+    """Núcleo puro (testável offline).
+
+    html: página principal ao vivo. dados: dados.json ao vivo (dict).
+    baixar(url_relativa_ou_absoluta) -> bytes (levanta em erro).
+    video_esperado: dict {id, titulo} do vídeo mais novo registrado.
+    Retorna {status: ok|erro|inconclusivo, erros: [...], detalhes: {...}}.
+    """
+    erros, detalhes = [], {}
+    total = dados.get("total_empresas")
+    vagas = dados.get("vagas_afetadas_aprox")
+    data_iso = str(dados.get("atualizado_em") or "")[:10]
+    try:
+        ano, mes, dia = data_iso.split("-")
+        data_br = f"{dia}/{mes}/{ano}"
+    except Exception:
+        return {"status": "inconclusivo", "erros": [],
+                "detalhes": {"motivo": "dados.json sem atualizado_em válido"}}
+    detalhes.update(total_empresas=total, vagas_afetadas_aprox=vagas,
+                    atualizado_em=data_iso)
+    texto = re.sub(r"<[^>]+>", " ", _secoes_principais(html))
+    texto = re.sub(r"\s+", " ", texto)
+
+    # 1) Texto velho de total/vagas/data nas seções principais.
+    for m in re.finditer(r"(\d+) empresas fechando ou cortando", texto):
+        if total is not None and int(m.group(1)) != int(total):
+            erros.append(f"texto velho: '{m.group(0)}' mas dados.json "
+                         f"diz {total} empresas")
+    if vagas:
+        vagas_br = f"{int(vagas):,}".replace(",", ".")
+        for m in re.finditer(r"~?([\d.]+) vagas afetadas", texto):
+            if m.group(1) != vagas_br:
+                erros.append(f"texto velho: '{m.group(0)}' mas dados.json "
+                             f"diz ~{vagas_br} vagas afetadas")
+    for m in re.finditer(r"[Aa]tualiza[çc][ãa]o de (\d{2}/\d{2}/\d{4})", texto):
+        if m.group(1) != data_br:
+            erros.append(f"data velha: 'atualização de {m.group(1)}' mas "
+                         f"dados.json é de {data_br}")
+    if total is not None and f"{total} empresas" not in texto:
+        erros.append(f"total atual '{total} empresas' não aparece nas "
+                     "seções principais")
+
+    # 2) Imagens 3 partes + resumo: hash/tamanho ao vivo x pacote atual.
+    pasta = achar_pacote(data_iso, pacote)
+    detalhes["pacote"] = pasta
+    imagens = {}
+    for rel, padrao in IMAGENS_SITE.items():
+        item = {"site": rel}
+        if rel not in html:
+            erros.append(f"imagem {rel} não está referenciada na página")
+        if not pasta:
+            item["status"] = "inconclusivo (pacote não encontrado)"
+            imagens[rel] = item
+            continue
+        local = os.path.join(pasta, padrao.format(data=data_iso))
+        if not os.path.isfile(local):
+            item["status"] = f"inconclusivo (sem {os.path.basename(local)} no pacote)"
+            imagens[rel] = item
+            continue
+        with open(local, "rb") as f:
+            esperado = f.read()
+        try:
+            vivo = baixar(urllib.parse.urljoin(base, rel))
+        except Exception as e:
+            item["status"] = f"inconclusivo (não baixou ao vivo: {e})"
+            imagens[rel] = item
+            continue
+        item.update(tamanho_pacote=len(esperado), tamanho_vivo=len(vivo),
+                    md5_pacote=_md5(esperado), md5_vivo=_md5(vivo))
+        if vivo != esperado:
+            item["status"] = "DIVERGENTE"
+            erros.append(
+                f"imagem velha/divergente ao vivo: {rel} "
+                f"({len(vivo)} bytes, md5 {_md5(vivo)[:8]}) != pacote "
+                f"{os.path.basename(local)} ({len(esperado)} bytes, "
+                f"md5 {_md5(esperado)[:8]})")
+        else:
+            item["status"] = "ok"
+        imagens[rel] = item
+    detalhes["imagens"] = imagens
+
+    # 3) Identidade do vídeo: link, capa, texto, data; "pendente" é erro.
+    ids = sorted(set(RE_VIDEO_YOUTUBE.findall(html)))
+    detalhes["videos_no_site"] = ids
+    if video_esperado and video_esperado.get("id"):
+        esp = video_esperado["id"]
+        detalhes["video_esperado"] = video_esperado
+        if esp not in ids:
+            erros.append(f"vídeo do site não é o mais novo: esperado "
+                         f"{esp}, site tem {ids or 'nenhum'}")
+        velhos = [i for i in ids if i != esp]
+        if velhos:
+            erros.append(f"vídeo antigo ainda linkado no site: {velhos}")
+    m = re.search(r"Vídeo da atualização(.*?)(?=<h2[ >]|$)", html, re.S)
+    secao_video = re.sub(r"\s+", " ",
+                         re.sub(r"<[^>]+>", " ", m.group(1))) if m else ""
+    detalhes["secao_video"] = secao_video[:400]
+    if not m:
+        erros.append("seção 'Vídeo da atualização' não encontrada")
+    else:
+        if re.search(r"pendente|ainda não publicado|ainda nao publicado",
+                     secao_video, re.I):
+            erros.append("nota de vídeo pendente/não publicado na seção "
+                         "do vídeo")
+        if total is not None and f"{total} empresas" not in secao_video:
+            erros.append(f"texto do vídeo não diz '{total} empresas'")
+        if data_br not in secao_video:
+            erros.append(f"texto do vídeo não diz a data atual {data_br}")
+    # Capa do vídeo: hash ao vivo x thumbnail do pacote.
+    if pasta:
+        capa_local = os.path.join(pasta, CAPA_VIDEO_PACOTE.format(data=data_iso))
+        if os.path.isfile(capa_local):
+            with open(capa_local, "rb") as f:
+                esperado = f.read()
+            try:
+                vivo = baixar(urllib.parse.urljoin(base, CAPA_VIDEO_SITE))
+                detalhes["capa_video"] = {
+                    "tamanho_pacote": len(esperado), "tamanho_vivo": len(vivo),
+                    "md5_pacote": _md5(esperado), "md5_vivo": _md5(vivo)}
+                if vivo != esperado:
+                    erros.append("capa do vídeo divergente ao vivo: "
+                                 f"{CAPA_VIDEO_SITE} != "
+                                 f"{os.path.basename(capa_local)}")
+            except Exception as e:
+                detalhes["capa_video"] = f"inconclusivo ({e})"
+    status = "erro" if erros else "ok"
+    return {"status": status, "erros": sorted(set(erros)),
+            "detalhes": detalhes}
+
+
+def conferir_atualizacao_ao_vivo(timeout, pacote=None, video_esperado=None,
+                                 cache_bust=None):
+    """Baixa index + dados.json ao vivo e roda conferir_atualizacao."""
+    sufixo = f"?v={cache_bust}" if cache_bust else ""
+    try:
+        html = baixar_pagina(SITE_VIDEO + sufixo, timeout)
+        dados = json.loads(baixar_bytes(
+            SITE_VIDEO + "dados.json" + sufixo, timeout).decode("utf-8"))
+    except Exception as e:
+        return {"status": "inconclusivo", "erros": [],
+                "detalhes": {"motivo": f"não baixou site/dados: {e}"}}
+    if video_esperado is None:
+        try:
+            video_esperado = ultimo_video_canal(timeout)
+        except Exception:
+            video_esperado = None  # sem RSS, identidade fica parcial
+
+    def baixar(url):
+        return baixar_bytes(url + sufixo, timeout)
+    return conferir_atualizacao(html, dados, baixar, pacote=pacote,
+                                video_esperado=video_esperado)
+
+
+def teste_offline():
+    """Reproduz o bug 61 vs 62 e o site corrigido. Retorna nº de falhas."""
+    import tempfile
+    falhas = []
+    dados = {"total_empresas": 62, "vagas_afetadas_aprox": 18989,
+             "atualizado_em": "2026-12-17"}
+    video = {"id": "lrGKrD3XM4M",
+             "titulo": "62 empresas fechando ou cortando vagas no Brasil "
+                       "— atualização 17/12/2026"}
+    with tempfile.TemporaryDirectory() as pasta:
+        pacote = os.path.join(pasta, "atualizacao-62-2026-12-17")
+        os.makedirs(pacote)
+        arquivos = {}
+        for rel, padrao in IMAGENS_SITE.items():
+            nome = padrao.format(data="2026-12-17")
+            conteudo = f"IMG62-{rel}".encode()
+            arquivos[rel] = conteudo
+            with open(os.path.join(pacote, nome), "wb") as f:
+                f.write(conteudo)
+        capa = b"CAPA62"
+        arquivos[CAPA_VIDEO_SITE] = capa
+        with open(os.path.join(pacote, "thumbnail-youtube-2026-12-17.jpg"),
+                  "wb") as f:
+            f.write(capa)
+
+        def pagina(total, vagas, data, vid, nota=""):
+            imgs = "".join(f'<img src="{r}?v=x">' for r in IMAGENS_SITE)
+            return (f"<h2>Imagens da atualização</h2>{imgs}"
+                    f"<h2>🎬 Vídeo da atualização</h2>"
+                    f'<a href="https://youtu.be/{vid}">'
+                    f'<img src="{CAPA_VIDEO_SITE}?v=x" '
+                    f'alt="{total} empresas"></a>'
+                    f"<p>Vídeo completo da atualização de {data}: "
+                    f"{total} empresas fechando ou cortando vagas no "
+                    f"Brasil, ~{vagas} vagas afetadas. {nota}</p>"
+                    f"<h2>📰 Notícias relevantes</h2>"
+                    f"<p>61 empresas fechando ou cortando no Brasil "
+                    f"(histórico, não é erro)</p>")
+
+        # Caso do bug: imagem parte1 velha (61) + vídeo antigo + pendente.
+        vivo_bug = dict(arquivos)
+        vivo_bug["imagens/parte1de3.png"] = b"IMG61-parte1"
+        vivo_bug[CAPA_VIDEO_SITE] = b"CAPA61"
+        r = conferir_atualizacao(
+            pagina(61, "18.581", "16/12/2026", "WrSvfk4lkV0",
+                   "Vídeo novo das 62 ainda não publicado — pendente."),
+            dados, lambda u: vivo_bug[urllib.parse.urlparse(u).path
+                                      .split("emprego-no-brasil/")[-1]],
+            pacote=pacote, video_esperado=video)
+        print("teste bug 61 vs 62:", r["status"])
+        for e in r["erros"]:
+            print("  ERRO pego:", e)
+        if r["status"] != "erro" or len(r["erros"]) < 5:
+            falhas.append("bug 61 vs 62 não foi barrado")
+        # Site corrigido: tudo 62, hash igual, vídeo novo.
+        r2 = conferir_atualizacao(
+            pagina(62, "18.989", "17/12/2026", "lrGKrD3XM4M"),
+            dados, lambda u: arquivos[urllib.parse.urlparse(u).path
+                                       .split("emprego-no-brasil/")[-1]],
+            pacote=pacote, video_esperado=video)
+        print("teste site corrigido:", r2["status"], r2["erros"])
+        if r2["status"] != "ok":
+            falhas.append("site corrigido não passou")
+    print("teste offline:", "FALHOU " + str(falhas) if falhas else "OK")
+    return len(falhas)
+
 
 def eh_pagina_interna(url, prefixo):
     p = urllib.parse.urlparse(url)
@@ -286,6 +560,16 @@ def main():
                     help="só confere 1x/dia, a partir das 06:00 America/Sao_Paulo; "
                          "nas outras chamadas sai em silêncio (wake=false)")
     ap.add_argument("--humano", action="store_true", help="resumo legível em vez de JSON")
+    ap.add_argument("--so-atualizacao", action="store_true",
+                    help="só confere imagens/vídeo/texto da atualização; "
+                         "sai 1 se divergir (barra dizer 'atualizado')")
+    ap.add_argument("--pacote", help="pasta do pacote atual (padrão: "
+                    "~/workspace/atualizacao-*-<data do dados.json>)")
+    ap.add_argument("--video-esperado", help="ID do vídeo mais novo "
+                    "(padrão: último do canal pelo RSS)")
+    ap.add_argument("--cache-bust", help="sufixo ?v=... para furar cache")
+    ap.add_argument("--test-offline", action="store_true",
+                    help="testa o bug 61 vs 62 sem rede e sai")
     ap.add_argument("--timeout", type=float, default=8.0)
     ap.add_argument("--pausa", type=float, default=0.1,
                     help="intervalo mínimo (s) entre o início de cada pedido")
@@ -294,6 +578,23 @@ def main():
     ap.add_argument("--state", default=os.path.join(aqui, "estado.json"))
     ap.add_argument("--log", default=os.path.join(aqui, "log.jsonl"))
     args = ap.parse_args()
+    if args.test_offline:
+        return 1 if teste_offline() else 0
+    if args.so_atualizacao:
+        esperado = ({"id": args.video_esperado, "titulo": ""}
+                    if args.video_esperado else None)
+        r = conferir_atualizacao_ao_vivo(args.timeout, pacote=args.pacote,
+                                         video_esperado=esperado,
+                                         cache_bust=args.cache_bust)
+        if args.humano:
+            print(f"Atualização do site: {r['status']}")
+            for e in r["erros"]:
+                print(f"  ERRO: {e}")
+            if r["status"] == "ok":
+                print("  imagens, vídeo e texto batem com o pacote/dados.")
+        else:
+            print(json.dumps(r, ensure_ascii=False))
+        return 1 if r["status"] == "erro" else 0
 
     # Trava diária: o hook chama de hora em hora (barato, sem agente),
     # mas a conferência de verdade roda só 1x/dia, depois das 06:00.
@@ -410,6 +711,26 @@ def main():
                           if video_site["status"] == "inconclusivo"
                           else assinatura_video)
 
+    # Atualização (imagens/vídeo/texto x pacote/dados): divergência
+    # acorda uma vez por combinação de erros, sem repetir o aviso.
+    atualizacao = conferir_atualizacao_ao_vivo(
+        args.timeout, pacote=args.pacote,
+        video_esperado=({"id": args.video_esperado, "titulo": ""}
+                        if args.video_esperado else
+                        video_site.get("ultimo_do_canal")),
+        cache_bust=args.cache_bust)
+    assinatura_atualizacao = ("|".join(atualizacao["erros"])
+                              if atualizacao["status"] == "erro" else None)
+    atualizacao_nova = (assinatura_atualizacao is not None
+                        and assinatura_atualizacao
+                        != estado_anterior.get("atualizacao_erro"))
+    if atualizacao_nova and not rede_fora:
+        wake = True
+    assinatura_atualizacao_guardar = (
+        estado_anterior.get("atualizacao_erro")
+        if atualizacao["status"] == "inconclusivo"
+        else assinatura_atualizacao)
+
     resultado = {
         "quando": inicio,
         "dry_run": args.dry_run,
@@ -429,6 +750,8 @@ def main():
         "total_inconclusivos": len(inconclusivos),
         "video_site": video_site,
         "video_desatualizado_novo": video_novo,
+        "atualizacao_site": atualizacao,
+        "atualizacao_erro_novo": atualizacao_nova,
     }
 
     if not args.dry_run:
@@ -438,7 +761,9 @@ def main():
             with open(tmp, "w", encoding="utf-8") as f:
                 json.dump({"atualizado_em": inicio,
                            "quebrados_internos": atuais,
-                           "video_desatualizado": assinatura_guardar}, f,
+                           "video_desatualizado": assinatura_guardar,
+                           "atualizacao_erro":
+                               assinatura_atualizacao_guardar}, f,
                           ensure_ascii=False, indent=1)
             os.replace(tmp, args.state)
         except Exception as e:
@@ -472,6 +797,9 @@ def main():
               f"\"{ultimo.get('titulo', '')}\")")
         if video_site.get("detalhe"):
             print(f"    {video_site['detalhe']}")
+        print(f"  atualização do site: {atualizacao['status']}")
+        for e in atualizacao["erros"]:
+            print(f"    ERRO: {e}")
         for rotulo, lista in (("QUEBRADO INTERNO", quebrados_internos),
                               ("quebrado externo (só relatório)", quebrados_externos),
                               ("erro de rede", erros_rede),

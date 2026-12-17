@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-17T10:03:51-03:00",
- "total": 103,
+ "atualizado_em": "2026-12-17T10:04:56-03:00",
+ "total": 111,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -286,6 +286,20 @@
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
+   "empresa": "Diários Associados",
+   "cidade_uf": "Belo Horizonte/MG e Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://www.portaldosjornalistas.com.br/diarios-associados-fecha-o-ano-com-demissoes-que-atingem-mais-de-300-trabalhadores/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:26-03:00",
+   "status": "arquivada",
+   "titulo": "Diários Associados fecha o ano com demissões que atingem mais de 300 trabalhadores - Portal dos Jornalistas",
+   "copia": "copias/diarios-associados-0d89a9f7.md",
+   "http": 200,
+   "detalhe": "3704 caracteres de texto extraídos.",
+   "url_final": "https://www.portaldosjornalistas.com.br/diarios-associados-fecha-o-ano-com-demissoes-que-atingem-mais-de-300-trabalhadores/"
+  },
+  {
    "empresa": "Ecopaper",
    "cidade_uf": "Manaus/AM",
    "tipo": "empresa",
@@ -446,6 +460,20 @@
    "http": 200,
    "detalhe": "3777 caracteres de texto extraídos.",
    "url_final": "https://aloalobahia.com/noticias/2026/12/15/justica-decreta-falencia-de-clinicas-do-grupo-cot-em-salvador-apos-crise-financeira/"
+  },
+  {
+   "empresa": "Grupo Ditália",
+   "cidade_uf": "Monte Belo do Sul/RS",
+   "tipo": "empresa",
+   "url_original": "https://maringafm.com.br/noticia/fabrica-de-tradicional-industria-brasileira-que-ja-empregou-600-pessoas-vai-a-falencia-e-e-arrematada-por-r-174-milhoes",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:22-03:00",
+   "status": "arquivada",
+   "titulo": "Fábrica de tradicional indústria brasileira que já empregou 600 pessoas vai à falência e é arrematada por R$ 174 milhões — Maringa FM",
+   "copia": "copias/grupo-ditalia-ba098fad.md",
+   "http": 200,
+   "detalhe": "6551 caracteres de texto extraídos.",
+   "url_final": "https://maringafm.com.br/noticia/fabrica-de-tradicional-industria-brasileira-que-ja-empregou-600-pessoas-vai-a-falencia-e-e-arrematada-por-r-174-milhoes"
   },
   {
    "empresa": "Grupo GT",
@@ -1001,6 +1029,20 @@
    "url_final": "https://distribuicao.abad.com.br/negocios/perola-supermercado-fecha-todas-as-lojas-em-anapolis/"
   },
   {
+   "empresa": "Qintess (monitoramento)",
+   "cidade_uf": "São Paulo/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.baguete.com.br/noticias/qintess-entra-em-recuperacao-judicial",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:54-03:00",
+   "status": "arquivada",
+   "titulo": "Qintess entra em recuperação judicial | Baguete",
+   "copia": "copias/qintess-monitoramento-7e1314f7.md",
+   "http": 200,
+   "detalhe": "5753 caracteres de texto extraídos.",
+   "url_final": "https://www.baguete.com.br/noticias/qintess-entra-em-recuperacao-judicial"
+  },
+  {
    "empresa": "R2 Injetados Nordeste (RDois)",
    "cidade_uf": "Nazaré/BA",
    "tipo": "empresa",
@@ -1109,6 +1151,19 @@
    "http": 200,
    "detalhe": "2089 caracteres de texto extraídos.",
    "url_final": "https://otterpie.com/pt/story/2778478"
+  },
+  {
+   "empresa": "SBT (cortes começaram 16/12)",
+   "cidade_uf": "São Paulo/SP",
+   "tipo": "empresa",
+   "url_original": "https://redeh.com.br/novelas-e-tv/demissoes-no-sbt-liminar/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:35-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
    "empresa": "Skala Cosméticos (nova fábrica)",
@@ -1327,6 +1382,20 @@
    "url_final": "https://gazetahora1.com/noticia/13429/babylandia-fecha-as-portas-apos-50-anos-e-expoe-dificuldades-do-comercio-tradicional-de-teresina"
   },
   {
+   "empresa": "Celeiro Carnes Especiais",
+   "cidade_uf": "Rondonópolis/MT",
+   "tipo": "estabelecimento",
+   "url_original": "https://nmt-dev.novarismarketing.com.br/2026/12/15/tradicional-em-rondonopolis-celeiro-anuncia-fechamento-e-cita-cenario-economico/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:37-03:00",
+   "status": "arquivada",
+   "titulo": "Tradicional em Rondonópolis, Celeiro anuncia fechamento e cita cenário econômico | NMT",
+   "copia": "copias/celeiro-carnes-especiais-b627d71c.md",
+   "http": 200,
+   "detalhe": "1265 caracteres de texto extraídos.",
+   "url_final": "https://nmt-dev.novarismarketing.com.br/2026/12/15/tradicional-em-rondonopolis-celeiro-anuncia-fechamento-e-cita-cenario-economico/"
+  },
+  {
    "empresa": "Do'Art Pizzaria",
    "cidade_uf": "São Leopoldo/RS",
    "tipo": "estabelecimento",
@@ -1340,6 +1409,34 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Drosophyla Bar",
+   "cidade_uf": "São Paulo/SP",
+   "tipo": "estabelecimento",
+   "url_original": "http://portaldasradios.com.br/noticias/depois-de-40-anos-drosophyla-bar-fecha-as-portas-em-sao-paulo-1796667285905-329",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:48-03:00",
+   "status": "arquivada",
+   "titulo": "Depois de 40 anos, Drosophyla Bar fecha as portas em São Paulo | Portal das Rádios",
+   "copia": "copias/drosophyla-bar-ea5e0ef2.md",
+   "http": 200,
+   "detalhe": "8011 caracteres de texto extraídos.",
+   "url_final": "https://portaldasradios.com.br:443/noticias/depois-de-40-anos-drosophyla-bar-fecha-as-portas-em-sao-paulo-1796667285905-329"
+  },
+  {
+   "empresa": "Faraós do Vale",
+   "cidade_uf": "São José dos Campos/SP",
+   "tipo": "estabelecimento",
+   "url_original": "https://radiofmsaojose.com.br/noticia/3062825/restaurante-tematico-faraos-do-vale-anuncia-fechamento-em-sao-jose-dos-campos",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:41-03:00",
+   "status": "arquivada",
+   "titulo": "Restaurante temático Faraós do Vale anuncia fechamento em São José dos Campos - Rádio FM São José",
+   "copia": "copias/faraos-do-vale-173aea47.md",
+   "http": 200,
+   "detalhe": "1816 caracteres de texto extraídos.",
+   "url_final": "https://radiofmsaojose.com.br/noticia/3062825/restaurante-tematico-faraos-do-vale-anuncia-fechamento-em-sao-jose-dos-campos"
+  },
+  {
    "empresa": "Oni Coffee House",
    "cidade_uf": "Salto/SP",
    "tipo": "estabelecimento",
@@ -1351,6 +1448,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Ophelia",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "estabelecimento",
+   "url_original": "https://informa-rio.com/2026/12/16/pedro-attayde-encerramento-ophelia/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:04:44-03:00",
+   "status": "parcial",
+   "titulo": "Um momento, por favor…",
+   "copia": "copias/ophelia-0f07139f.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://informa-rio.com/2026/12/16/pedro-attayde-encerramento-ophelia/"
   },
   {
    "empresa": "Preta Cat Café",
@@ -1396,10 +1507,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 40,
+  "arquivada": 46,
   "sem_url_registrada": 40,
-  "parcial": 10,
-  "bloqueada": 10,
+  "parcial": 11,
+  "bloqueada": 11,
   "erro": 3
  }
 }

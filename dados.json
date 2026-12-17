@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-16",
+ "atualizado_em": "2026-12-17",
  "autor": "Matheus Farias (@matheusfs1992)",
  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
  "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
@@ -11,8 +11,8 @@
   "repositorio": "https://github.com/matheusfs92/emprego-no-brasil"
  },
  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
- "total_empresas": 61,
- "vagas_afetadas_aprox": 18581,
+ "total_empresas": 62,
+ "vagas_afetadas_aprox": 18989,
  "caged": {
   "mes": "2026-10",
   "saldo": 3271,
@@ -341,9 +341,9 @@
   },
   {
    "n": 50,
-   "empresa": "Correio Braziliense",
-   "cidade_uf": "Brasília/DF",
-   "vagas": "até 50"
+   "empresa": "Diários Associados (Estado de Minas e Correio Braziliense)",
+   "cidade_uf": "Belo Horizonte/MG e Brasília/DF",
+   "vagas": "338 (sindicatos: 166 em MG + 146 no DF + 26 gráficos em nov/2026)"
   },
   {
    "n": 51,
@@ -410,6 +410,12 @@
    "empresa": "Ecopaper",
    "cidade_uf": "Manaus/AM",
    "vagas": "não informado (demissão em massa; rescisões e FGTS cobrados em protesto em 14/12/2026)"
+  },
+  {
+   "n": 62,
+   "empresa": "Grupo Ditália",
+   "cidade_uf": "Monte Belo do Sul/RS",
+   "vagas": "~120 (falência decretada 03/06/2026; fábrica leiloada em nov/2026, contratos a encerrar, recontratação parcial sem número)"
   }
  ],
  "redes": {
@@ -510,18 +516,22 @@
  "empresas_por_estado": {
   "SP": 14,
   "MG": 12,
-  "Casos nacionais": 11,
+  "Casos nacionais": 12,
   "SC": 6,
-  "RS": 4,
+  "RS": 5,
   "PR": 3,
   "MS": 3,
   "GO": 3,
   "BA": 2,
-  "DF": 1,
   "RN": 1,
   "AM": 1
  },
  "noticias_relevantes": [
+  {
+   "data": "2026-12-17",
+   "titulo": "62 empresas fechando ou cortando no Brasil",
+   "detalhe": "Atualização de 17/12/2026 com ~18.989 vagas afetadas. Entrou o Grupo Ditália (Monte Belo do Sul/RS, ~120, falência decretada em junho e fábrica leiloada em novembro); o caso Correio Braziliense cresceu para Diários Associados (MG e DF, 338 atingidos segundo sindicatos). SBT: cortes começaram em 16/12, número final ainda não confirmado."
+  },
   {
    "data": "2026-12-16",
    "titulo": "61 empresas fechando ou cortando no Brasil",
@@ -826,8 +836,8 @@
   }
  },
  "estabelecimentos_fechados": {
-  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 61 empresas principais nem nas vagas afetadas.",
-  "total": 6,
+  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 62 empresas principais nem nas vagas afetadas.",
+  "total": 12,
   "casos": [
    {
     "nome": "Oni Coffee House",
@@ -882,6 +892,60 @@
     "data_anuncio": "2026-12-13",
     "detalhe": "14 anos de funcionamento; fechou as portas do restaurante físico em 13/12/2026, com despedida aos clientes. Delivery segue funcionando.",
     "fonte": "https://www.instagram.com/p/Dg5r1moinJA/"
+   },
+   {
+    "nome": "Totopos Gastronomia Mexicana",
+    "cidade_uf": "Curitiba/PR (Bigorrilho)",
+    "tipo": "Restaurante mexicano",
+    "status": "anunciou fechamento da casa física",
+    "data_anuncio": "2026-12-16",
+    "detalhe": "Fechamento da casa física anunciado em 16/12/2026. Último dia, motivo e vagas não confirmados na fonte acessível (matéria bloqueada).",
+    "fonte": "https://www.bemparana.com.br/noticias/parana/totopos-fecha-restaurante-fisico-curitiba/"
+   },
+   {
+    "nome": "Celeiro Carnes Especiais",
+    "cidade_uf": "Rondonópolis/MT",
+    "tipo": "Carnes especiais/restaurante",
+    "status": "encerrou atividades",
+    "data_anuncio": "2026-12-14",
+    "detalhe": "Após 18 anos; citou o cenário econômico. Vagas não informadas.",
+    "fonte": "https://nmt-dev.novarismarketing.com.br/2026/12/15/tradicional-em-rondonopolis-celeiro-anuncia-fechamento-e-cita-cenario-economico/"
+   },
+   {
+    "nome": "Faraós do Vale Restaurante",
+    "cidade_uf": "São José dos Campos/SP",
+    "tipo": "Restaurante temático",
+    "status": "fecha em 23/12/2026",
+    "data_anuncio": "2026-12-14",
+    "detalhe": "Encerramento definitivo, sem reabertura em 2027; donos citaram mercado e cenário econômico. Vagas não informadas.",
+    "fonte": "https://radiofmsaojose.com.br/noticia/3062825/restaurante-tematico-faraos-do-vale-anuncia-fechamento-em-sao-jose-dos-campos"
+   },
+   {
+    "nome": "Ophelia",
+    "cidade_uf": "Rio de Janeiro/RJ (Ipanema)",
+    "tipo": "Restaurante francês",
+    "status": "fecha em 20/12/2026",
+    "data_anuncio": "2026-12-16",
+    "detalhe": "Imóvel vendido, será demolido para prédio residencial. Vagas não informadas.",
+    "fonte": "https://informa-rio.com/2026/12/16/pedro-attayde-encerramento-ophelia/"
+   },
+   {
+    "nome": "Sauz Restaurante",
+    "cidade_uf": "Brasília/DF (Guará 2)",
+    "tipo": "Restaurante",
+    "status": "encerra em 20/12/2026",
+    "data_anuncio": "2026-12-12",
+    "detalhe": "Despedida anunciada no Instagram da casa. Vagas não informadas.",
+    "fonte": "https://www.instagram.com/reel/Dg28BdROiCP/"
+   },
+   {
+    "nome": "Drosophyla Bar",
+    "cidade_uf": "São Paulo/SP (Consolação)",
+    "tipo": "Bar",
+    "status": "fecha em 19/12/2026",
+    "data_anuncio": "2026-12-07",
+    "detalhe": "40 anos de história; dona citou aluguel, custos e dificuldade de contratar. Vagas não informadas.",
+    "fonte": "http://portaldasradios.com.br/noticias/depois-de-40-anos-drosophyla-bar-fecha-as-portas-em-sao-paulo-1796667285905-329"
    }
   ]
  },
@@ -1016,9 +1080,9 @@
  },
  "mapa_empresas": {
   "descricao": "Pontos do mapa das empresas da lista: coordenadas aproximadas do município (tabela própria do script, sem API externa). Casos nacionais/sem cidade única ficam em sem_ponto, sem coordenada inventada.",
-  "total_empresas": 61,
+  "total_empresas": 62,
   "com_ponto": 49,
-  "sem_ponto_total": 12,
+  "sem_ponto_total": 13,
   "pontos": [
    {
     "n": 1,
@@ -1439,17 +1503,6 @@
     "lon": -46.63
    },
    {
-    "n": 50,
-    "empresa": "Correio Braziliense",
-    "cidade_uf": "Brasília/DF",
-    "categoria": "Cortando vagas / demitindo",
-    "vagas": "até 50",
-    "mes_anuncio": "2026-12",
-    "data_nota": "anúncio em 11/12/2026",
-    "lat": -15.79,
-    "lon": -47.88
-   },
-   {
     "n": 51,
     "empresa": "+Energia",
     "cidade_uf": "Ribas do Rio Pardo/MS",
@@ -1558,6 +1611,17 @@
     "data_nota": "protesto/notícia em 14/12/2026; demissões a partir de 20/08/2026",
     "lat": -3.12,
     "lon": -60.02
+   },
+   {
+    "n": 62,
+    "empresa": "Grupo Ditália",
+    "cidade_uf": "Monte Belo do Sul/RS",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~120 (falência decretada 03/06/2026; fábrica leiloada em nov/2026, contratos a encerrar, recontratação parcial sem número)",
+    "mes_anuncio": "2026-12",
+    "data_nota": "falência decretada em 03/06/2026; fábrica leiloada em nov/2026; notícia/varredura em dez/2026",
+    "lat": -29.16,
+    "lon": -51.63
    }
   ],
   "sem_ponto": [
@@ -1669,6 +1733,16 @@
     "vagas": "45",
     "mes_anuncio": "2026-11",
     "data_nota": "novembro/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 50,
+    "empresa": "Diários Associados (Estado de Minas e Correio Braziliense)",
+    "cidade_uf": "Belo Horizonte/MG e Brasília/DF",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "338 (sindicatos: 166 em MG + 146 no DF + 26 gráficos em nov/2026)",
+    "mes_anuncio": "2026-12",
+    "data_nota": "anúncio em 11/12/2026; sindicatos falam 338 atingidos (166 MG + 146 DF + 26 gráficos em nov/2026)",
     "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
    },
    {
@@ -1808,8 +1882,8 @@
    },
    {
     "mes": "2026-12",
-    "empresas": 21,
-    "vagas_aprox": 2509,
+    "empresas": 22,
+    "vagas_aprox": 2917,
     "sem_numero": 6,
     "nomes": [
      "Grupo Bimbo",
@@ -1827,24 +1901,25 @@
      "Mosaic",
      "Clicksign",
      "Sankhya",
-     "Correio Braziliense",
+     "Diários Associados (Estado de Minas e Correio Braziliense)",
      "+Energia",
      "Hélios Coletivos e Cargas",
      "R2 Injetados Nordeste (RDois)",
      "Grupo COT / Hospital COT",
-     "Ecopaper"
+     "Ecopaper",
+     "Grupo Ditália"
     ],
-    "acumulado_empresas": 61,
-    "acumulado_vagas_aprox": 18581
+    "acumulado_empresas": 62,
+    "acumulado_vagas_aprox": 18989
    }
   ],
-  "total_empresas": 61,
-  "total_vagas_aprox": 18581
+  "total_empresas": 62,
+  "total_vagas_aprox": 18989
  },
  "termometro_emprego": {
   "nota_0_100": 27,
   "rotulo": "frio",
-  "atualizado_em": "2026-12-16",
+  "atualizado_em": "2026-12-17",
   "componentes": [
    {
     "nome": "CAGED do mês",
@@ -1854,7 +1929,7 @@
    },
    {
     "nome": "Empresas fechando/cortando",
-    "valor": "média de 22.0 casos/mês nos 2 meses mais recentes da lista",
+    "valor": "média de 22.5 casos/mês nos 2 meses mais recentes da lista",
     "nota": 15,
     "fonte": "Varredura do projeto (linha do tempo)"
    },
@@ -1875,7 +1950,7 @@
   "leitura": "Perto de 0 = emprego fraco (pouca vaga nova, muito fechamento, troca-troca alto, serviços caindo). Perto de 100 = emprego forte."
  },
  "quem_investiu": {
-  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 61 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
+  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 62 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
   "casos": [
    {
     "data": "2026-12-10",
@@ -2056,6 +2131,66 @@
     "status": "em obra",
     "vagas": "~2.500 empregos na obra e ~400 permanentes na operação (licenciamento de ampliação fala em ~250 diretos — divergência registrada)",
     "valor": "R$ 2,77 bilhões no anúncio de dez/2025; ampliação licenciada em dez/2026 revisa para R$ 3,008 bilhões"
+   },
+   {
+    "data": "2026-12-15",
+    "data_fonte": "2026-12-16",
+    "empresa": "Jacaúna (Indústria-Escola)",
+    "fonte_nome": "Agência Amapá e NCNews",
+    "fonte_url": "https://www.agenciaamapa.com.br/noticia/38813/com-articulacao-do-governador-clecio-luis-amapa-fortalece-ambiente-de-negocios-e-amplia-industrializacao-com-fabrica-da-jacauna",
+    "local": "Macapá/Santana/AP (Distrito Industrial)",
+    "o_que": "Pedra fundamental da Indústria-Escola de móveis/madeira com formação profissional. Cronograma não informado",
+    "status": "pedra fundamental lançada (em implantação)",
+    "vagas": "130 empregos diretos previstos",
+    "valor": "não informado na fonte"
+   },
+   {
+    "data": "2026-12-16",
+    "data_fonte": "2026-12-16",
+    "empresa": "UnidaSul / Rissul",
+    "fonte_nome": "abc+ / Jornal NH",
+    "fonte_url": "https://bsky.app/profile/jornalnh.bsky.social/post/3n4skvdd7zp24",
+    "local": "Porto Alegre/RS (Protásio Alves, Urban Mall Protásio)",
+    "o_que": "Quarta loja Rissul na capital, 1,8 mil m² de vendas, inauguração prevista para o 2º semestre de 2027",
+    "status": "anunciado",
+    "vagas": "130 empregos diretos previstos",
+    "valor": "R$ 15 milhões anunciados"
+   },
+   {
+    "data": "2026-12-15",
+    "data_fonte": "2026-12-16",
+    "empresa": "Fibrasa",
+    "fonte_nome": "Expresso ES / A Gazeta ES (via redes)",
+    "fonte_url": "https://www.instagram.com/p/DhAOxHzjpSF/",
+    "local": "Serra/ES (Civit I)",
+    "o_que": "Nova fábrica de baldes plásticos para tintas/alimentos, ampliação em duas fases (2026 e 2027). Divergência: projeto previa ~100 empregos; em dez/2026 foram anunciadas 200 vagas abertas",
+    "status": "em implantação / contratando",
+    "vagas": "200 vagas abertas anunciadas (projeto previa ~100)",
+    "valor": "R$ 122,7 milhões anunciados em duas fases"
+   },
+   {
+    "data": "2026-11-25",
+    "data_fonte": "2026-11-30",
+    "empresa": "St George (Projeto Araxá)",
+    "fonte_nome": "Minera Brasil",
+    "fonte_url": "https://minerabrasil.com.br/st-george-investe-r-152-milhoes-no-projeto-araxa-e-gera-cerca-de-200-empregos/2026/11/30/",
+    "local": "Araxá/MG",
+    "o_que": "Nióbio e terras raras, pré-operacional, aguardando Licença Prévia; centro de pesquisa de mais de R$ 25 milhões previsto para o 1º semestre de 2027",
+    "status": "pré-operacional (licenciamento)",
+    "vagas": "cerca de 200 empregos diretos e indiretos atuais",
+    "valor": "mais de R$ 152 milhões já investidos"
+   },
+   {
+    "data": "2026-12-16",
+    "data_fonte": "2026-12-16",
+    "empresa": "Brasbio",
+    "fonte_nome": "Governo do Piauí",
+    "fonte_url": "https://www.pi.gov.br/etanol-de-milho-produzido-em-urucui-ampliara-oferta-de-biocombustivel-no-piaui/",
+    "local": "Uruçuí/PI",
+    "o_que": "Usina de etanol de milho/sorgo, entrega prevista em 2026, autorizada a operar",
+    "status": "em implantação/operação inicial",
+    "vagas": "cerca de 180 empregos diretos na operação (2 mil na construção)",
+    "valor": "R$ 1,18 bilhão de investimento"
    }
   ]
  },
@@ -2210,6 +2345,36 @@
     "prazo": {
      "data": "2027-01-01",
      "texto": "montagem/fabricação prevista a partir de 2027"
+    }
+   },
+   {
+    "data_fonte": "2026-12-14",
+    "data_promessa": "2026-12-14",
+    "fonte_nome": "G1 (cópia Cristalina TV)",
+    "fonte_url": "https://cristalinatv.com.br/noticia/perto-da-chapada-dos-veadeiros-e-previsao-de-2-mil-postos-de-trabalho-veja-projeto-de-mineradora-que-preve-investir-r-417-bilhoes-em-terras-raras",
+    "o_que_aconteceu": "Projeto Carina em licenciamento ambiental; operação estimada 2028–2029. Valor é plano, não gasto executado.",
+    "promessa": "Terras raras em Nova Roma/GO: R$ 4,17 bilhões previstos, ~2 mil postos na construção e 600 empregos diretos na operação",
+    "quem_prometeu": "Aclara Resources",
+    "status": "em andamento (anunciado, em licenciamento)",
+    "tema": "Aclara Resources Nova Roma/GO — Projeto Carina",
+    "prazo": {
+     "data": null,
+     "texto": "operação estimada em 2028–2029"
+    }
+   },
+   {
+    "data_fonte": "2026-12-16",
+    "data_promessa": "2026-12-15",
+    "fonte_nome": "Prefeitura de Alagoinhas",
+    "fonte_url": "https://www.alagoinhas.ba.gov.br/index.php/projeto-de-cervejaria-em-alagoinhas-preve-500-empregos-e-investimentos-que-podem-chegar-a-r-2-bilhoes/",
+    "o_que_aconteceu": "Terreno de 60 hectares comprado; incentivos em negociação, tratativas iniciais até março de 2027, sem calendário definitivo.",
+    "promessa": "Cervejaria em Alagoinhas/BA: R$ 800 milhões iniciais, podendo chegar a R$ 2 bilhões, 500 empregos diretos na 1ª etapa",
+    "quem_prometeu": "Cervejaria Cidade Imperial",
+    "status": "em negociação",
+    "tema": "Cervejaria Cidade Imperial Alagoinhas/BA",
+    "prazo": {
+     "data": null,
+     "texto": "tratativas iniciais até março de 2027"
     }
    }
   ],
@@ -2670,6 +2835,12 @@
    "nota_0_100": 27,
    "rotulo": "frio",
    "origem": "recálculo com 61 empresas"
+  },
+  {
+   "data": "2026-12-17",
+   "nota_0_100": 27,
+   "rotulo": "frio",
+   "origem": "recálculo com 62 empresas"
   }
  ],
  "salario_minimo_real": {
@@ -2729,14 +2900,14 @@
  },
  "calendario_falencias": {
   "descricao": "Datas e prazos documentados de falências, recuperações judiciais e disputas das empresas da lista e das monitoradas. Sem data confiável, o item diz isso — nada é estimado.",
-  "atualizado_em": "2026-12-16",
+  "atualizado_em": "2026-12-17",
   "itens": [
    {
     "empresa": "SBT",
     "cidade_uf": "São Paulo/SP",
     "data": "2026-12-16",
     "tipo": "prazo vencido",
-    "descricao": "Suspensão judicial das demissões dos 164 radialistas expirou automaticamente em 16/12/2026; nenhum acordo ou desfecho localizado na manhã do dia. Os 53 jornalistas não estavam cobertos pela decisão.",
+    "descricao": "Suspensão judicial das demissões dos 164 radialistas expirou automaticamente em 16/12/2026 e os cortes começaram nesse dia; número final ainda não confirmado. Os 53 jornalistas não estavam cobertos pela decisão.",
     "fonte": "Poder360/NaTelinha 14/12/2026; checagem do projeto 16/12/2026"
    },
    {

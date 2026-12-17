@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-17T11:18:12-03:00",
- "total": 118,
+ "atualizado_em": "2026-12-17T13:51:49-03:00",
+ "total": 122,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -774,6 +774,48 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "JP Serviços Integrados (monitoramento)",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "empresa",
+   "url_original": "https://doerj.rio/ato/2026-12-10-portaria-019-2783461",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T13:51:41-03:00",
+   "status": "arquivada",
+   "titulo": "Portaria nº 019 — DOERJ fácil",
+   "copia": "copias/jp-servicos-integrados-monitoramento-1217c274.md",
+   "http": 200,
+   "detalhe": "6238 caracteres de texto extraídos.",
+   "url_final": "https://doerj.rio/ato/2026-12-10-portaria-019-2783461"
+  },
+  {
+   "empresa": "JP Serviços Integrados (monitoramento)",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "empresa",
+   "url_original": "https://doerj.rio/ato/2026-12-10-portaria-018-2783460",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T13:51:44-03:00",
+   "status": "arquivada",
+   "titulo": "Portaria nº 018 — DOERJ fácil",
+   "copia": "copias/jp-servicos-integrados-monitoramento-99031723.md",
+   "http": 200,
+   "detalhe": "6293 caracteres de texto extraídos.",
+   "url_final": "https://doerj.rio/ato/2026-12-10-portaria-018-2783460"
+  },
+  {
+   "empresa": "JP Serviços Integrados (monitoramento)",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "empresa",
+   "url_original": "https://doerj.rio/ato/2026-12-17-portaria-009-2785194",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T13:51:46-03:00",
+   "status": "arquivada",
+   "titulo": "Portaria nº 009 — DOERJ fácil",
+   "copia": "copias/jp-servicos-integrados-monitoramento-b3af2ce5.md",
+   "http": 200,
+   "detalhe": "3560 caracteres de texto extraídos.",
+   "url_final": "https://doerj.rio/ato/2026-12-17-portaria-009-2785194"
+  },
+  {
    "empresa": "Karsten (têxtil)",
    "cidade_uf": "Ibirama/SC",
    "tipo": "empresa",
@@ -1534,6 +1576,20 @@
    "url_final": "https://radiofmsaojose.com.br/noticia/3062825/restaurante-tematico-faraos-do-vale-anuncia-fechamento-em-sao-jose-dos-campos"
   },
   {
+   "empresa": "Melindroso Bar",
+   "cidade_uf": "Jaraguá do Sul/SC",
+   "tipo": "estabelecimento",
+   "url_original": "https://www.instagram.com/reel/Dg_Omhnx_Hy/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T12:21:28-03:00",
+   "status": "parcial",
+   "titulo": "Instagram",
+   "copia": "copias/melindroso-bar-de1e4fea.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.instagram.com/reel/Dg_Omhnx_Hy/"
+  },
+  {
    "empresa": "Oni Coffee House",
    "cidade_uf": "Salto/SP",
    "tipo": "estabelecimento",
@@ -1604,9 +1660,9 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 52,
+  "arquivada": 55,
   "sem_url_registrada": 40,
-  "parcial": 11,
+  "parcial": 12,
   "bloqueada": 12,
   "erro": 3
  }

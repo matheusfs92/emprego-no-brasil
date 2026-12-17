@@ -5,8 +5,8 @@ pelo Matheus em 16/12/2026). Procura sinais precoces — dívida alta,
 recuperação judicial, atraso de salário, ação caindo forte (notícia) e
 leilão de planta/fábrica — em empresas monitoradas (Vulcabras, Hospital
 Pró-Matre Juazeiro/BA, Marcopolo, Bograntex/Boca Grande, Engenharia do
-Corpo, AgroGalaxy, Grupo Dolly, TV Cultura, Grupo GT Caeté/MG desde
-17/12/2026; Medabil já está na lista) e
+Corpo, AgroGalaxy, Grupo Dolly, TV Cultura, Grupo GT Caeté/MG e
+Qintess São Paulo/SP desde 17/12/2026; Medabil já está na lista) e
 em empresa grande genérica no Brasil.
 
 **Sinal daqui entra como MONITORAMENTO para confirmação humana — nunca
@@ -19,7 +19,9 @@ Medabil leilão/dívida/fechamento já tratados; Engenharia do Corpo RJ já
 concedida; Marcopolo PDV/layoff sem número; AgroGalaxy RJ/dívida/pedidos
 de falência rejeitados; Grupo Dolly RJ/falência/dívida; TV Cultura
 demissão sem número; Grupo GT plano de RJ homologado em 15/12/2026
-(~400 funcionários, sem demissão/fechamento; piora acorda). Empresa já nas 61 da lista oficial também não
+(~400 funcionários, sem demissão/fechamento; piora acorda); Qintess
+RJ aceita (~1,5 mil funcionários, sem demissão/fechamento; piora
+acorda). Empresa já na lista oficial também não
 acorda de novo (quem cobre é o vigia-empresas). Mesmo evento em vários
 veículos acorda uma vez só (agrupamento por semelhança de manchete).
 
@@ -27,7 +29,7 @@ veículos acorda uma vez só (agrupamento por semelhança de manchete).
 
 ```bash
 python3 vigia_risco.py --test          # varre ao vivo, mostra classificação, sem gravar
-python3 vigia_risco.py --test-offline  # testa filtros/baseline sem internet (33 casos)
+python3 vigia_risco.py --test-offline  # testa filtros/baseline sem internet (37 casos)
 python3 vigia_risco.py --simulacao     # prova que sinal novo acordaria (não grava)
 python3 vigia_risco.py --dry-run       # modo hook sem gravar estado
 python3 vigia_risco.py                 # modo hook (grava estado; 1ª vez só semeia)
@@ -37,7 +39,7 @@ Sozinho: hook `vigia-risco`, a cada 12h. Quando acorda, registra o sinal
 na esteira (`esteira-automatica/esteira.py registrar-sinal --origem
 vigia-risco`, dedupe por link/título). Estado em
 `~/hooks/state/vigia-risco-state.json`, log em `vigia-risco.log` nesta
-pasta. Fontes: RSS público do Google News (16 consultas dirigidas, sem
+pasta. Fontes: RSS público do Google News (17 consultas dirigidas, sem
 login; sem burlar bloqueio). Janela de 7 dias; silêncio sem sinal novo.
 
 ## Onde ajustar (topo do arquivo, comentado)

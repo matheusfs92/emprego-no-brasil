@@ -11,6 +11,14 @@ regulamentação da LC 214/2025), reoneração da folha (Lei 14.973/2024),
 fim da 6x1/jornada (EC 141/2026, STF, regulamentação), salário mínimo
 (decreto/MP), CIDE-Digital (PL 6.155/2026) e reforma tributária em geral.
 
+Mudança de metodologia 16/12/2026 (pedido do Matheus): também vigia
+REGIME DE EMPREGO como sinal SEPARADO de empresa fechando — escala/jornada
+(6x1, 5x2, redução/aumento), CLT, PJ/pejotização, terceirização, trabalho
+intermitente/temporário, home office/teletrabalho, banco de horas, adicional
+e regime de contratação. Só alerta mudança relevante com fonte; vaga,
+concurso, curso e dica não acordam. Fechamento/demissão continua com o
+vigia-empresas, para não duplicar.
+
 Fontes: RSS público do Google News (consultas dirigidas, sem login,
 incl. consultas dirigidas ao DOU) + RSS oficiais que responderem daqui,
 filtrados pelos mesmos temas. Sem burlar bloqueio.
@@ -86,6 +94,14 @@ QUERIES = [
     ("salário-mínimo", '"Diário Oficial" decreto salário mínimo novo valor'),
     ("jornada-6x1", 'EC 141/2026 regulamentação decreto jornada 42 horas'),
     ("reoneração", 'reoneração folha de pagamento 2027 portaria decreto alíquota INSS patronal'),
+    # Regime de emprego (metodologia 16/12/2026) — sempre no FIM, fonte
+    # nova estreia com baseline próprio e não acorda na 1ª rodada.
+    ("regime-emprego", 'escala 5x2 OR 6x1 jornada trabalho empresa adota muda Brasil'),
+    ("regime-emprego", 'pejotização OR terceirização CLT PJ decisão STF TST lei Brasil'),
+    ("regime-emprego", 'trabalho intermitente OR temporário regime contratação lei mudança Brasil'),
+    ("regime-emprego", 'home office teletrabalho empresa volta presencial híbrido Brasil funcionários'),
+    ("regime-emprego", 'banco de horas adicional noturno jornada redução aumento acordo coletivo Brasil'),
+    ("regime-emprego", '"regime de contratação" OR "regime de trabalho" mudança lei decreto Brasil emprego'),
 ]
 
 # RSS oficiais (tolerados se falharem; filtrados pelos temas abaixo).
@@ -109,6 +125,14 @@ TOPICS = {
     "salário-mínimo": ["salario minimo"],
     "cide-digital": ["cide-digital", "cide digital", "6.155"],
     "reforma-tributária": ["reforma tributaria"],
+    "regime-emprego": ["5x2", "6x1", "escala de trabalho", "jornada de trabalho",
+                       "pejotizacao", "terceirizacao", "terceirizados",
+                       "trabalho intermitente", "trabalho temporario",
+                       "home office", "teletrabalho", "trabalho hibrido",
+                       "banco de horas", "adicional noturno",
+                       "regime de contratacao", "regime de trabalho",
+                       "contratacao pj", "contratados como pj", "sem clt",
+                       "carteira assinada", "vinculo empregaticio"],
 }
 
 # Ação normativa nova na manchete (sem isso é só comentário/reciclagem)
@@ -120,7 +144,14 @@ ACTION = ["aprova", "aprovou", "aprovada", "aprovado", "promulga", "promulgada",
           "aliquota de", "nova aliquota", "reajuste de", "novo valor",
           "passa a valer", "comeca a valer", "decide", "decidiu", "mantem",
           "derruba", "veto", "vetou", "suspende", "suspendeu", "prorroga",
-          "adiamento", "adia", "antecipa"]
+          "adiamento", "adia", "antecipa",
+          # mudança de regime na empresa/setor (não só norma)
+          "adota", "adotou", "migra", "migrou", "passa a", "passara a",
+          "anuncia", "anunciou", "determina", "determinou", "obrigatorio",
+          "proibe", "proibiu", "libera", "liberou", "reconhece", "reconheceu",
+          "reduz jornada", "aumenta jornada", "volta ao presencial",
+          "retorno ao presencial", "fim do home office", "acordo coletivo",
+          "convencao coletiva", "greve", "paralisacao"]
 
 # Manchete de explicação/opinião/coluna não é norma nova: não acorda.
 EXCLUDE = ["entenda", "o que muda", "o que e", "coluna", "opiniao", "editorial",
@@ -131,7 +162,11 @@ EXCLUDE = ["entenda", "o que muda", "o que e", "coluna", "opiniao", "editorial",
            # pedido de setor/entidade nao e norma (caso 14/12/2026:
            # "setor de servicos pede adiamento da CBS" virou sinal)
            "pede adiamento", "pedem adiamento", "pede prorrogacao",
-           "solicita adiamento", "defende adiamento"]
+           "solicita adiamento", "defende adiamento",
+           # regime: anúncio de vaga/curso/dica não é mudança de regime
+           "vagas de emprego", "vaga de emprego", "concurso", "curso gratuito",
+           "dicas para", "como conseguir", "curriculo", "entrevista de emprego",
+           "processo seletivo", "inscricoes abertas", "salario de ate"]
 
 # Baseline: (regex na manchete normalizada, motivo) — já tratado, não acorda.
 # Exceções são tratadas antes (percentual novo de CBS vira sinal).
@@ -246,6 +281,17 @@ def classify(item):
             return "conhecido", why, tema
     if any(x in head for x in EXCLUDE):
         return "ruido", f"{tema}: explicativo/opinião/projeção", tema
+    if tema == "regime-emprego":
+        # Fechamento/demissão é do vigia-empresas: não duplicar aqui.
+        if any(x in head for x in ("fecha as portas", "fechamento da fabrica",
+                                   "demissao em massa", "demite ", "demissoes",
+                                   "falencia", "encerra as atividades")):
+            return "ruido", "fechamento/demissão: vigia-empresas, não regime", tema
+        # Sem termo de regime forte, "carteira assinada" solto é ruído.
+        fortes = [x for x in TOPICS["regime-emprego"]
+                  if x not in ("carteira assinada",) and x in head]
+        if not fortes:
+            return "ruido", "regime sem termo forte na manchete", tema
     action = [x for x in ACTION if x in head]
     if not action:
         return "ruido", f"{tema} sem ação normativa nova na manchete", tema
@@ -315,6 +361,13 @@ def selecionar_fresh(classified, seen_ids, fontes_semeadas):
         if c["class"] != "sinal" or c["id"] in seen_ids:
             continue
         if c.get("via") in fontes_semeadas:
+            # mesmo fato em outro veículo não acorda duas vezes:
+            # manchetes com 4+ palavras significativas em comum = duplicado
+            palavras = {w for w in norm(c["title"]).rsplit(" - ", 1)[0].split()
+                        if len(w) > 3}
+            if any(len(palavras & {w for w in norm(f["title"]).rsplit(" - ", 1)[0].split()
+                                   if len(w) > 3}) >= 4 for f in fresh):
+                continue
             fresh.append(c)
         else:
             baseline.append(c)
@@ -362,6 +415,20 @@ def test_offline():
         ("Câmara aprova CIDE-Digital e texto volta ao Senado - G1", "sinal"),
         ("Reforma tributária: setor de serviços pede adiamento da CBS "
          "- NCNews", "ruido"),
+        # regime de emprego (metodologia 16/12/2026)
+        ("Rede de supermercados adota escala 5x2 e reduz jornada dos "
+         "funcionários - G1", "sinal"),
+        ("STF decide que terceirização de atividade-fim é legal e reconhece "
+         "contratação PJ - Valor", "sinal"),
+        ("Empresa anuncia fim do home office e retorno ao presencial "
+         "obrigatório - Exame", "sinal"),
+        ("Câmara aprova projeto que regulamenta trabalho intermitente "
+         "- Agência Câmara", "sinal"),
+        ("Fábrica fecha as portas e demissão em massa atinge 300 "
+         "trabalhadores em escala 6x1 - G1", "ruido"),
+        ("Vagas de emprego home office com carteira assinada, inscrições "
+         "abertas - Portal", "ruido"),
+        ("Entenda o que muda na escala 5x2 para o trabalhador - G1", "ruido"),
     ]
     for titulo, esperado in casos:
         cls, why, tema = classify({"title": titulo})
@@ -392,6 +459,12 @@ def test_offline():
         [item(norma_nova, "oficial:planalto")], set(),
         semeadas | {"oficial:planalto"})
     assert len(fresh) == 1, "rodada seguinte, fonte semeada acorda"
+    dup = [item("EBC adota escala 5x2 para todos os empregados - Jornal A",
+                "google-news:13-regime-emprego"),
+           item("EBC adota medidas para implantar escala 5x2 para todos os "
+                "empregados - Jornal B", "google-news:13-regime-emprego")]
+    fresh, _ = selecionar_fresh(dup, set(), {"google-news:13-regime-emprego"})
+    assert len(fresh) == 1, "mesmo fato em outro veículo não duplica alerta"
     print("test_offline OK: conhecido não acorda; norma nova acordaria; "
           "fonte estreante vira baseline por 1 rodada")
     return 0
@@ -418,7 +491,10 @@ def main():
         if cls == "sinal" and it["published"]:
             if datetime.fromisoformat(it["published"]) < cutoff:
                 cls, why = "antigo", "publicado há mais de 7 dias"
-        classified.append({**it, "class": cls, "why": why, "tema": tema})
+        classified.append({**it, "class": cls, "why": why, "tema": tema,
+                           "tipo_sinal": ("regime-emprego" if tema == "regime-emprego"
+                                          or "regime-emprego" in it.get("via", "")
+                                          else "lei-norma")})
 
     counts = {}
     for c in classified:
@@ -428,6 +504,7 @@ def main():
         for cls in ("sinal", "conhecido", "antigo"):
             print(f"\n== {cls.upper()} ({counts.get(cls, 0)}) ==")
             for c in [x for x in classified if x["class"] == cls][:15]:
+                c.setdefault("tipo_sinal", "regime-emprego" if c["tema"] == "regime-emprego" else "lei-norma")
                 print(f"- [{c['published']}] {c['title']}  ({c['why']})")
                 print(f"  {c['link']}")
         ok = sum(1 for v in fontes.values() if isinstance(v, int))
@@ -478,8 +555,9 @@ def main():
         "fontes_total": len(fontes),
         "fontes": fontes,
         "errors": errors,
-        "items": [{k: c[k] for k in
-                   ("title", "link", "source", "published", "tema", "why", "via")}
+        "items": [{k: c.get(k) for k in
+                   ("title", "link", "source", "published", "tema", "why", "via",
+                    "tipo_sinal")}
                   for c in fresh[:10]],
     }
     print(json.dumps(payload, ensure_ascii=False))

@@ -56,6 +56,10 @@ QUERIES = [
     # Matheus (RJ aceita, ~1,5 mil funcionários, sem demissão/fechamento
     # confirmado; fora da lista oficial)
     'Qintess OR Cimcorp demissões OR fechamento OR falência OR trabalhadores',
+    # 17/12/2026: JP Serviços Integrados (RJ) em monitoramento aprovado
+    # pelo Matheus (terceirizada cozinhas PMERJ, salário atrasado,
+    # sem demissão/fechamento confirmado; fora da lista oficial)
+    '"JP Serviços Integrados" OR "JP Serviços" PMERJ demissões OR fechamento OR contrato OR greve OR trabalhadores',
     # 17/12/2026: escaparam da varredura (RD Station, Senior Sistemas,
     # Grupo Massa, Cybelar, Banco Sofisa)
     '"demissões coletivas" OR "demissão coletiva" sindicato empresa tecnologia Brasil',
@@ -93,7 +97,7 @@ ESTAB_QUERIES = [
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras",
               "pro-matre", "pró-matre", "grupo gt", "gt bios", "sebominas",
-              "qintess", "cimcorp",
+              "qintess", "cimcorp", "jp servicos integrados", "jp servicos",
               "ditalia"]
 
 STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",

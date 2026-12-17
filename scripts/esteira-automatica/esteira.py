@@ -6,7 +6,7 @@ Autorizado em 16/12/2026: "script prepara tudo, você só confirma".
 Quando um vigia sinaliza caso potencialmente novo, este orquestrador prepara
 o PACOTE COMPLETO em pasta de RASCUNHO:
   entrada rascunho (dados.json/empresas.md) sem tocar no oficial,
-  imagens 3 partes + resumo, legenda FB + X (<=280), vídeo curto,
+  imagens 4 partes + resumo, legenda FB + X (<=280), vídeo curto,
   fonte arquivada, checklist de confirmação e roteiro de aplicação.
 
 LIMITES (não negociáveis):
@@ -429,7 +429,7 @@ Gerado pela esteira em {agora().isoformat(timespec='seconds')} a partir de sinal
 ## Validações automáticas
 - Erros (barram): {validacao['erros'] or 'nenhum'}
 - Avisos: {validacao['avisos'] or 'nenhum'}
-- Imagens: teste visual automático (3 partes + resumo, 1200px, lista sempre 30px, sem texto cortado/overflow) — ver `etapas.json` (`validacao_visual`); se barrar, o pacote não segue.
+- Imagens: teste visual automático (4 partes + resumo, 1200px, lista sempre 30px, sem texto cortado/overflow) — ver `etapas.json` (`validacao_visual`); se barrar, o pacote não segue.
 
 ## A Muse confirma (julgamento, script não faz)
 - [ ] A fonte diz mesmo isso? Abrir a matéria, conferir empresa, cidade, data e número.
@@ -453,7 +453,7 @@ def roteiro_md(sinal):
 1. Aplicar a entrada de `entrada-rascunho.json` no oficial: `~/workspace/site-emprego/dados.json`
    (total, vagas, empresas_por_estado somando o total, mapa/linha do tempo, termômetro)
    e trecho em `empresas-md-trecho.md` no registro de empresas.
-2. Sincronizar os dois sites (GitHub + artefato Muse): imagens 3 partes + resumo desta pasta
+2. Sincronizar os dois sites (GitHub + artefato Muse): imagens 4 partes + resumo desta pasta
    (ou regenerar do dados.json já aplicado), página temática do tema, vídeo do site = vídeo novo.
 3. VERIFICAR AO VIVO com cache-bust `?v=AAAAMMDDHHMM`: imagens, data, totais, gráfico por estado
    somando o total, dados.json, vídeo. Mandar link cache-bustado ao Matheus.
@@ -515,7 +515,7 @@ def preparar(args):
         f" - {sinal.get('detalhe') or ''} - Fonte: {sinal.get('fonte')}\n", encoding="utf-8")
 
     etapas = {}
-    # imagens 3 partes + resumo (gerador existente, sobre o rascunho)
+    # imagens 4 partes + resumo (gerador existente, sobre o rascunho; padrão 17/12/2026)
     etapas["imagens"] = rodar([sys.executable, str(WORKSPACE / "gerador-imagens" / "gerar_imagens.py"),
                                "--dados", str(pasta / "dados-rascunho.json"),
                                "--saida", str(pasta / "imagens"), "--data", sinal["data"]])

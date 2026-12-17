@@ -75,3 +75,34 @@ entram; entram os links que estão nas páginas.
 ## Estrutura dividida do site (15/12/2026)
 
 O site foi dividido em página principal + páginas temáticas (script `scripts/divisao-paginas/dividir_paginas.py`). Este script alimenta/confere: **principal + as 9 páginas temáticas (semeadas explicitamente em PAGINAS_TEMATICAS_EMPREGO, todas testadas)**. Atualização nova entra na página do tema, nunca jogada de volta na principal; depois de mexer nas seções, rode o divisor e verifique ao vivo com cache-bust.
+
+## Conferência da atualização (17/12/2026)
+
+Bug que o Matheus pegou: o site mostrava imagem e vídeo das **61**
+empresas com texto/dados já nas **62**, e o conferidor não avisou —
+ele só testava se o link respondia, não se o conteúdo era o atual.
+
+Agora, além dos links, ele confere a atualização do site de emprego:
+
+- Baixa ao vivo as imagens **3 partes + resumo** e compara
+  **hash (md5) e tamanho** com os arquivos do pacote atual
+  (`~/workspace/atualizacao-*-<data do dados.json>`, ou `--pacote`).
+  Imagem velha/divergente = erro.
+- Confere a **identidade do vídeo**: link tem que ser o vídeo mais
+  novo do canal (ou `--video-esperado ID`), nenhum vídeo antigo
+  linkado, capa (`imagens/video-thumb.jpg`) com hash igual à
+  thumbnail do pacote, texto da seção com total e data atuais, e
+  nota **"pendente"/"ainda não publicado" = erro**.
+- Barra **texto velho** de total de empresas, vagas afetadas e data
+  de atualização nas seções principais quando o `dados.json` já
+  mudou. Notícias e Histórico ficam fora (lá total antigo é registro).
+- Divergência = `status: "erro"` no campo `atualizacao_site`,
+  `wake: true` uma vez por combinação de erros. **Não dizer
+  "atualizado" enquanto isso não passar.**
+
+Na mão, rápido (só essa parte, sai 1 se divergir):
+
+```bash
+python3 conferidor.py --so-atualizacao --humano --cache-bust 20261217b
+python3 conferidor.py --test-offline   # reproduz o bug 61 vs 62
+```

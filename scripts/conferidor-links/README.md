@@ -84,7 +84,7 @@ ele só testava se o link respondia, não se o conteúdo era o atual.
 
 Agora, além dos links, ele confere a atualização do site de emprego:
 
-- Baixa ao vivo as imagens **3 partes + resumo** e compara
+- Baixa ao vivo as imagens **4 partes + resumo** (legado 3 detectado) e compara
   **hash (md5) e tamanho** com os arquivos do pacote atual
   (`~/workspace/atualizacao-*-<data do dados.json>`, ou `--pacote`).
   Imagem velha/divergente = erro.

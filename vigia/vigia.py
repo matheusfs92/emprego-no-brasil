@@ -10,6 +10,7 @@ Uso:
   vigia.py --test    # mostra classificação de tudo que pegou hoje, sem gravar estado
   vigia.py           # modo hook: grava estado; primeira execução só semeia (baseline)
   vigia.py --dry-run # modo hook sem gravar estado (dry_run do hook não consome detecção)
+  vigia.py --test-offline # 5 casos de 17/12/2026, sem rede/estado
 """
 import argparse
 import hashlib
@@ -66,6 +67,30 @@ QUERIES = [
     # Matheus (plano de RJ homologado 15/12/2026, ~400 funcionários,
     # sem demissão/fechamento confirmado; fora da lista oficial)
     '"Grupo GT" OR "GT Bios" OR Sebominas demissões OR fechamento OR falência OR trabalhadores',
+    # 17/12/2026: Qintess (São Paulo/SP) em monitoramento aprovado pelo
+    # Matheus (RJ aceita, ~1,5 mil funcionários, sem demissão/fechamento
+    # confirmado; fora da lista oficial)
+    'Qintess OR Cimcorp demissões OR fechamento OR falência OR trabalhadores',
+    # 17/12/2026: escaparam da varredura (RD Station, Senior Sistemas,
+    # Grupo Massa, Cybelar, Banco Sofisa) - sindicato de tecnologia/
+    # jornalistas/bancários e rede fechando lojas no interior
+    '"demissões coletivas" OR "demissão coletiva" sindicato empresa tecnologia Brasil',
+    '"demissões" jornalistas emissora sindicato Brasil',
+    '"fecha lojas" OR "fechou lojas" rede varejo interior Brasil funcionários',
+    '"demite" OR "demissões" bancários sindicato banco Brasil',
+    # 17/12/2026 rodada 2 (auditoria dos 5 casos): consultas dirigidas aos
+    # sindicatos que publicaram os casos; site: pega a fonte primária mesmo
+    # quando a manchete não traz nome/contexto que o filtro reconheça.
+    'SINDPD OR Sindpd demissões tecnologia',
+    'site:sindpd.org.br demissões',
+    'site:sindpdsc.org.br demissões',
+    'Sindijor OR FENAJ demissões jornalistas emissora',
+    'site:fenaj.org.br demissões jornalistas',
+    '"dispensa coletiva" OR "demissões coletivas" trabalhadores sindicato Brasil',
+    '"onda de demissões" trabalhadores sindicato Brasil',
+    '"fecha lojas no interior" OR "fechou lojas no interior" funcionários rede',
+    'site:spbancarios.com.br demissões banco',
+    '"fechou lojas" interior funcionários rede varejo',
 ]
 
 # Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
@@ -84,6 +109,7 @@ ESTAB_QUERIES = [
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras",
               "pro-matre", "pró-matre", "grupo gt", "gt bios", "sebominas",
+              "qintess", "cimcorp",
               # 16/12/2026: Ditália (Monte Belo do Sul/RS) sinalizada pelo
               # vigia-regionais, fora das 61, aguardando decisão do Matheus;
               # se entrar na lista, o check de conhecido roda antes e vence.
@@ -98,21 +124,32 @@ STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",
           "suspensao de contratos", "corte de vagas", "corta vagas",
           "corta funcionarios", "reducao de quadro", "reduz quadro",
           "desliga funcionarios", "fecha unidade", "encerra operacoes",
-          "fechou"]
+          "fechou",
+          "demissoes coletivas", "dispensa coletiva", "dispensas coletivas",
+          "demitiu", "demitiram", "desligou", "desligaram", "desligados",
+          "onda de demissoes", "fecha lojas", "fechou lojas",
+          "fechamento de lojas", "corta empregos", "cortes de funcionarios"]
 # 15/12/2026: hospital/clínicas/fintech entraram (Grupo COT e Nomad escaparam
 # por falta de contexto); empregados/colaboradores são sinônimos comuns.
 CONTEXT = ["fabrica", "trabalhadores", "funcionarios", "empresa", "unidade",
            "lojas", "empregos", "vagas", "industria", "planta", "hospital",
            "clinicas", "fintech", "startup", "banco", "varejo",
            "supermercado", "empregados", "colaboradores", "quadro",
-           "transportadora", "universidade"]
+           "transportadora", "universidade", "jornalistas", "bancarios",
+           "tecnologia", "emissora", "sindicato",
+           "jornalista", "bancario", "sindpd", "sindijor", "fenaj",
+           "sindicato dos bancarios", "redacao", "emissoras"]
 # Ruído conhecido: esporte, política (pedido de demissão), vagas abertas etc.
 EXCLUDE = ["tecnico", "treinador", "jogador", "futebol", "clube", "selecao",
            "pede demissao", "pediu demissao", "entrega o cargo", "ministro",
            "secretario", "concurso", "vagas de emprego", "esta contratando",
            "abre vagas", "inaugura", "novo investimento", "vai investir",
            "bbb", "novela", "reality", "e fake", "e falso", "checamos",
-           "fact-check", "boato"]
+           "fact-check", "boato",
+           "campeonato", "rebaixamento", "torcida", "renuncia",
+           "pede exoneracao", "exonerado", "deixa o cargo",
+           "deixa o governo", "edital de concurso", "provas do concurso",
+           "inscricoes abertas"]
 # Fechamento fora do Brasil não entra (padrão Casa Americana/Stellantis/Danone).
 # 16/12/2026: país/cidade estrangeira em qualquer posição ("Ciudad del Este,
 # Paraguai" escapava do antigo "no paraguai"). Exceção em classify(): empresa
@@ -155,10 +192,16 @@ EXCLUDE_CONTEXTO = [
 TITULO_GENERICO = [
     ("empresa de moda e vestuario fecha fabrica e transfere producao",
      "conhecido",
-     "título genérico da Lunelli (Luiz Alves/SC), já nº 28 da lista"),
+     "título genérico da Lunelli (Luiz Alves/SC), já nº 28 da lista",
+     "lunelli"),
     ("imbroglio na venda da fabrica leiloada apos ter ido a falencia",
      "monitoramento",
-     "título genérico da Ditália (Monte Belo do Sul/RS), aguardando decisão"),
+     "título genérico da Ditália (Monte Belo do Sul/RS), aguardando decisão",
+     "grupo ditalia"),
+    ("rede de lojas de eletrodomesticos que cresceu nos anos 1980",
+     "novo",
+     "título genérico da Cybelar (fecha lojas no interior de SP)",
+     "cybelar"),
 ]
 
 
@@ -269,6 +312,22 @@ def fetch(query):
     return items
 
 
+# Alias de dedupe (17/12/2026): manchete nem sempre traz o nome canônico da
+# lista ("na Senior", "família Massa", "Sofisa"). Alias só vale se o nome
+# canônico estiver na lista conhecida; antes disso o caso é "novo" normal.
+# "massa" sozinho NÃO é alias: casaria com "demissão em massa".
+KNOWN_ALIASES = {"senior sistemas": ["senior"],
+                 "banco sofisa": ["sofisa"],
+                 "grupo massa": ["familia massa"]}
+
+
+def expand_known(known):
+    out = list(known)
+    for canonico, aliases in KNOWN_ALIASES.items():
+        if canonico in known:
+            out += aliases
+    return out
+
 def classify(item, known, known_estab=()):
     """Retorna (classe, motivo): novo | estabelecimento | monitoramento |
     conhecido | ruido | estrangeiro | antigo"""
@@ -297,18 +356,20 @@ def classify(item, known, known_estab=()):
             return "estrangeiro", "fechamento fora do Brasil"
         return "estabelecimento", ("comércio pequeno fechando: vai para a aba "
                                     "separada, fora da contagem principal")
+    for name in expand_known(known):
+        if re.search(r"\b" + re.escape(name) + r"\b", head):
+            return "conhecido", f"já está na lista: {name}"
+    for padrao, classe, motivo, canonico in TITULO_GENERICO:
+        if padrao in head:
+            if canonico in known:
+                return "conhecido", f"já está na lista: {canonico}"
+            return classe, motivo
     if not any(x in head for x in STRONG):
         return "ruido", "sem palavra-chave forte"
     if not any(x in head for x in CONTEXT):
         return "ruido", "sem contexto de empresa/emprego"
     if any(x in head for x in FOREIGN) and "no brasil" not in head and not any(x in head for x in SAINDO_DO_BRASIL):
         return "estrangeiro", "fechamento fora do Brasil"
-    for padrao, classe, motivo in TITULO_GENERICO:
-        if padrao in head:
-            return classe, motivo
-    for name in known:
-        if re.search(r"\b" + re.escape(name) + r"\b", head):
-            return "conhecido", f"já está na lista: {name}"
     for name in MONITORING:
         if name in head:
             return "monitoramento", f"empresa em monitoramento: {name}"
@@ -362,11 +423,78 @@ def collect():
     return items, errors
 
 
+
+# Manchetes reais dos 5 casos que escaparam em 17/12/2026 (fontes arquivadas
+# em arquivo-fontes/copias/; Grupo Massa: Gazeta do Paraná/SindijorPR).
+# Quem pegou foi a IA/varredura, não o script (contador IA, não script).
+CASOS_17_12 = [
+    ("rd station",
+     "LUCROS MILIONÁRIOS E TRABALHADORES DESCARTADOS: SINDPD/SC ATUA PARA "
+     "REVERTER DEMISSÕES NA RD STATION E NA SENIOR | SINDPD/SC"),
+    ("senior sistemas",
+     "Sindpd vai acionar Justiça após demissões coletivas na Senior Sistemas"),
+    ("grupo massa",
+     "Grupo da família Massa demite jornalista em tratamento contra o câncer"),
+    ("cybelar",
+     "Cybelar fecha lojas no interior de SP, enfrenta reclamações de "
+     "clientes e denúncias de ex-funcionários - Portal São Manuel Conectado"),
+    ("banco sofisa",
+     "Banco Sofisa demite bancários, inclusive com câncer, em reunião "
+     "coletiva pelo Teams | Sindicato dos Bancários"),
+]
+
+
+def test_offline():
+    """Sem rede e sem gravar estado: os 5 casos de 17/12/2026 têm que ser
+    'novo' antes de entrar na lista e 'conhecido' depois (dedupe/alias),
+    mesmo que dados.json já tenha os 67. Ruído esporte/política/concurso
+    continua 'ruido'; manchete genérica sem nome continua 'novo'."""
+    canonicos = [c for c, _ in CASOS_17_12]
+    base = [k for k in known_names() if k not in canonicos]
+    depois = base + canonicos
+    falhas = []
+    for canonico, manchete in CASOS_17_12:
+        antes = classify({"title": manchete}, base)[0]
+        apos = classify({"title": manchete}, depois)[0]
+        ok = antes == "novo" and apos == "conhecido"
+        print(f"{'OK ' if ok else 'FALHA'} {canonico}: antes={antes} "
+              f"depois={apos} | {manchete[:80]}")
+        if not ok:
+            falhas.append(canonico)
+    for manchete in [
+            "Clube demite técnico após derrota no campeonato",
+            "Ministro pede demissão e deixa o cargo",
+            "Concurso abre vagas de emprego para bancários",
+            "Empresa anuncia novo investimento e abre vagas"]:
+        cls = classify({"title": manchete}, depois)[0]
+        print(f"{'OK ' if cls == 'ruido' else 'FALHA'} ruido={cls} | {manchete}")
+        if cls != "ruido":
+            falhas.append(manchete)
+    for manchete in [
+            "Sindicato denuncia demissões coletivas em empresa de tecnologia",
+            "Rede fecha lojas no interior e demite funcionários"]:
+        cls = classify({"title": manchete}, depois)[0]
+        print(f"{'OK ' if cls == 'novo' else 'FALHA'} generico={cls} | {manchete}")
+        if cls != "novo":
+            falhas.append(manchete)
+    consultas = " ".join(QUERIES).lower()
+    for termo in ("sindpd", "sindijor", "fenaj", "spbancarios",
+                  "fecha lojas no interior", "demissões coletivas"):
+        if termo not in consultas:
+            print(f"FALHA consulta sem termo: {termo}")
+            falhas.append(termo)
+    print("test-offline:", "5/5 casos + ruído/genérico OK" if not falhas
+          else f"FALHOU {falhas}")
+    return 1 if falhas else 0
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--test-offline", action="store_true")
     args = ap.parse_args()
+    if args.test_offline:
+        return test_offline()
 
     known = known_names()
     known_estab = known_estab_names()
@@ -438,4 +566,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)

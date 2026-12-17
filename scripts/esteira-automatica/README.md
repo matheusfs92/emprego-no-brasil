@@ -5,7 +5,7 @@
 Quando um vigia (empresas, regionais, radar trabalhista, ações,
 recontratação, investimentos) sinaliza caso potencialmente novo, a esteira
 prepara o **pacote completo em rascunho**: entrada para dados.json/empresas.md
-sem tocar no oficial, imagens 3 partes + resumo, legenda Facebook + X (≤280),
+sem tocar no oficial, imagens 4 partes + resumo, legenda Facebook + X (≤280),
 vídeo curto, fonte arquivada, checklist de confirmação e roteiro de aplicação.
 
 **Limites:** a esteira não altera a lista oficial, não sincroniza site e não

@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-17T10:04:56-03:00",
- "total": 111,
+ "atualizado_em": "2026-12-17T10:42:38-03:00",
+ "total": 112,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -230,6 +230,20 @@
    "copia": null,
    "http": 429,
    "detalhe": "Site respondeu HTTP 429 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "CIDE-Digital Lei 15.588/2026",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/governo-sanciona-pl-que-avanca-no-equilibrio-fiscal-e-corrige-distorcoes-tributarias",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T10:42:34-03:00",
+   "status": "arquivada",
+   "titulo": "Governo sanciona PL que avança no equilíbrio fiscal e corrige distorções tributárias — Planalto",
+   "copia": "copias/cide-digital-lei-15-588-2026-34835a54.md",
+   "http": 200,
+   "detalhe": "4486 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/governo-sanciona-pl-que-avanca-no-equilibrio-fiscal-e-corrige-distorcoes-tributarias"
   },
   {
    "empresa": "Cisam (Companhia Siderúrgica de Pará de Minas)",
@@ -1507,7 +1521,7 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 46,
+  "arquivada": 47,
   "sem_url_registrada": 40,
   "parcial": 11,
   "bloqueada": 11,

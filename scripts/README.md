@@ -393,11 +393,17 @@ ffmpeg para vídeo).
   no mesmo dia.**
 - **Na mão:** `python3 ~/workspace/arquivo-fontes/arquivar_fontes.py --empresa "Nome" --cidade "Cidade/UF" --url "https://..."` (ou sem argumentos para arquivar o que falta; `--forcar` refaz).
 
-#### conferidor-links/conferidor.py — link quebrado e vídeo velho no site
-- **Faz:** testa os links dos dois sites (emprego + memorial) e confere se o
-  vídeo do YouTube no site é o mais recente do canal. Só acorda com link
-  **interno** quebrado novo ou vídeo desatualizado. Link externo quebrado é
-  só relatório.
+#### conferidor-links/conferidor.py — link quebrado, vídeo velho e imagem velha no site
+- **Faz:** testa os links dos dois sites (emprego + memorial), confere se o
+  vídeo do YouTube no site é o mais recente do canal e, desde 17/12/2026
+  (bug das 61 vs 62 que o Matheus pegou), baixa ao vivo as imagens 3
+  partes + resumo e compara hash/tamanho com o pacote atual, confere
+  capa/texto/data do vídeo ("pendente" = erro) e barra texto velho de
+  total/vagas/data nas seções principais. Só acorda com link **interno**
+  quebrado novo, vídeo desatualizado ou atualização divergente. Link
+  externo quebrado é só relatório. Divergência barra dizer "atualizado":
+  `python3 ~/workspace/conferidor-links/conferidor.py --so-atualizacao --humano`
+  sai 1 se algo estiver velho.
 - **Sozinho:** hook `conferidor-links` de hora em hora, mas confere de verdade
   1x/dia depois das 06:00 (nas outras horas sai em silêncio).
 - **Na mão:** `python3 ~/workspace/conferidor-links/conferidor.py --humano`

@@ -177,6 +177,19 @@ INVEST_EXCLUDE = ["futebol", "clube", "jogador", "tecnico", "treinador",
                   "memorial", "pao dos pobres"]
 # "hospital" fora: investimento público em hospital não é caso de empresa
 # do projeto (fechamento/demissão em hospital segue pelo classify normal).
+# 17/12/2026: "Restauração em rodovia do Paraná teve investimento de
+# R$ 558 milhões" (Bem Paraná) acordou como investimento — é obra pública
+# do DER/PR, sem empresa abrindo/investindo e sem vagas. Obra pública de
+# rodovia/infraestrutura só acorda se o título trouxer empresa/concessionária
+# ou emprego/vaga (concessão privada com vagas continua sinal válido).
+PUBLIC_WORKS = ["rodovia", "restauracao em concreto", "duplicacao da pr",
+                "duplicacao da br", "obra publica", "obras publicas",
+                "der/pr", "der-pr", "departamento de estradas",
+                "pavimentacao de estrada", "ponte sobre o rio",
+                "viaduto", "contorno viario", "anel viario"]
+PUBLIC_WORKS_OK = ["empregos", "vagas", "trabalhadores", "concessionaria",
+                   "empresa", "fabrica", "industria", "contratacao",
+                   "contratacoes"]
 
 
 def known_invest_names():
@@ -273,10 +286,24 @@ def fetch_gnews(name, query):
     return items
 
 
+# Título genérico sem nome da empresa, mas de caso já registrado:
+# (trechos que precisam aparecer juntos, nome conhecido exigido, rótulo).
+# 16/12/2026 19:39: Jornal do Comércio "Empresa de tratores confirma
+# instalação de fábrica em Novo Hamburgo" era a Michigan (promessa já
+# registrada, anúncio 15/12) — acordou como investimento novo.
+GENERIC_KNOWN_INVEST = [
+    (("tratores", "instalacao de fabrica", "novo hamburgo"),
+     "michigan", "Michigan tratores Novo Hamburgo/RS (título genérico)"),
+]
+
+
 def classify_invest(item, known_invest=()):
     t = norm(item["title"])
     head = t.rsplit(" - ", 1)[0] if " - " in t else t
     if any(x in head for x in INVEST_EXCLUDE):
+        return None
+    if (any(x in head for x in PUBLIC_WORKS)
+            and not any(x in head for x in PUBLIC_WORKS_OK)):
         return None
     if not (any(x in head for x in INVEST_STRONG) and
             any(x in head for x in INVEST_CONTEXT)):
@@ -284,6 +311,9 @@ def classify_invest(item, known_invest=()):
     for name in known_invest:
         if re.search(r"\b" + re.escape(name) + r"\b", head):
             return "conhecido", f"já em quem-investiu/promessas: {name}"
+    for trechos, nome, rotulo in GENERIC_KNOWN_INVEST:
+        if nome in known_invest and all(x in head for x in trechos):
+            return "conhecido", f"já em quem-investiu/promessas: {rotulo}"
     return "investimento", "anúncio de investimento/emprego em portal regional"
 
 
@@ -352,6 +382,18 @@ def selftest():
          "de R$ 500 mil", [], None),
         ("Taurus inaugura centro em São Leopoldo e projeta investir "
          "mais de R$ 500 milhões", ["taurus"], "conhecido"),
+        # 16/12/2026: título genérico do Jornal do Comércio, sem nome —
+        # era a Michigan já em promessas, não investimento novo.
+        ("Empresa de tratores confirma instalação de fábrica em "
+         "Novo Hamburgo - Jornal do Comércio", ["michigan"], "conhecido"),
+        ("Empresa de tratores confirma instalação de fábrica em "
+         "Novo Hamburgo - Jornal do Comércio", [], "investimento"),
+        # 17/12/2026: obra pública do DER/PR sem empresa/vagas não acorda;
+        # concessão com vagas continua acordando.
+        ("Restauração em rodovia do Paraná teve investimento de "
+         "R$ 558 milhões", [], None),
+        ("Concessionária vai investir R$ 2 bilhões na rodovia e gerar "
+         "empregos", [], "investimento"),
     ]
     failures = 0
     for title, known, expected in cases:
@@ -361,20 +403,30 @@ def selftest():
         failures += 0 if ok else 1
         print(f"{'OK ' if ok else 'FALHA'} esperado={expected} "
               f"obtido={got_cls} | {title[:90]}")
+    # 16/12/2026: título genérico sem nome era a Lunelli, já nº 28 da
+    # lista (republicação do Exclusivo) — tem que ser conhecido, não novo.
     cls, why = classify(
         {"title": "Empresa de moda e vestuário fecha fábrica e transfere "
                   "produção; medida impacta 100 trabalhadores",
          "kind": "empresa"}, [], [])
-    ok = cls == "novo"
+    ok = cls == "conhecido"
     failures += 0 if ok else 1
-    print(f"{'OK ' if ok else 'FALHA'} fechamento regional esperado=novo "
-          f"obtido={cls} ({why})")
+    print(f"{'OK ' if ok else 'FALHA'} Lunelli título genérico "
+          f"esperado=conhecido obtido={cls} ({why})")
+    cls, why = classify(
+        {"title": "Imbróglio na venda da fábrica leiloada após ter ido "
+                  "à falência - GZH",
+         "kind": "empresa"}, [], [])
+    ok = cls == "monitoramento"
+    failures += 0 if ok else 1
+    print(f"{'OK ' if ok else 'FALHA'} Ditália título genérico "
+          f"esperado=monitoramento obtido={cls} ({why})")
     known_invest = known_invest_names()
     ok = "michigan" in known_invest
     failures += 0 if ok else 1
     print(f"{'OK ' if ok else 'FALHA'} known_invest_names contém michigan: "
           f"{ok} (total {len(known_invest)} nomes de dados.json)")
-    print(f"selftest: {len(cases) + 2 - failures}/{len(cases) + 2} passaram")
+    print(f"selftest: {len(cases) + 3 - failures}/{len(cases) + 3} passaram")
     return 1 if failures else 0
 
 

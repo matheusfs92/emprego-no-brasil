@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-17T10:42:38-03:00",
- "total": 112,
+ "atualizado_em": "2026-12-17T11:02:34-03:00",
+ "total": 117,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -111,6 +111,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Banco-Sofisa",
+   "cidade_uf": "Sao-Paulo/SP",
+   "tipo": "empresa",
+   "url_original": "https://spbancarios.com.br/12/2026/demissoes-banco-sofisa-reuniao-coletiva-teams",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T11:02:09-03:00",
+   "status": "arquivada",
+   "titulo": "Banco Sofisa demite bancários, inclusive com câncer, em reunião coletiva pelo Teams | Sindicato dos Bancários",
+   "copia": "copias/banco-sofisa-a17ee801.md",
+   "http": 200,
+   "detalhe": "3150 caracteres de texto extraídos.",
+   "url_final": "https://spbancarios.com.br/12/2026/demissoes-banco-sofisa-reuniao-coletiva-teams"
   },
   {
    "empresa": "BrasPine (madeireira)",
@@ -298,6 +312,20 @@
    "copia": null,
    "http": 403,
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Cybelar",
+   "cidade_uf": "Interior/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.interativasm.com/noticia/3062738/cybelar-fecha-lojas-no-interior-de-sp-enfrenta-reclamacoes-de-clientes-e-denuncias-de-ex-funcionarios",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T11:02:07-03:00",
+   "status": "arquivada",
+   "titulo": "Cybelar fecha lojas no interior de SP, enfrenta reclamações de clientes e denúncias de ex-funcionários - Portal São Manuel Conectado",
+   "copia": "copias/cybelar-ae7c7ee3.md",
+   "http": 200,
+   "detalhe": "5775 caracteres de texto extraídos.",
+   "url_final": "https://www.interativasm.com/noticia/3062738/cybelar-fecha-lojas-no-interior-de-sp-enfrenta-reclamacoes-de-clientes-e-denuncias-de-ex-funcionarios"
   },
   {
    "empresa": "Diários Associados",
@@ -514,6 +542,19 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Grupo-Massa",
+   "cidade_uf": "Parana/PR",
+   "tipo": "empresa",
+   "url_original": "https://gazetadoparana.com.br/publico/grupo-da-familia-massa-demite-jornalista-em-tratamento-contra-o-cancer",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T11:02:04-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 404,
+   "detalhe": "Site respondeu HTTP 404 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
    "empresa": "GWM (Great Wall Motor)",
@@ -1071,6 +1112,20 @@
    "url_final": "https://bsky.app/profile/despidometro.com/post/3n4fzintpqs2j"
   },
   {
+   "empresa": "RD-Station",
+   "cidade_uf": "Florianopolis/SC",
+   "tipo": "empresa",
+   "url_original": "https://www.sindpdsc.org.br/noticias/lucros-milion%C3%A1rios-e-trabalhadores-descartados-sindpd-sc-atua-para-reverter-demiss%C3%B5es-na-rd-station-e-na-senior",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T11:02:32-03:00",
+   "status": "arquivada",
+   "titulo": "LUCROS MILIONÁRIOS E TRABALHADORES DESCARTADOS: SINDPD/SC ATUA PARA REVERTER DEMISSÕES NA RD STATION E NA SENIOR | SINDPD/SC",
+   "copia": "copias/rd-station-b9fe64f7.md",
+   "http": 200,
+   "detalhe": "7142 caracteres de texto extraídos.",
+   "url_final": "https://www.sindpdsc.org.br/noticias/lucros-milion%C3%A1rios-e-trabalhadores-descartados-sindpd-sc-atua-para-reverter-demiss%C3%B5es-na-rd-station-e-na-senior"
+  },
+  {
    "empresa": "Record",
    "cidade_uf": "São Paulo/SP",
    "tipo": "empresa",
@@ -1178,6 +1233,20 @@
    "copia": null,
    "http": 403,
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Senior-Sistemas",
+   "cidade_uf": "Blumenau/SC",
+   "tipo": "empresa",
+   "url_original": "https://sindpd.org.br/2026/12/11/sindpd-justica-demissoes-coletivas-na-senior-sistemas/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T11:02:02-03:00",
+   "status": "arquivada",
+   "titulo": "Sindpd vai acionar Justiça após demissões coletivas na Senior Sistemas",
+   "copia": "copias/senior-sistemas-bb758760.md",
+   "http": 200,
+   "detalhe": "1810 caracteres de texto extraídos.",
+   "url_final": "https://sindpd.org.br/2026/12/11/sindpd-justica-demissoes-coletivas-na-senior-sistemas/"
   },
   {
    "empresa": "Skala Cosméticos (nova fábrica)",
@@ -1521,10 +1590,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 47,
+  "arquivada": 51,
   "sem_url_registrada": 40,
   "parcial": 11,
-  "bloqueada": 11,
+  "bloqueada": 12,
   "erro": 3
  }
 }

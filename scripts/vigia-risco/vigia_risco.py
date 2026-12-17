@@ -39,7 +39,12 @@ Baseline do já conhecido em 16/12/2026 (NÃO acorda repetido):
   - Qintess (São Paulo/SP): recuperação judicial aceita, ~1,5 mil
     funcionários, sem demissão/fechamento confirmado (monitoramento
     aprovado pelo Matheus em 17/12/2026; falência, demissão,
-    fechamento, novo atraso de salário ou leilão acordam).
+    fechamento, novo atraso de salário ou leilão acordam);
+  - JP Serviços Integrados (Rio de Janeiro/RJ): terceirizada das
+    cozinhas da PMERJ, salário atrasado e processos sancionatórios
+    já conhecidos (monitoramento aprovado pelo Matheus em
+    17/12/2026; demissão, fechamento, contrato rompido, falência
+    ou greve acordam).
 
 Uso:
   vigia_risco.py --test         # varre ao vivo e mostra classificação, sem gravar
@@ -114,6 +119,10 @@ QUERIES = [
     # funcionários, sem demissão/fechamento confirmado; aprovado pelo Matheus)
     ("monitorada-qintess",
      'Qintess OR Cimcorp dívida OR "recuperação judicial" OR "salário atrasado" OR leilão OR falência OR demissões OR fechamento'),
+    # 17/12/2026: JP Serviços Integrados em monitoramento (terceirizada
+    # cozinhas PMERJ, salário atrasado/processos; aprovado pelo Matheus)
+    ("monitorada-jp-servicos",
+     '"JP Serviços Integrados" OR "JP Serviços" PMERJ OR cozinhas OR batalhões salário OR demissões OR fechamento OR contrato OR greve'),
 ]
 
 # Empresas nomeadas: (nome exibido, termos normalizados na manchete)
@@ -128,6 +137,7 @@ MONITORADAS = [
     ("TV Cultura", ["tv cultura", "cultura tambem corta", "cultura corta funcionarios"]),
     ("Grupo GT (Caeté/MG)", ["grupo gt", "gt bios", "sebominas"]),
     ("Qintess (São Paulo/SP)", ["qintess", "cimcorp"]),
+    ("JP Serviços Integrados (Rio de Janeiro/RJ)", ["jp servicos integrados", "jp servicos"]),
     ("Medabil (já na lista oficial)", ["medabil"]),
 ]
 
@@ -260,6 +270,16 @@ def _baseline(head, empresa, tipos):
                                             "layoff", "greve")))
         if not piora:
             return "Qintess: RJ aceita já conhecida, monitoramento"
+    if empresa and empresa.startswith("JP Serviços"):
+        # Atraso de salário/processo sancionatório já conhecidos;
+        # piora (demissão/fechamento/contrato rompido/falência/greve) acorda.
+        piora = (forte_novo or any(x in head for x in
+                 ("demissao", "demissoes", "demite", "demitidos",
+                  "desligamentos", "layoff", "greve", "contrato rompido",
+                  "rompe contrato", "rescisao do contrato", "rescinde contrato",
+                  "contrato rescindido", "perde contrato", "encerra contrato")))
+        if not piora:
+            return "JP Serviços Integrados: salário atrasado/processos já conhecidos, monitoramento"
     if empresa == "TV Cultura":
         tem_numero = bool(re.search(r"\d+\s*(demitid|funcionari|trabalhador|empregad)", head))
         if not tem_numero and "fechamento" not in head and "falencia" not in head:
@@ -283,6 +303,11 @@ KNOWN_PATTERNS = [
      "Maré Mansa (Currais Novos/RN, falência 26/11/2026) já na lista oficial"),
     (r"(rn|rio grande do norte|currais novos).*(rede varejista|varejista de moveis)",
      "Maré Mansa (Currais Novos/RN, falência 26/11/2026) já na lista oficial"),
+    # 17/12/2026: título genérico sem nome é a JP Serviços Integrados
+    # (cozinhas/ranchos da PMERJ, monitoramento aprovado pelo Matheus);
+    # atraso/processo já conhecido, sem demissão/fechamento confirmado.
+    (r"cozinhas? (de|dos) batalhoes.*(salario atrasado|processo)",
+     "JP Serviços Integrados: salário atrasado/processos PMERJ já conhecidos, monitoramento"),
 ]
 
 DADOS = os.environ.get("VIGIA_RISCO_DADOS") or os.path.join(
@@ -513,6 +538,12 @@ CASOS_OFFLINE = [
     ("Qintess anuncia demissão em massa de funcionários - Portal TI", "sinal"),
     ("Qintess atrasa salários de funcionários e sindicato protesta - Portal TI", "sinal"),
     ("Cimcorp fecha unidade e demite trabalhadores - Portal TI", "sinal"),
+    # 17/12/2026: JP Serviços Integrados em monitoramento aprovado:
+    # atraso/processo é baseline, piora acorda.
+    ("PM abre 9º processo contra empresa das cozinhas de batalhões por salário atrasado - Ururau", "conhecido"),
+    ("JP Serviços Integrados atrasa salários de funcionários das cozinhas da PM - Ururau", "conhecido"),
+    ("JP Serviços Integrados demite funcionários e PM rompe contrato das cozinhas - Ururau", "sinal"),
+    ("Funcionários da JP Serviços entram em greve por salários atrasados - Portal RJ", "sinal"),
 ]
 
 

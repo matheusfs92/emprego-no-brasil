@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-17T11:02:34-03:00",
- "total": 117,
+ "atualizado_em": "2026-12-17T11:18:12-03:00",
+ "total": 118,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -125,6 +125,20 @@
    "http": 200,
    "detalhe": "3150 caracteres de texto extraídos.",
    "url_final": "https://spbancarios.com.br/12/2026/demissoes-banco-sofisa-reuniao-coletiva-teams"
+  },
+  {
+   "empresa": "Bistek Supermercados",
+   "cidade_uf": "Florianópolis/SC",
+   "tipo": "empresa",
+   "url_original": "https://www.acats.org.br/acats-noticias/bistek-amplia-presenca-em-florianopolis-com-nova-loja-no-bairro-itacorubi/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T11:18:04-03:00",
+   "status": "arquivada",
+   "titulo": "Bistek abre nova loja em Florianópolis com investimento de R$ 20 milhões - Acats",
+   "copia": "copias/bistek-supermercados-e343d1b2.md",
+   "http": 200,
+   "detalhe": "4720 caracteres de texto extraídos.",
+   "url_final": "https://www.acats.org.br/acats-noticias/bistek-amplia-presenca-em-florianopolis-com-nova-loja-no-bairro-itacorubi/"
   },
   {
    "empresa": "BrasPine (madeireira)",
@@ -1590,7 +1604,7 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 51,
+  "arquivada": 52,
   "sem_url_registrada": 40,
   "parcial": 11,
   "bloqueada": 12,

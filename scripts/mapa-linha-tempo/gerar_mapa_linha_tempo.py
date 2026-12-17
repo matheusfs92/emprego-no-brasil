@@ -73,7 +73,7 @@ METADADOS = {
  47:("Cortando vagas / demitindo","2026-11","cortes desde novembro/2026"),
  48:("Cortando vagas / demitindo","2026-11","03/11/2026"),
  49:("Cortando vagas / demitindo","2026-11","novembro/2026"),
- 50:("Cortando vagas / demitindo","2026-12","anúncio em 11/12/2026"),
+ 50:("Cortando vagas / demitindo","2026-12","anúncio em 11/12/2026; sindicatos falam 338 atingidos (166 MG + 146 DF + 26 gráficos em nov/2026)"),
  51:("Fechando fábrica / unidade","2026-12","encerramento em 11/12/2026"),
  52:("Cortando vagas / demitindo","2026-11","novembro/2026"),
  53:("Fechando fábrica / unidade","2026-11","anúncio em 23/11/2026"),
@@ -85,6 +85,7 @@ METADADOS = {
  59:("Cortando vagas / demitindo","2026-11","19/11/2026"),
  60:("Saindo do Brasil / encerrando operação","2026-12","falência decretada em 14/12/2026"),
  61:("Cortando vagas / demitindo","2026-12","protesto/notícia em 14/12/2026; demissões a partir de 20/08/2026"),
+ 62:("Fechando fábrica / unidade","2026-12","falência decretada em 03/06/2026; fábrica leiloada em nov/2026; notícia/varredura em dez/2026"),
 }
 
 # cidade_uf (como está no dados.json) -> (lat, lon) aproximados do município
@@ -113,11 +114,12 @@ COORDENADAS = {
  "Currais Novos/RN":(-6.26,-36.51),"Pirapora/MG":(-17.35,-44.94),
  "Várzea da Palma/MG":(-17.60,-44.73),"Nazaré/BA":(-13.04,-39.01),
  "Salvador/BA":(-12.97,-38.50),"Manaus/AM":(-3.12,-60.02),
+ "Monte Belo do Sul/RS":(-29.16,-51.63),
 }
 # Cabo Verde Mineração também é "MG" no dados.json; coordenada própria por n:
 COORD_POR_N = {14:(-21.47,-46.35)}  # Cabo Verde/Muzambinho-MG
 # Sem cidade única: nunca inventar coordenada
-SEM_CIDADE_UNICA = {"Brasil","Norte/Nordeste","SP/MG/GO"}
+SEM_CIDADE_UNICA = {"Brasil","Norte/Nordeste","SP/MG/GO","Belo Horizonte/MG e Brasília/DF"}
 
 # Contorno simplificado do Brasil (lon, lat), só para referência visual
 BRASIL = [(-51.5,4.4),(-50.0,0.5),(-44.0,-2.5),(-41.0,-2.9),(-38.5,-4.6),

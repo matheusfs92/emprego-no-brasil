@@ -534,6 +534,12 @@
   },
   {
    "data": "2026-12-16",
+   "titulo": "CIDE-Digital virou lei: Lei nº 15.588/2026",
+   "detalhe": "Sancionada sem vetos em 15/12/2026 e publicada no DOU de 16/12/2026. Cobrança de 5% sobre a receita no Brasil das grandes plataformas (grupo global ≥ €750 milhões e ≥ R$ 100 milhões no Brasil) a partir de abril/2027. Desconto de até 75% só para contratação intensiva de mão de obra formal; a emenda do Senado de 'serviços essenciais' caiu na Câmara. CSLL dos bancos sobe de 20% para 25% também em abril/2027.",
+   "fonte": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/governo-sanciona-pl-que-avanca-no-equilibrio-fiscal-e-corrige-distorcoes-tributarias"
+  },
+  {
+   "data": "2026-12-16",
    "titulo": "61 empresas fechando ou cortando no Brasil",
    "detalhe": "Atualização de 16/12/2026 com ~18.581 vagas afetadas. Entrou a Ecopaper (Manaus/AM, demissão em massa com rescisões e FGTS cobrados em protesto em 14/12/2026; demissões a partir de 20/08/2026; número de demitidos não informado)."
   },
@@ -558,11 +564,6 @@
    "detalhe": "Cortes na emissora em São Paulo; demissões dos 164 radialistas suspensas temporariamente pela Justiça do Trabalho até 16/12/2026."
   },
   {
-   "data": "2026-12-10",
-   "titulo": "CIDE-Digital aprovada no Senado (47 a 25)",
-   "detalhe": "Taxa de 5% sobre grandes plataformas; volta à Câmara."
-  },
-  {
    "data": "2026-12-30",
    "titulo": "Próximo CAGED: novembro/2026",
    "detalhe": "Divulgação prevista do Ministério do Trabalho."
@@ -570,11 +571,13 @@
  ],
  "cenario_impostos_divida": {
   "tendencia": "impostos e dívida subindo em 2027",
-  "cide_digital": "5% grandes plataformas, prevista abr/2027",
+  "cide_digital": "Lei nº 15.588/2026 sancionada sem vetos em 15/12/2026 (DOU 16/12/2026): 5% sobre receita no Brasil das grandes plataformas (grupo global ≥ €750 mi e ≥ R$ 100 mi no Brasil), cobrança a partir de abr/2027; desconto de até 75% só para contratação intensiva de mão de obra formal",
   "cbs": "cobrança a partir de 01/01/2027",
   "divida_bruta_pib_pct": 83.7,
   "juros_12m_trilhoes_brl": 1.2,
-  "selic_pct": 13.75
+  "selic_pct": 13.75,
+  "csll_bancos": "20% para 25% a partir de abr/2027 (Lei nº 15.588/2026)",
+  "fonte_cide": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/governo-sanciona-pl-que-avanca-no-equilibrio-fiscal-e-corrige-distorcoes-tributarias"
  },
  "milei_x_lula": {
   "pobreza_mesma_regua_2024": {

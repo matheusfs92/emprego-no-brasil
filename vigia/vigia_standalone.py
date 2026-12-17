@@ -48,6 +48,10 @@ QUERIES = [
     # 16/12/2026: Hospital Pró-Matre Juazeiro/BA em monitoramento (salário atrasado 5 meses,
     # demitidos sem número, sem fechamento confirmado; sinal do radar trabalhista, pedido do Matheus)
     '"Pró-Matre" Juazeiro demissões OR fechamento OR salário OR hospital',
+    # 17/12/2026: Grupo GT (Caeté/MG) em monitoramento aprovado pelo
+    # Matheus (plano de RJ homologado 15/12/2026, ~400 funcionários,
+    # sem demissão/fechamento confirmado; fora da lista oficial)
+    '"Grupo GT" OR "GT Bios" OR Sebominas demissões OR fechamento OR falência OR trabalhadores',
 ]
 
 # Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
@@ -65,7 +69,7 @@ ESTAB_QUERIES = [
 # Empresas em monitoramento (fora das 61): novidade confirmada aqui DEVE acordar.
 MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras",
-              "pro-matre", "pró-matre"]
+              "pro-matre", "pró-matre", "grupo gt", "gt bios", "sebominas"]
 
 STRONG = ["fechamento", "fecha ", "fechar", "encerra", "encerramento",
           "demite", "demissoes", "demissao em massa", "demissao coletiva",

@@ -35,7 +35,11 @@ Baseline do já conhecido em 16/12/2026 (NÃO acorda repetido):
   - Grupo GT (Caeté/MG): plano de recuperação judicial homologado em
     15/12/2026, ~400 funcionários, sem demissão/fechamento confirmado
     (monitoramento aprovado pelo Matheus em 17/12/2026; falência,
-    demissão em massa, fechamento, atraso de salário ou leilão acordam).
+    demissão em massa, fechamento, atraso de salário ou leilão acordam);
+  - Qintess (São Paulo/SP): recuperação judicial aceita, ~1,5 mil
+    funcionários, sem demissão/fechamento confirmado (monitoramento
+    aprovado pelo Matheus em 17/12/2026; falência, demissão,
+    fechamento, novo atraso de salário ou leilão acordam).
 
 Uso:
   vigia_risco.py --test         # varre ao vivo e mostra classificação, sem gravar
@@ -106,6 +110,10 @@ QUERIES = [
     # 15/12/2026 em Caeté/MG, ~400 funcionários; aprovado pelo Matheus)
     ("monitorada-grupo-gt",
      '"Grupo GT" OR "GT Bios" OR Sebominas dívida OR "recuperação judicial" OR "salário atrasado" OR leilão OR falência OR demissões OR fechamento'),
+    # 17/12/2026: Qintess em monitoramento (RJ aceita, ~1,5 mil
+    # funcionários, sem demissão/fechamento confirmado; aprovado pelo Matheus)
+    ("monitorada-qintess",
+     'Qintess OR Cimcorp dívida OR "recuperação judicial" OR "salário atrasado" OR leilão OR falência OR demissões OR fechamento'),
 ]
 
 # Empresas nomeadas: (nome exibido, termos normalizados na manchete)
@@ -119,6 +127,7 @@ MONITORADAS = [
     ("Grupo Dolly", ["grupo dolly", "dolly"]),
     ("TV Cultura", ["tv cultura", "cultura tambem corta", "cultura corta funcionarios"]),
     ("Grupo GT (Caeté/MG)", ["grupo gt", "gt bios", "sebominas"]),
+    ("Qintess (São Paulo/SP)", ["qintess", "cimcorp"]),
     ("Medabil (já na lista oficial)", ["medabil"]),
 ]
 
@@ -241,6 +250,16 @@ def _baseline(head, empresa, tipos):
         if not forte_novo and "atraso_salario" not in tipos \
                 and "leilao_planta" not in tipos:
             return "Grupo GT: plano de RJ homologado em 15/12/2026 já conhecido, monitoramento"
+    if empresa and empresa.startswith("Qintess"):
+        # RJ aceita já conhecida; piora (falência/demissão/fechamento/
+        # novo atraso de salário/leilão) acorda como monitoramento.
+        piora = (forte_novo or "atraso_salario" in tipos
+                 or "leilao_planta" in tipos
+                 or any(x in head for x in ("demissao", "demissoes", "demite",
+                                            "demitidos", "desligamentos",
+                                            "layoff", "greve")))
+        if not piora:
+            return "Qintess: RJ aceita já conhecida, monitoramento"
     if empresa == "TV Cultura":
         tem_numero = bool(re.search(r"\d+\s*(demitid|funcionari|trabalhador|empregad)", head))
         if not tem_numero and "fechamento" not in head and "falencia" not in head:
@@ -488,6 +507,12 @@ CASOS_OFFLINE = [
     ("Com mais de 32 anos de história e 400 funcionários, Grupo GT tem plano de recuperação judicial homologado - CompreRural", "conhecido"),
     ("Grupo GT anuncia demissão em massa de funcionários em Caeté - Portal MG", "sinal"),
     ("GT Bios atrasa salários de funcionários e trabalhadores protestam - Portal MG", "sinal"),
+    # 17/12/2026: Qintess em monitoramento aprovado pelo Matheus:
+    # RJ aceita é baseline, piora (demissão/atraso/fechamento) acorda.
+    ("Qintess entra em recuperação judicial com dívida de R$ 497 milhões - Baguete", "conhecido"),
+    ("Qintess anuncia demissão em massa de funcionários - Portal TI", "sinal"),
+    ("Qintess atrasa salários de funcionários e sindicato protesta - Portal TI", "sinal"),
+    ("Cimcorp fecha unidade e demite trabalhadores - Portal TI", "sinal"),
 ]
 
 

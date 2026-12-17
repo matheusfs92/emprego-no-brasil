@@ -32,7 +32,7 @@ silêncio.
 Também confere a ATUALIZAÇÃO do site de emprego (17/12/2026, bug que o
 Matheus pegou: imagem e vídeo das 61 com texto/dados já nas 62, e o
 conferidor não avisou porque só testava se o link respondia): baixa ao
-vivo as imagens 3 partes + resumo e compara hash/tamanho com o pacote
+vivo as imagens 4 partes + resumo (legado 3) e compara hash/tamanho com o pacote
 atual; confere a identidade do vídeo (link, capa, texto e data têm que
 bater com o vídeo mais novo; nota "pendente" é erro); e barra texto
 velho de total/vagas/data nas seções principais quando o dados.json já
@@ -238,12 +238,20 @@ def conferir_video_site(timeout):
 # AJUSTE AQUI: onde ficam os pacotes de atualização e como as imagens do
 # site se chamam dentro de cada pacote.
 PASTA_PACOTES = os.path.expanduser("~/workspace")
-IMAGENS_SITE = {  # nome no site -> padrão do arquivo no pacote
-    "imagens/parte1de3.png": "caged-empresas-parte1de3-{data}.png",
-    "imagens/parte2de3.png": "caged-empresas-parte2de3-{data}.png",
-    "imagens/parte3de3.png": "caged-empresas-parte3de3-{data}.png",
-    "imagens/resumo.png": "caged-empresas-resumo-{data}.png",
-}
+def imagens_site(partes=4):
+    """Nome no site -> padrão do arquivo no pacote.
+
+    Padrão desde 17/12/2026: 4 partes. Site/pacote antigo em 3 partes
+    continua conferível (detectado pelo HTML em conferir_atualizacao).
+    """
+    mapa = {f"imagens/parte{i}de{partes}.png":
+            f"caged-empresas-parte{i}de{partes}-{{data}}.png"
+            for i in range(1, partes + 1)}
+    mapa["imagens/resumo.png"] = "caged-empresas-resumo-{data}.png"
+    return mapa
+
+
+IMAGENS_SITE = imagens_site(4)
 CAPA_VIDEO_SITE = "imagens/video-thumb.jpg"
 CAPA_VIDEO_PACOTE = "thumbnail-youtube-{data}.jpg"
 
@@ -319,11 +327,13 @@ def conferir_atualizacao(html, dados, baixar, pacote=None,
         erros.append(f"total atual '{total} empresas' não aparece nas "
                      "seções principais")
 
-    # 2) Imagens 3 partes + resumo: hash/tamanho ao vivo x pacote atual.
+    # 2) Imagens 4 partes + resumo (legado 3): hash/tamanho ao vivo x pacote.
+    partes_img = 4 if "parte1de4" in html else 3
+    detalhes["partes_imagens"] = partes_img
     pasta = achar_pacote(data_iso, pacote)
     detalhes["pacote"] = pasta
     imagens = {}
-    for rel, padrao in IMAGENS_SITE.items():
+    for rel, padrao in imagens_site(partes_img).items():
         item = {"site": rel}
         if rel not in html:
             erros.append(f"imagem {rel} não está referenciada na página")
@@ -471,7 +481,7 @@ def teste_offline():
 
         # Caso do bug: imagem parte1 velha (61) + vídeo antigo + pendente.
         vivo_bug = dict(arquivos)
-        vivo_bug["imagens/parte1de3.png"] = b"IMG61-parte1"
+        vivo_bug["imagens/parte1de4.png"] = b"IMG61-parte1"
         vivo_bug[CAPA_VIDEO_SITE] = b"CAPA61"
         r = conferir_atualizacao(
             pagina(61, "18.581", "16/12/2026", "WrSvfk4lkV0",

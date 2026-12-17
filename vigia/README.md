@@ -79,3 +79,28 @@ consulta/filtro, com teste antes de valer.
   R2 saiu em portal regional (Blog do Valente) que o Google News não indexa —
   nem busca direta pelo nome retorna; esse padrão continua dependendo da
   varredura diária com IA.
+
+- 17/12/2026: o vigia deixou passar 5 casos que a varredura com IA pegou
+  (RD Station, Senior Sistemas, Grupo Massa, Cybelar, Banco Sofisa —
+  crédito da IA, não do script). Auditoria achou: "Sindpd" fora do contexto
+  (Senior caía como ruído), "jornalista" no singular fora do contexto
+  (Grupo Massa), consultas genéricas que não alcançavam os sites dos
+  sindicatos e dedupe que falharia depois da entrada na lista ("na Senior",
+  "família Massa", "Sofisa", título genérico da Cybelar sem nome). Correções
+  em `vigia.py` e `vigia_standalone.py`: consultas dirigidas SINDPD/Sindpd
+  (+ `site:sindpd.org.br`, `site:sindpdsc.org.br`), Sindijor/FENAJ
+  (+ `site:fenaj.org.br`), bancários (`site:spbancarios.com.br`), rede que
+  fecha/fechou lojas no interior e padrões sem nome ("dispensa coletiva",
+  "onda de demissões"); contexto/termos fortes ampliados (sindpd, sindijor,
+  fenaj, jornalista/bancário no singular, demissões coletivas, dispensa
+  coletiva, demitiu/desligou etc.) com exclusões de esporte/política/concurso
+  reforçadas; conhecido (com alias) checado antes de monitoramento e de
+  palavra-chave, para manchete reciclada não virar sinal duplicado.
+  Teste reproduzível sem rede/estado: `python3 vigia.py --test-offline`
+  (manchetes reais dos 5 casos: novo antes da lista, conhecido depois;
+  ruído e genérico conferidos). Dry-run real em 17/12/2026: 1.826 itens,
+  Senior/Sofisa/Grupo Massa coletados como novo (lista ainda em 62 no
+  início da rodada) e título genérico da Cybelar como novo; RD Station só
+  aparece via `site:sindpdsc.org.br` e já como conhecido (lista em 67).
+  Limite honesto: sindicato/portal que o Google News não indexa continua
+  fora do alcance do script — a varredura diária com IA segue em paralelo.

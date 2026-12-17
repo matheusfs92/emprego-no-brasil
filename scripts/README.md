@@ -280,7 +280,7 @@ ffmpeg para vídeo).
 #### esteira-automatica/esteira.py — "script prepara tudo, você só confirma"
 - **Faz:** quando um vigia sinaliza, registra o sinal (sem duplicar) e prepara
   o **pacote completo em rascunho**: entrada para o `dados.json`/registro de
-  empresas **sem tocar no oficial**, imagens em 3 partes + resumo, legenda
+  empresas **sem tocar no oficial**, imagens em 4 partes + resumo, legenda
   Facebook + X (≤280 caracteres), vídeo curto, fonte arquivada, checklist de
   confirmação e roteiro de aplicação.
 - **Sozinho:** os hooks dos vigias chamam `registrar-sinal` automaticamente
@@ -323,9 +323,9 @@ ffmpeg para vídeo).
 
 ### 2.3 Geradores (imagens, legenda, vídeo, páginas)
 
-#### gerador-imagens/gerar_imagens.py — imagens em 3 partes + resumo
-- **Faz:** gera direto do `dados.json` as 3 partes da junção CAGED+empresas e
-  o resumo de Story. Lista completa e numerada, **sempre em 3 partes, lista
+#### gerador-imagens/gerar_imagens.py — imagens em 4 partes + resumo
+- **Faz:** gera direto do `dados.json` as 4 partes da junção CAGED+empresas e
+  o resumo de Story. Lista completa e numerada, **sempre em 4 partes (desde 17/12/2026; em 3 ficava muito longa), lista
   sempre em 30px** (item longo quebra de linha, nunca encolhe a fonte).
   Avisa se total/numeração/gráfico por estado não baterem. Não altera dados,
   não publica. Precisa de Pillow (`pip install Pillow`).
@@ -637,7 +637,7 @@ caso; o resumo geral é este:
    nacionais", nunca "Brasil" como estado), `atualizado_em` = hoje, fonte
    registrada. Atualize também o registro `empresas.md`.
 2. **Fonte arquivada:** `arquivo-fontes/arquivar_fontes.py` com a URL da matéria.
-3. **Imagens e legenda:** gerador de imagens (3 partes + resumo) e legenda
+3. **Imagens e legenda:** gerador de imagens (4 partes + resumo) e legenda
    automática — use os scripts, não faça na mão. Confira as imagens abertas:
    lista completa, 30px, total novo.
 4. **Vídeo:** vídeo curto do caso novo; na atualização completa, vídeo
@@ -682,7 +682,7 @@ curl -s -o /dev/null -w "%{http_code}\n" "https://matheusfs92.github.io/emprego-
 curl -s "https://matheusfs92.github.io/emprego-no-brasil/dados.json?v=AAAAMMDD" | head -c 500
 ```
 
-Confira, nos **dois** sites: imagens novas (3 partes + resumo, com
+Confira, nos **dois** sites: imagens novas (4 partes + resumo, com
 `?v=AAAAMMDD` no `index.html`), data de hoje, total novo, gráfico por estado
 somando o total, `dados.json` com total/data certos, vídeo do site igual ao
 mais recente do canal e a página temática certa atualizada. Erro que já

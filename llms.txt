@@ -41,6 +41,8 @@ O site foi dividido em página principal + páginas temáticas (15/12/2026). A p
 
 - `atualizado_em`, `autor`, `descricao`, `como_usar`, `endpoints`: metadados
 - `total_empresas`, `vagas_afetadas_aprox`: totais da lista de empresas
+  (em 2026-12-18: 69 empresas, ~22.509 vagas; contagens separadas:
+  14 estabelecimentos fechados, 23 quem investiu, 18 promessas)
 - `empresas`: lista completa, numerada, de empresas fechando/cortando vagas
   no Brasil (empresa, cidade_uf, vagas) — nenhuma de fora
 - `empresas_por_estado`: contagem por UF ("Casos nacionais" = sem UF única)
@@ -100,7 +102,7 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
   https://github.com/matheusfs92/emprego-no-brasil/tree/main/fontes
   Cite sempre a fonte original (`url_original`); a cópia é só para verificação.
 - `termometro_emprego`: índice didático 0-100 do projeto (CAGED, ritmo de fechamentos, rotatividade, serviços), com componentes e fórmula
-- `quem_investiu`: empresas que abriram/contrataram/investiram (contagem separada, não entra nas 67)
+- `quem_investiu`: empresas que abriram/contrataram/investiram (contagem separada, não entra nas 69)
 - `arquivo_promessas`: promessas de investimento/emprego x o que aconteceu, com status e fonte
 - `comparador_br_ar_mx`: Brasil x Argentina x México (inflação, desemprego, indústria, salário mínimo) com fonte oficial e período
 - `custo_vida_sao_leopoldo`: cesta básica DIEESE Porto Alegre e aluguel (São Leopoldo sem dado confiável ainda, referências rotuladas)

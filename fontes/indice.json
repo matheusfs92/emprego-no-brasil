@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-17T13:51:49-03:00",
- "total": 122,
+ "atualizado_em": "2026-12-18T10:20:56-03:00",
+ "total": 136,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -87,6 +87,20 @@
    "url_final": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2023/28072023-Segunda-Turma-devolve-a-primeira-instancia-execucao-fiscal-de-R--6-bilhoes-contra-a-Kia-Motors.aspx"
   },
   {
+   "empresa": "Asperbras",
+   "cidade_uf": "Penápolis/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.issoerio.com.br/2026/12/asperbras-fecha-2026-com-expansao-e.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-18T07:46:49-03:00",
+   "status": "arquivada",
+   "titulo": "Asperbras fecha 2026 com expansão e fortalece presença no mercado",
+   "copia": "copias/asperbras-f5175ecf.md",
+   "http": 200,
+   "detalhe": "5136 caracteres de texto extraídos.",
+   "url_final": "https://www.issoerio.com.br/2026/12/asperbras-fecha-2026-com-expansao-e.html"
+  },
+  {
    "empresa": "Babylândia",
    "cidade_uf": "Teresina/PI",
    "tipo": "empresa",
@@ -141,6 +155,62 @@
    "url_final": "https://www.acats.org.br/acats-noticias/bistek-amplia-presenca-em-florianopolis-com-nova-loja-no-bairro-itacorubi/"
   },
   {
+   "empresa": "Bradesco",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://spbancarios.com.br/12/2026/sindicato-protesta-demissoes-fechamento-agencias-bradesco",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:37:10-03:00",
+   "status": "arquivada",
+   "titulo": "Sindicato protesta contra demissões e fechamento de agências do Bradesco | Sindicato dos Bancários",
+   "copia": "copias/bradesco-06d42bc2.md",
+   "http": 200,
+   "detalhe": "4539 caracteres de texto extraídos.",
+   "url_final": "https://spbancarios.com.br/12/2026/sindicato-protesta-demissoes-fechamento-agencias-bradesco"
+  },
+  {
+   "empresa": "Bradesco",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://bancariosbh.org.br/conteudo/10609/sindicato-promove-ato-contra-demissoes-e-fechamentos-de-agencias-do-bradesco",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:37:31-03:00",
+   "status": "arquivada",
+   "titulo": "Sindicato promove ato contra demissões e fechamentos de agências do Bradesco | Notícias | Bancários BH e Região",
+   "copia": "copias/bradesco-b8fbab43.md",
+   "http": 200,
+   "detalhe": "3448 caracteres de texto extraídos.",
+   "url_final": "https://bancariosbh.org.br/conteudo/10609/sindicato-promove-ato-contra-demissoes-e-fechamentos-de-agencias-do-bradesco"
+  },
+  {
+   "empresa": "Bradesco",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.fetecsp.org.br/dia-nacional-de-luta-no-bradesco-mobiliza-sindicatos-da-fetec-sp-em-defesa-dos-empregos-e-por-melhores-condicoes-de-trabalho/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:37:35-03:00",
+   "status": "parcial",
+   "titulo": "Um momento, por favor…",
+   "copia": "copias/bradesco-797741d3.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.fetecsp.org.br/dia-nacional-de-luta-no-bradesco-mobiliza-sindicatos-da-fetec-sp-em-defesa-dos-empregos-e-por-melhores-condicoes-de-trabalho/"
+  },
+  {
+   "empresa": "Brasforma",
+   "cidade_uf": "São Paulo/SP",
+   "tipo": "empresa",
+   "url_original": "https://metalurgicos.org.br/noticias/estado-de-greve-na-brasforma-por-verbas-rescisorias-reajuste-salarial-e-liberdade-de-acesso-ao-rh/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-18T10:20:50-03:00",
+   "status": "arquivada",
+   "titulo": "Estado de greve na Brasforma por verbas rescisórias, reajuste salarial e liberdade de acesso ao RH – Sindicato dos Metalúrgicos de São Paulo e Mogi das Cruzes",
+   "copia": "copias/brasforma-8fb32961.md",
+   "http": 200,
+   "detalhe": "1081 caracteres de texto extraídos.",
+   "url_final": "https://metalurgicos.org.br/noticias/estado-de-greve-na-brasforma-por-verbas-rescisorias-reajuste-salarial-e-liberdade-de-acesso-ao-rh/"
+  },
+  {
    "empresa": "BrasPine (madeireira)",
    "cidade_uf": "Jaguariaíva e Telêmaco Borba/PR",
    "tipo": "empresa",
@@ -166,6 +236,20 @@
    "copia": null,
    "http": 403,
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "BYD (fábrica de baterias MG - promessa)",
+   "cidade_uf": "Vale do Jequitinhonha/MG",
+   "tipo": "empresa",
+   "url_original": "https://maisminas.com.br/noticias-mg/byd-prepara-fabrica-de-baterias-de-r-11-bilhoes-em-minas-gerais-para-usar-o-litio-extraido-no-vale-do-jequitinhonha/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-18T07:46:47-03:00",
+   "status": "arquivada",
+   "titulo": "BYD prepara fábrica de baterias de R$ 11 bilhões em Minas Gerais para usar o lítio extraído no Vale do Jequitinhonha",
+   "copia": "copias/byd-fabrica-de-baterias-mg-promessa-ec8a2c59.md",
+   "http": 200,
+   "detalhe": "5708 caracteres de texto extraídos.",
+   "url_final": "https://maisminas.com.br/noticias-mg/byd-prepara-fabrica-de-baterias-de-r-11-bilhoes-em-minas-gerais-para-usar-o-litio-extraido-no-vale-do-jequitinhonha/"
   },
   {
    "empresa": "BYD Camaçari — empregos prometidos x reais",
@@ -247,6 +331,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "CBPM/Valobras",
+   "cidade_uf": "Jacobina/BA",
+   "tipo": "empresa",
+   "url_original": "https://brasilmineral.com.br/noticias/cbpm-anuncia-nova-fabrica-de-clinquer-e-cimento-em-jacobina",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:45:55-03:00",
+   "status": "arquivada",
+   "titulo": "CIMENTO | CBPM anuncia nova fábrica de clínquer e cimento em Jacobina | BRASILMINERAL.COM.BR",
+   "copia": "copias/cbpm-valobras-b66305b2.md",
+   "http": 200,
+   "detalhe": "2842 caracteres de texto extraídos.",
+   "url_final": "https://brasilmineral.com.br/noticias/cbpm-anuncia-nova-fabrica-de-clinquer-e-cimento-em-jacobina"
+  },
+  {
    "empresa": "Cerâmica Incefra (Grupo Fragnani)",
    "cidade_uf": "Cordeirópolis/SP",
    "tipo": "empresa",
@@ -299,6 +397,34 @@
    "http": 200,
    "detalhe": "1851 caracteres de texto extraídos.",
    "url_final": "https://sindpd.org.br/2026/12/11/trabalhadores-demissao-em-massa-na-clicksign/"
+  },
+  {
+   "empresa": "CMPC Projeto Natureza",
+   "cidade_uf": "Barra do Ribeiro/RS",
+   "tipo": "empresa",
+   "url_original": "https://sul21.com.br/noticias/meio-ambiente/2026/12/moradores-de-itapua-alertam-para-impactos-da-nova-fabrica-de-celulose-da-cmpc/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:07:12-03:00",
+   "status": "arquivada",
+   "titulo": "Moradores de Itapuã alertam para impactos da nova fábrica de celulose da CMPC - Sul 21",
+   "copia": "copias/cmpc-projeto-natureza-e127516f.md",
+   "http": 200,
+   "detalhe": "6592 caracteres de texto extraídos.",
+   "url_final": "https://sul21.com.br/noticias/meio-ambiente/2026/12/moradores-de-itapua-alertam-para-impactos-da-nova-fabrica-de-celulose-da-cmpc/"
+  },
+  {
+   "empresa": "CMPC Projeto Natureza",
+   "cidade_uf": "Barra do Ribeiro/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.estado.rs.gov.br/governador-eduardo-leite-sanciona-lei-para-viabilizar-nova-unidade-da-cmpc-no-rio-grande-do-sul",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:07:14-03:00",
+   "status": "arquivada",
+   "titulo": "Governador Eduardo Leite sanciona lei para viabilizar nova unidade da CMPC no Rio Grande do Sul - Portal do Estado do Rio Grande do Sul",
+   "copia": "copias/cmpc-projeto-natureza-164df70a.md",
+   "http": 200,
+   "detalhe": "2665 caracteres de texto extraídos.",
+   "url_final": "https://www.estado.rs.gov.br/governador-eduardo-leite-sanciona-lei-para-viabilizar-nova-unidade-da-cmpc-no-rio-grande-do-sul"
   },
   {
    "empresa": "Cooperativa Agrária (complexo de frango - promessa)",
@@ -384,6 +510,33 @@
    "url_final": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2025/02/governo-federal-e-embraer-anunciam-r-20-bilhoes-em-investimentos-no-brasil-ate-2030"
   },
   {
+   "empresa": "Enerwatt e BYD Manaus (Codam)",
+   "cidade_uf": "Manaus/AM",
+   "tipo": "empresa",
+   "url_original": "https://www.manaus.am.gov.br/semcom/reuniao-codam-2026/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-18T07:46:53-03:00",
+   "status": "erro",
+   "titulo": null,
+   "copia": null,
+   "http": null,
+   "detalhe": "Falha ao baixar: Remote end closed connection without response"
+  },
+  {
+   "empresa": "Enerwatt e BYD Manaus (Codam)",
+   "cidade_uf": "Manaus/AM",
+   "tipo": "empresa",
+   "url_original": "https://fieam.org.br/sesi/codam-encerra-2026-com-recorde-historico-de-projetos-aprovados-e-destaca-importancia-da-qualificacao-profissional/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-18T07:47:16-03:00",
+   "status": "arquivada",
+   "titulo": "Codam encerra 2026 com recorde histórico de projetos aprovados e destaca importância da qualificação profissional - SESI",
+   "copia": "copias/enerwatt-e-byd-manaus-codam-6e7b5aa1.md",
+   "http": 200,
+   "detalhe": "7205 caracteres de texto extraídos.",
+   "url_final": "https://fieam.org.br/sesi/codam-encerra-2026-com-recorde-historico-de-projetos-aprovados-e-destaca-importancia-da-qualificacao-profissional/"
+  },
+  {
    "empresa": "Fernanda Yamamoto",
    "cidade_uf": "São Paulo/SP",
    "tipo": "empresa",
@@ -462,6 +615,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "GoodBom Supermercados",
+   "cidade_uf": "Hortolândia/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.hortolandia.sp.gov.br/2026/12/14/goodbom-inaugura-em-fevereiro-primeira-das-tres-novas-lojas-em-hortolandia/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:45:51-03:00",
+   "status": "arquivada",
+   "titulo": "https://www.hortolandia.sp.gov.br/wp-content/uploads/2026/12/14-12-2026-REUNIAO-PREFEITO-E-GOODBOM.jpg GoodBom inaugura em fevereiro primeira das três novas lojas em Hortolândia » Prefeitura de Hortolândia | Portal Oficial do Município",
+   "copia": "copias/goodbom-supermercados-e53d7f83.md",
+   "http": 200,
+   "detalhe": "4374 caracteres de texto extraídos.",
+   "url_final": "https://www.hortolandia.sp.gov.br/2026/12/14/goodbom-inaugura-em-fevereiro-primeira-das-tres-novas-lojas-em-hortolandia/"
   },
   {
    "empresa": "Grupo Bimbo",
@@ -1402,6 +1569,20 @@
    "url_final": "https://www.lrcadefenseconsulting.com/2026/12/taurus-inaugura-o-cerebro-tecnologico.html"
   },
   {
+   "empresa": "TIEC Brasil (fábrica de drones)",
+   "cidade_uf": "Conde/PB",
+   "tipo": "empresa",
+   "url_original": "https://conde.pb.gov.br/conde-tera-fabrica-de-drones-com-previsao-de-450-empregos-e-investimento-inicial-de-r-55-milhoes/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-17T19:45:48-03:00",
+   "status": "arquivada",
+   "titulo": "Conde terá fábrica de drones com previsão de 450 empregos e investimento inicial de R$ 55 milhões – Prefeitura de Conde - PB | Portal Oficial da Gestão Municipal",
+   "copia": "copias/tiec-brasil-fabrica-de-drones-42f033a4.md",
+   "http": 200,
+   "detalhe": "3360 caracteres de texto extraídos.",
+   "url_final": "https://conde.pb.gov.br/conde-tera-fabrica-de-drones-com-previsao-de-450-empregos-e-investimento-inicial-de-r-55-milhoes/"
+  },
+  {
    "empresa": "Toyota",
    "cidade_uf": "Indaiatuba/SP",
    "tipo": "empresa",
@@ -1576,6 +1757,20 @@
    "url_final": "https://radiofmsaojose.com.br/noticia/3062825/restaurante-tematico-faraos-do-vale-anuncia-fechamento-em-sao-jose-dos-campos"
   },
   {
+   "empresa": "Libanus Águas Claras",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "estabelecimento",
+   "url_original": "https://oportavoz.com.br/noticia/restaurante-libanus-fecha-unidade-de-aguas-claras-apos-14-anos-064eed27",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-18T10:20:53-03:00",
+   "status": "arquivada",
+   "titulo": "Restaurante Libanus fecha unidade de Águas Claras após 14 anos | O Porta-Voz DF",
+   "copia": "copias/libanus-aguas-claras-16a62cb6.md",
+   "http": 200,
+   "detalhe": "903 caracteres de texto extraídos.",
+   "url_final": "https://oportavoz.com.br/noticia/restaurante-libanus-fecha-unidade-de-aguas-claras-apos-14-anos-064eed27"
+  },
+  {
    "empresa": "Melindroso Bar",
    "cidade_uf": "Jaraguá do Sul/SC",
    "tipo": "estabelecimento",
@@ -1660,10 +1855,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 55,
+  "arquivada": 67,
   "sem_url_registrada": 40,
-  "parcial": 12,
+  "parcial": 13,
   "bloqueada": 12,
-  "erro": 3
+  "erro": 4
  }
 }

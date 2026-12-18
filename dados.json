@@ -2244,8 +2244,8 @@
         "data": "2026-12-16",
         "data_fonte": "2026-12-16",
         "empresa": "UnidaSul / Rissul",
-        "fonte_nome": "abc+ / Jornal NH",
-        "fonte_url": "https://bsky.app/profile/jornalnh.bsky.social/post/3n4skvdd7zp24",
+        "fonte_nome": "SuperVarejo",
+        "fonte_url": "https://supervarejo.com.br/varejo/rissul-anuncia-quarta-unidade-em-porto-alegre-rs-com-investimento-de-r-15-milhoes",
         "local": "Porto Alegre/RS (Protásio Alves, Urban Mall Protásio)",
         "o_que": "Quarta loja Rissul na capital, 1,8 mil m² de vendas, inauguração prevista para o 2º semestre de 2027",
         "status": "anunciado",
@@ -2458,8 +2458,8 @@
       {
         "data_fonte": "2026-12-14",
         "data_promessa": "2026-12-14",
-        "fonte_nome": "G1 (cópia Cristalina TV)",
-        "fonte_url": "https://cristalinatv.com.br/noticia/perto-da-chapada-dos-veadeiros-e-previsao-de-2-mil-postos-de-trabalho-veja-projeto-de-mineradora-que-preve-investir-r-417-bilhoes-em-terras-raras",
+        "fonte_nome": "Impacto Público / Jornal Opção",
+        "fonte_url": "https://impactopub.com/2026/12/18/terras-raras-aclara-mantem-investimento-de-r-417-bilhoes-em-nova-roma-e-preve-iniciar-operacoes-em-2029-apesar-de-autuacoes-ambientais/",
         "o_que_aconteceu": "Projeto Carina em licenciamento ambiental; operação estimada 2028–2029. Valor é plano, não gasto executado.",
         "promessa": "Terras raras em Nova Roma/GO: R$ 4,17 bilhões previstos, ~2 mil postos na construção e 600 empregos diretos na operação",
         "quem_prometeu": "Aclara Resources",
@@ -2808,17 +2808,6 @@
         "url": "https://www.jobbol.com.br/vaga/190538-soldador-mig"
       },
       {
-        "cargo": "Mecânico I (mecânica diesel Scania)",
-        "cidade": "Sapucaia do Sul/RS",
-        "coletado_em": "2026-12-15",
-        "empresa": "Codema / Suvesa Sapucaia do Sul (concessionária Scania)",
-        "fonte": "ApplyTOP (agregador do anúncio da empresa)",
-        "obs": "Manutenção preventiva e corretiva diesel, diagnósticos SDP3; formação técnica em mecânica/mecatrônica/elétrica/eletrônica é diferencial; disponibilidade para turnos e viagens; VA de R$ 500 e refeitório anunciados.",
-        "publicado_em": "2026-12-14",
-        "salario": "não informado",
-        "url": "https://applytop.com/job/mecanico-i-YrfIFmOJea_tyoq4Dd5vx-DXtVokPYQdrhRB"
-      },
-      {
         "cargo": "Operador de Produção — todos os turnos (escala 5x2)",
         "cidade": "Esteio/RS",
         "coletado_em": "2026-12-15",
@@ -2909,7 +2898,7 @@
     ],
     "notas": [
       "Critério: só anúncios de indústria/ofício manual publicados em dez/2026 (02–14/12), com cidade na região pedida e URL pública verificável; duplicatas de agregadores e vagas antigas (out/nov) foram descartadas.",
-      "15 anúncios listados. Não foi achada vaga atual verificável com fonte direta em Sapiranga, Ivoti e Estância Velha nesta coleta — só listagens de agregadores sem data/link direto confiável (ex.: auxiliar de produção em Ivoti/Estância Velha), que foram excluídas para não publicar vaga vencida ou duplicada.",
+      "14 anúncios listados (vaga Mecânico I removida em 18/12/2026: anúncio expirado, HTTP 410). Não foi achada vaga atual verificável com fonte direta em Sapiranga, Ivoti e Estância Velha nesta coleta — só listagens de agregadores sem data/link direto confiável (ex.: auxiliar de produção em Ivoti/Estância Velha), que foram excluídas para não publicar vaga vencida ou duplicada.",
       "Vaga pode ser preenchida a qualquer momento: conferir o link antes de divulgar e atualizar/remover as vencidas. Salário 'não informado' é o que o anúncio diz — nenhum valor foi estimado.",
       "As vagas do Sine/FGTAS por cidade não são listadas publicamente sem login (Emprega Brasil/Carteira de Trabalho Digital ou presencial); por isso o Sine entra em 'onde_procurar', não vaga a vaga."
     ]

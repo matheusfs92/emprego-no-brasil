@@ -4,7 +4,8 @@ Site e dados de emprego no Brasil, mantidos por Matheus Farias (@matheusfs1992):
 
 - Site: https://matheusfs92.github.io/emprego-no-brasil/
 - API (JSON): https://matheusfs92.github.io/emprego-no-brasil/dados.json
-- Atualizado em: 2026-12-17 · 67 empresas · ~19.169 vagas afetadas
+- Atualizado em: 2026-12-18 · 69 empresas · ~22.509 vagas afetadas
+- Contagens separadas: 14 estabelecimentos fechados · 23 quem investiu · 18 promessas acompanhadas
 
 Os arquivos `script-do-matheus.txt` e `script-do-matheus-simples.txt` guardam as instruções completas do projeto, para reconstruir tudo em qualquer IA.
 

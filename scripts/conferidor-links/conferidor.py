@@ -266,12 +266,48 @@ def baixar_bytes(url, timeout):
         return r.read(20_000_000)
 
 
-def achar_pacote(data_iso, pacote=None):
-    """Pasta do pacote da atualização daquela data (ou a indicada)."""
+def _pacote_nao_publicado(pasta):
+    """Pacote preparado/aguardando autorização não é referência do site."""
+    for nome in ("pacote.md", "PACOTE.md", "README.md"):
+        caminho = os.path.join(pasta, nome)
+        if os.path.isfile(caminho):
+            try:
+                texto = open(caminho, encoding="utf-8", errors="ignore").read().lower()
+            except OSError:
+                continue
+            if any(m in texto for m in ("não publicado", "nao publicado",
+                    "não aplicar", "nao aplicar", "aguardando autorização",
+                    "aguardando autorizacao", "deixa pra amanhã",
+                    "deixa para amanhã")):
+                return True
+    return False
+
+
+def achar_pacote(data_iso, pacote=None, total=None):
+    """Pasta do pacote PUBLICADO daquela data/total (ou a indicada).
+
+    Regra 18/12/2026: pacote preparado e não publicado (ex.: 68 pronto
+    enquanto dados.json segue em 67) é ignorado — nunca vira referência
+    e não gera falso 'imagem divergente' contra o site ainda em 67.
+    """
     if pacote:
-        return pacote if os.path.isdir(pacote) else None
+        if not os.path.isdir(pacote) or _pacote_nao_publicado(pacote):
+            return None
+        m = re.search(r"atualizacao-(\d+)-", os.path.basename(pacote.rstrip("/")))
+        if total is not None and m and int(m.group(1)) != int(total):
+            return None
+        return pacote
     achados = sorted(glob.glob(os.path.join(
         PASTA_PACOTES, f"atualizacao-*-{data_iso}")))
+    # Primeiro o total exato do dados.json publicado.
+    if total is not None:
+        exato = os.path.join(PASTA_PACOTES, f"atualizacao-{int(total)}-{data_iso}")
+        if os.path.isdir(exato) and not _pacote_nao_publicado(exato):
+            return exato
+        achados = [a for a in achados
+                   if not (m := re.search(r"atualizacao-(\d+)-", os.path.basename(a)))
+                   or int(m.group(1)) == int(total)]
+    achados = [a for a in achados if not _pacote_nao_publicado(a)]
     return achados[-1] if achados else None
 
 
@@ -330,7 +366,7 @@ def conferir_atualizacao(html, dados, baixar, pacote=None,
     # 2) Imagens 4 partes + resumo (legado 3): hash/tamanho ao vivo x pacote.
     partes_img = 4 if "parte1de4" in html else 3
     detalhes["partes_imagens"] = partes_img
-    pasta = achar_pacote(data_iso, pacote)
+    pasta = achar_pacote(data_iso, pacote, total=total)
     detalhes["pacote"] = pasta
     imagens = {}
     for rel, padrao in imagens_site(partes_img).items():
@@ -503,6 +539,26 @@ def teste_offline():
         print("teste site corrigido:", r2["status"], r2["erros"])
         if r2["status"] != "ok":
             falhas.append("site corrigido não passou")
+        # Pacote 68 preparado/não publicado ao lado do 67 publicado:
+        # conferidor ignora o 68 e segue comparando com o pacote do total.
+        global PASTA_PACOTES
+        anterior = PASTA_PACOTES
+        try:
+            PASTA_PACOTES = pasta
+            nao_pub = os.path.join(pasta, "atualizacao-63-2026-12-17")
+            os.makedirs(nao_pub)
+            with open(os.path.join(nao_pub, "pacote.md"), "w") as f:
+                f.write("Preparado, não publicado. Aguardando autorização.")
+            with open(os.path.join(nao_pub, "caged-empresas-resumo-2026-12-17.png"), "wb") as f:
+                f.write(b"RESUMO-NAO-PUBLICADO")
+            escolhido = achar_pacote("2026-12-17", total=62)
+            print("teste pacote não publicado ignorado:", escolhido)
+            if escolhido != pacote:
+                falhas.append("pacote não publicado não foi ignorado")
+            if achar_pacote("2026-12-17", pacote=nao_pub, total=62) is not None:
+                falhas.append("pacote explícito não publicado foi aceito")
+        finally:
+            PASTA_PACOTES = anterior
     print("teste offline:", "FALHOU " + str(falhas) if falhas else "OK")
     return len(falhas)
 

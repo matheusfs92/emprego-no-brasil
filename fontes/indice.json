@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-18T10:20:56-03:00",
- "total": 136,
+ "atualizado_em": "2026-12-19T13:07:08-03:00",
+ "total": 151,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -263,6 +263,34 @@
    "copia": null,
    "http": 500,
    "detalhe": "Site respondeu HTTP 500 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "BYD fabrica veiculos comerciais eletricos promessa",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://canalve.com.br/byd-fabrica-1-bilhao-comerciais-eletricos/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T03:11:44-03:00",
+   "status": "arquivada",
+   "titulo": "BYD cria fábrica de R$ 1 bilhão para veículos comerciais elétricos",
+   "copia": "copias/byd-fabrica-veiculos-comerciais-eletricos-promessa-1b4fd320.md",
+   "http": 200,
+   "detalhe": "3801 caracteres de texto extraídos.",
+   "url_final": "https://canalve.com.br/byd-fabrica-1-bilhao-comerciais-eletricos/"
+  },
+  {
+   "empresa": "BYD veículos comerciais elétricos",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://canalve.com.br/byd-fabrica-1-bilhao-comerciais-eletricos/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T13:07:06-03:00",
+   "status": "arquivada",
+   "titulo": "BYD cria fábrica de R$ 1 bilhão para veículos comerciais elétricos",
+   "copia": "copias/byd-veiculos-comerciais-eletricos-1b4fd320.md",
+   "http": 200,
+   "detalhe": "3801 caracteres de texto extraídos.",
+   "url_final": "https://canalve.com.br/byd-fabrica-1-bilhao-comerciais-eletricos/"
   },
   {
    "empresa": "Cabo Verde Mineração",
@@ -563,6 +591,20 @@
    "detalhe": "Falha ao baixar: <urlopen error Tunnel connection failed: 403 Forbidden>"
   },
   {
+   "empresa": "Frigorífico 3 Irmãos",
+   "cidade_uf": "Braço do Norte/SC",
+   "tipo": "empresa",
+   "url_original": "https://facebook.com/100064142160771/posts/pfbid0pqVxHWE4mArYBK9w8KBmGFBdvuMv4wEmLq3JxFzAkPncmpswXVUdqhErbW8GH3VUl/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T10:52:07-03:00",
+   "status": "parcial",
+   "titulo": "Frigorífico 3 Irmãos encerra... - Portal Bn Noticias",
+   "copia": "copias/frigorifico-3-irmaos-b6c4a3f5.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.facebook.com/100064142160771/posts/pfbid0pqVxHWE4mArYBK9w8KBmGFBdvuMv4wEmLq3JxFzAkPncmpswXVUdqhErbW8GH3VUl/"
+  },
+  {
    "empresa": "Galapagos Capital",
    "cidade_uf": "Brasil",
    "tipo": "empresa",
@@ -591,6 +633,20 @@
    "url_final": "https://www.gov.br/planalto/pt-br/vice-presidencia/central-de-conteudo/noticias/2026/gm-amplia-para-r-10-5-bilhoes-seu-plano-de-investimentos-no-brasil-ate-2028"
   },
   {
+   "empresa": "General Motors PACE Horizonte investimento",
+   "cidade_uf": "Horizonte/CE",
+   "tipo": "empresa",
+   "url_original": "https://news.chevrolet.com.br/newsroom.detail.html/Pages/news/br/pt/2026/dec/1218-gmnext.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T03:11:34-03:00",
+   "status": "arquivada",
+   "titulo": "General Motors anuncia aquisição da PACE e investimento adicional de R$ 1,4 bilhão no Brasil",
+   "copia": "copias/general-motors-pace-horizonte-investimento-b180f623.md",
+   "http": 200,
+   "detalhe": "4750 caracteres de texto extraídos.",
+   "url_final": "https://news.chevrolet.com.br/newsroom.detail.html/Pages/news/br/pt/2026/dec/1218-gmnext.html"
+  },
+  {
    "empresa": "Gerdau",
    "cidade_uf": "Divinópolis/MG",
    "tipo": "empresa",
@@ -615,6 +671,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "GM / PACE (promessa)",
+   "cidade_uf": "Horizonte/CE",
+   "tipo": "empresa",
+   "url_original": "https://news.chevrolet.com.br/newsroom.detail.html/Pages/news/br/pt/2026/dec/1218-gmnext.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T10:52:10-03:00",
+   "status": "arquivada",
+   "titulo": "General Motors anuncia aquisição da PACE e investimento adicional de R$ 1,4 bilhão no Brasil",
+   "copia": "copias/gm-pace-promessa-b180f623.md",
+   "http": 200,
+   "detalhe": "4750 caracteres de texto extraídos.",
+   "url_final": "https://news.chevrolet.com.br/newsroom.detail.html/Pages/news/br/pt/2026/dec/1218-gmnext.html"
   },
   {
    "empresa": "GoodBom Supermercados",
@@ -1037,6 +1107,20 @@
    "url_final": "https://marcalegal.com.br/logistica/lavoro-busca-guinada-radical-em-estrategia-de-recuperacao-e-encolhe-ainda-mais-para-sobreviver/"
   },
   {
+   "empresa": "Lepper",
+   "cidade_uf": "Joinville/SC",
+   "tipo": "empresa",
+   "url_original": "https://www.joinvilleonline.com.br/noticia/lepper-encerra-producao-em-fabrica-centenaria-de-joinville-e-mantem-marca-no-mercado",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-18T10:50:28-03:00",
+   "status": "arquivada",
+   "titulo": "Lepper encerra produção em fábrica centenária de Joinville e mantém marca no mercado",
+   "copia": "copias/lepper-894675c4.md",
+   "http": 200,
+   "detalhe": "3325 caracteres de texto extraídos.",
+   "url_final": "https://www.joinvilleonline.com.br/noticia/lepper-encerra-producao-em-fabrica-centenaria-de-joinville-e-mantem-marca-no-mercado"
+  },
+  {
    "empresa": "Lunelli (têxtil)",
    "cidade_uf": "Luiz Alves/SC",
    "tipo": "empresa",
@@ -1253,6 +1337,34 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Obramax",
+   "cidade_uf": "Campo Grande/RJ",
+   "tipo": "empresa",
+   "url_original": "https://jornalmetropolitanorio.com.br/obramax-inaugura-setima-loja-no-rio-de-janeiro-e-alcanca-marca-de-20-unidades-no-brasil/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T13:07:00-03:00",
+   "status": "arquivada",
+   "titulo": "OBRAMAX INAUGURA SÉTIMA LOJA NO RIO DE JANEIRO E ALCANÇA MARCA DE 20 UNIDADES NO BRASIL - Metropolitano Rio",
+   "copia": "copias/obramax-85125b2d.md",
+   "http": 200,
+   "detalhe": "7592 caracteres de texto extraídos.",
+   "url_final": "https://jornalmetropolitanorio.com.br/obramax-inaugura-setima-loja-no-rio-de-janeiro-e-alcanca-marca-de-20-unidades-no-brasil/"
+  },
+  {
+   "empresa": "Obramax Campo Grande Rio",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "empresa",
+   "url_original": "https://jornalmetropolitanorio.com.br/obramax-inaugura-setima-loja-no-rio-de-janeiro-e-alcanca-marca-de-20-unidades-no-brasil/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T03:11:41-03:00",
+   "status": "arquivada",
+   "titulo": "OBRAMAX INAUGURA SÉTIMA LOJA NO RIO DE JANEIRO E ALCANÇA MARCA DE 20 UNIDADES NO BRASIL - Metropolitano Rio",
+   "copia": "copias/obramax-campo-grande-rio-85125b2d.md",
+   "http": 200,
+   "detalhe": "7592 caracteres de texto extraídos.",
+   "url_final": "https://jornalmetropolitanorio.com.br/obramax-inaugura-setima-loja-no-rio-de-janeiro-e-alcanca-marca-de-20-unidades-no-brasil/"
+  },
+  {
    "empresa": "Parker Hannifin",
    "cidade_uf": "Jacareí/SP",
    "tipo": "empresa",
@@ -1264,6 +1376,34 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Parks Data Centers",
+   "cidade_uf": "Cachoeirinha/RS",
+   "tipo": "empresa",
+   "url_original": "https://ipesi.com.br/parks-data-centers-sera-inaugurado-em-cachoeirinha-rs/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T13:06:57-03:00",
+   "status": "arquivada",
+   "titulo": "Parks Data Centers será inaugurado em Cachoeirinha (RS) | Ipesi",
+   "copia": "copias/parks-data-centers-58eff3aa.md",
+   "http": 200,
+   "detalhe": "6707 caracteres de texto extraídos.",
+   "url_final": "https://ipesi.com.br/parks-data-centers-sera-inaugurado-em-cachoeirinha-rs/"
+  },
+  {
+   "empresa": "Parks Data Centers Cachoeirinha",
+   "cidade_uf": "Cachoeirinha/RS",
+   "tipo": "empresa",
+   "url_original": "https://ipesi.com.br/parks-data-centers-sera-inaugurado-em-cachoeirinha-rs/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T03:11:38-03:00",
+   "status": "arquivada",
+   "titulo": "Parks Data Centers será inaugurado em Cachoeirinha (RS) | Ipesi",
+   "copia": "copias/parks-data-centers-cachoeirinha-58eff3aa.md",
+   "http": 200,
+   "detalhe": "6707 caracteres de texto extraídos.",
+   "url_final": "https://ipesi.com.br/parks-data-centers-sera-inaugurado-em-cachoeirinha-rs/"
   },
   {
    "empresa": "Preta Cat Café",
@@ -1375,6 +1515,46 @@
    "http": 200,
    "detalhe": "2560 caracteres de texto extraídos.",
    "url_final": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/09/em-reuniao-com-o-governo-federal-renault-geely-do-brasil-anuncia-novo-ciclo-de-r-2-bilhoes-em-investimentos"
+  },
+  {
+   "empresa": "Rota 2 de Julho",
+   "cidade_uf": "Bahia",
+   "tipo": "empresa",
+   "url_original": "https://www.reuters.com/pt/economia/KDKNYZ346FMXNORJGTTNJXXQUM-2026-12-18/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T13:07:04-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 401,
+   "detalhe": "Site respondeu HTTP 401 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Rota 2 de Julho BTG concessao Bahia",
+   "cidade_uf": "Bahia",
+   "tipo": "empresa",
+   "url_original": "https://www.reuters.com/pt/economia/KDKNYZ346FMXNORJGTTNJXXQUM-2026-12-18/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T03:11:36-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 401,
+   "detalhe": "Site respondeu HTTP 401 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Rota 2 de Julho Ministerio Transportes",
+   "cidade_uf": "Bahia",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/transportes/pt-br/canais_atendimento/avisos-de-pauta/2026/12/rota-2-de-julho-corredor-estrategico-para-a-economia-baiana-vai-a-leilao-nesta-sexta-18-na-b3-em-sao-paulo",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T03:11:53-03:00",
+   "status": "arquivada",
+   "titulo": "Rota 2 de Julho: corredor estratégico para a economia baiana vai a leilão nesta sexta (18) na B3, em São Paulo",
+   "copia": "copias/rota-2-de-julho-ministerio-transportes-e5aede2f.md",
+   "http": 200,
+   "detalhe": "1539 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/transportes/pt-br/canais_atendimento/avisos-de-pauta/2026/12/rota-2-de-julho-corredor-estrategico-para-a-economia-baiana-vai-a-leilao-nesta-sexta-18-na-b3-em-sao-paulo"
   },
   {
    "empresa": "Rotavi Industrial (ferroligas/silício metálico)",
@@ -1581,6 +1761,34 @@
    "http": 200,
    "detalhe": "3360 caracteres de texto extraídos.",
    "url_final": "https://conde.pb.gov.br/conde-tera-fabrica-de-drones-com-previsao-de-450-empregos-e-investimento-inicial-de-r-55-milhoes/"
+  },
+  {
+   "empresa": "Tilápia brasileira Embrapa",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.embrapa.br/busca-de-noticias/-/noticia/150766279/embrapa-propoe-estrategias-para-fortalecer-a-competitividade-da-tilapia-brasileira",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T13:06:50-03:00",
+   "status": "arquivada",
+   "titulo": "Embrapa propõe estratégias para fortalecer a competitividade da tilápia brasileira - Embrapa propõe estratégias para fortalecer a competitividade da tilápia brasileira - Portal Embrapa",
+   "copia": "copias/tilapia-brasileira-embrapa-7815b289.md",
+   "http": 200,
+   "detalhe": "12000 caracteres de texto extraídos.",
+   "url_final": "https://www.embrapa.br/busca-de-noticias/-/noticia/150766279/embrapa-propoe-estrategias-para-fortalecer-a-competitividade-da-tilapia-brasileira"
+  },
+  {
+   "empresa": "Tilápia do Vietnã",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.agrolink.com.br/noticias/tilapia-do-vietna-aumenta-pressao-sobre-frigorificos_522486.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T13:06:47-03:00",
+   "status": "arquivada",
+   "titulo": "Tilápia do Vietnã aumenta pressão sobre frigoríficos",
+   "copia": "copias/tilapia-do-vietna-89fbf71d.md",
+   "http": 200,
+   "detalhe": "3573 caracteres de texto extraídos.",
+   "url_final": "https://www.agrolink.com.br/noticias/tilapia-do-vietna-aumenta-pressao-sobre-frigorificos_522486.html"
   },
   {
    "empresa": "Toyota",
@@ -1855,10 +2063,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 67,
+  "arquivada": 79,
   "sem_url_registrada": 40,
-  "parcial": 13,
-  "bloqueada": 12,
+  "parcial": 14,
+  "bloqueada": 14,
   "erro": 4
  }
 }

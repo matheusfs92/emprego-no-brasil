@@ -86,6 +86,15 @@ METADADOS = {
  60:("Saindo do Brasil / encerrando operação","2026-12","falência decretada em 14/12/2026"),
  61:("Cortando vagas / demitindo","2026-12","protesto/notícia em 14/12/2026; demissões a partir de 20/08/2026"),
  62:("Fechando fábrica / unidade","2026-12","falência decretada em 03/06/2026; fábrica leiloada em nov/2026; notícia/varredura em dez/2026"),
+ 63:("Cortando vagas / demitindo","2026-12","demissões relatadas ao SINDPD/SC em 12/12/2026"),
+ 64:("Cortando vagas / demitindo","2026-12","demissões coletivas denunciadas em 11/12/2026"),
+ 65:("Cortando vagas / demitindo","2026-11","cortes desde 19/11/2026, nova rodada no início de dez/2026"),
+ 66:("Fechando lojas / varejo","2026-12","8 lojas fechadas em out/2026 + São Manuel/SP em dez/2026"),
+ 67:("Cortando vagas / demitindo","2026-12","demissões em reunião coletiva em 11/12/2026"),
+ 68:("Cortando vagas / demitindo","2026-12","redução acumulada de 12 meses até set/2026 (não é corte único)"),
+ 69:("Cortando vagas / demitindo","2026-12","assembleia em 07/12/2026, estado de greve por verbas rescisórias dos 140 demitidos; data/motivo das demissões não informados"),
+ 70:("Fechando fábrica / unidade","2026-12","operações fabris encerradas em meados de nov/2026; noticiado em 17/12/2026"),
+ 71:("Fechando fábrica / unidade","2026-12","encerramento anunciado em 18/12/2026, após quase 30 anos"),
 }
 
 # cidade_uf (como está no dados.json) -> (lat, lon) aproximados do município
@@ -115,11 +124,14 @@ COORDENADAS = {
  "Várzea da Palma/MG":(-17.60,-44.73),"Nazaré/BA":(-13.04,-39.01),
  "Salvador/BA":(-12.97,-38.50),"Manaus/AM":(-3.12,-60.02),
  "Monte Belo do Sul/RS":(-29.16,-51.63),
+ "Florianópolis/SC":(-27.59,-48.55),"Blumenau/SC":(-26.92,-49.07),
+ "Joinville/SC":(-26.30,-48.85),"Braço do Norte/SC":(-28.27,-49.16),
 }
 # Cabo Verde Mineração também é "MG" no dados.json; coordenada própria por n:
 COORD_POR_N = {14:(-21.47,-46.35)}  # Cabo Verde/Muzambinho-MG
 # Sem cidade única: nunca inventar coordenada
-SEM_CIDADE_UNICA = {"Brasil","Norte/Nordeste","SP/MG/GO","Belo Horizonte/MG e Brasília/DF"}
+SEM_CIDADE_UNICA = {"Brasil","Norte/Nordeste","SP/MG/GO","Belo Horizonte/MG e Brasília/DF",
+ "Paraná (várias cidades)","Interior de SP (várias cidades)"}
 
 # Contorno simplificado do Brasil (lon, lat), só para referência visual
 BRASIL = [(-51.5,4.4),(-50.0,0.5),(-44.0,-2.5),(-41.0,-2.9),(-38.5,-4.6),

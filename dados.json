@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-18",
+ "atualizado_em": "2026-12-19",
  "autor": "Matheus Farias (@matheusfs1992)",
  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
  "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
@@ -11,8 +11,8 @@
   "repositorio": "https://github.com/matheusfs92/emprego-no-brasil"
  },
  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
- "total_empresas": 69,
- "vagas_afetadas_aprox": 22509,
+ "total_empresas": 71,
+ "vagas_afetadas_aprox": 23009,
  "caged": {
   "mes": "2026-10",
   "saldo": 3271,
@@ -451,14 +451,26 @@
    "n": 68,
    "empresa": "Bradesco",
    "cidade_uf": "Brasil",
-   "vagas": "3200",
-   "nova": true
+   "vagas": "3200"
   },
   {
    "n": 69,
    "empresa": "Brasforma",
    "cidade_uf": "São Paulo/SP",
-   "vagas": "140",
+   "vagas": "140"
+  },
+  {
+   "n": 70,
+   "empresa": "Lepper",
+   "cidade_uf": "Joinville/SC",
+   "vagas": "~400",
+   "nova": true
+  },
+  {
+   "n": 71,
+   "empresa": "Frigorífico 3 Irmãos",
+   "cidade_uf": "Braço do Norte/SC",
+   "vagas": "~100",
    "nova": true
   }
  ],
@@ -469,7 +481,7 @@
  },
  "fontes": {
   "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",
-  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 18/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
+  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 19/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
   "rotatividade": "Método DIEESE a partir do Novo CAGED (movimentação total, incluindo pedidos de demissão)",
   "moradores_de_rua": "OBPopRua/UFMG a partir do CadÚnico (cadastro, não censo; parte da alta é melhor registro)",
   "volume_servicos": "PMS/IBGE, variação anual; outubro/2026 -1,3% ano contra ano",
@@ -561,7 +573,7 @@
   "SP": 17,
   "MG": 12,
   "Casos nacionais": 13,
-  "SC": 8,
+  "SC": 10,
   "RS": 5,
   "PR": 4,
   "MS": 3,
@@ -571,6 +583,11 @@
   "AM": 1
  },
  "noticias_relevantes": [
+  {
+   "data": "2026-12-19",
+   "titulo": "71 empresas fechando ou cortando no Brasil",
+   "detalhe": "Atualização de 19/12/2026 com ~23.009 vagas afetadas. Entraram a Lepper (Joinville/SC, ~400; fábrica centenária de 1907 encerrada, marca de cama, mesa e banho continua) e o Frigorífico 3 Irmãos (Braço do Norte/SC, ~100; encerramento anunciado em 18/12 após quase 30 anos). Novembro e dezembro somam 54 dos 71 casos; Santa Catarina vai a 10. Concorrência dos importados ganha o 2º caso: tilápia do Vietnã (374 t em 2025 para 12.521 t de jan a out/2026), sem fechamento confirmado. Quem investiu vai a 25 com Parks Data Centers (Cachoeirinha/RS) e Obramax (Campo Grande/RJ). Promessas vão a 21 com GM/PACE (Horizonte/CE), Rota 2 de Julho (BA) e BYD veículos comerciais elétricos."
+  },
   {
    "data": "2026-12-18",
    "titulo": "69 empresas fechando ou cortando no Brasil",
@@ -893,7 +910,7 @@
   }
  },
  "estabelecimentos_fechados": {
-  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 69 empresas principais nem nas vagas afetadas.",
+  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 71 empresas principais nem nas vagas afetadas.",
   "total": 14,
   "casos": [
    {
@@ -1127,7 +1144,7 @@
  },
  "concorrencia_importados": {
   "descricao": "Casos em que a importação/concorrência estrangeira pressiona a indústria brasileira: importação disparando, imposto que favorece o produto importado pronto contra a matéria-prima nacional, fábrica brasileira parando ou cortando vagas. É seção de contexto: as empresas citadas podem já estar na lista principal (total_empresas) — não é contagem nova nem soma vagas.",
-  "total_casos": 1,
+  "total_casos": 2,
   "casos": [
    {
     "empresa": "Mangels",
@@ -1150,13 +1167,36 @@
     "outro_lado": "As distribuidoras (Sindigás) dizem que foram à China por preço e garantia de entrega, na corrida pela demanda do programa Gás do Povo (15 milhões de famílias). A Mangels diz ter capacidade de sobra (2,28 milhões de botijões/ano) e comprar o aço de fornecedores nacionais.",
     "fonte": "Folha de S.Paulo, 04/12/2026, com dados do Sindigás (Sindicato Nacional das Empresas Distribuidoras de GLP)",
     "data": "2026-12-04"
+   },
+   {
+    "empresa": "Frigoríficos brasileiros de tilápia (concorrência do Vietnã)",
+    "setor": "Filé de tilápia congelado",
+    "cidade_uf": "Brasil",
+    "ja_na_lista_principal": false,
+    "o_que_aconteceu": "A importação de tilápia do Vietnã disparou: de 374 toneladas em 2025 para 12.521 toneladas de janeiro a outubro de 2026, pressionando os frigoríficos brasileiros. O Brasil é o principal destino, com 46% das exportações vietnamitas do produto, e o volume importado equivale a cerca de 12,5% da produção brasileira estimada de filé congelado. Sem fechamento nem corte de vagas confirmado até 19/12/2026 — é pressão sobre o setor, não soma empresas nem vagas na lista principal.",
+    "numeros": {
+     "importacao_vietna_2025_toneladas": 374,
+     "importacao_vietna_jan_out_2026_toneladas": 12521,
+     "participacao_brasil_destino_exportacoes_vietnamitas_pct": 46,
+     "equivalencia_producao_brasileira_file_congelado_pct": 12.5,
+     "preco_vietnamita_com_frete_e_tributos_brl_kg": "25,42 a 28,73",
+     "custo_producao_brasileiro_aprox_brl_kg_cna": 30,
+     "imposto_importacao_pct": 9,
+     "pis_cofins": "zero"
+    },
+    "disputa": "O produto vietnamita chega ao Brasil entre R$ 25,42 e R$ 28,73/kg já com frete e tributos, abaixo do custo de produção brasileiro de cerca de R$ 30/kg estimado pela CNA. O imposto de importação é de 9% e o PIS/Cofins é zero.",
+    "outro_lado": "A Embrapa propõe estratégias para fortalecer a competitividade da tilápia brasileira. Até 19/12/2026 não há fechamento de frigorífico nem corte de vagas confirmado por essa concorrência nas fontes consultadas.",
+    "fonte": "Agrolink (pressão sobre frigoríficos) e Embrapa (estratégias de competitividade)",
+    "fonte_url": "https://www.agrolink.com.br/noticias/tilapia-do-vietna-aumenta-pressao-sobre-frigorificos_522486.html",
+    "fonte_url_2": "https://www.embrapa.br/busca-de-noticias/-/noticia/150766279/embrapa-propoe-estrategias-para-fortalecer-a-competitividade-da-tilapia-brasileira",
+    "data": "2026-12-19"
    }
   ]
  },
  "mapa_empresas": {
   "descricao": "Pontos do mapa das empresas da lista: coordenadas aproximadas do município (tabela própria do script, sem API externa). Casos nacionais/sem cidade única ficam em sem_ponto, sem coordenada inventada.",
-  "total_empresas": 69,
-  "com_ponto": 53,
+  "total_empresas": 71,
+  "com_ponto": 55,
   "sem_ponto_total": 16,
   "pontos": [
    {
@@ -1741,6 +1781,28 @@
     "data_nota": "assembleia em 07/12/2026, estado de greve por verbas rescisórias dos 140 demitidos; data/motivo das demissões não informados",
     "lat": -23.55,
     "lon": -46.63
+   },
+   {
+    "n": 70,
+    "empresa": "Lepper",
+    "cidade_uf": "Joinville/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~400",
+    "mes_anuncio": "2026-12",
+    "data_nota": "operações fabris encerradas em meados de nov/2026; noticiado em 17/12/2026",
+    "lat": -26.3,
+    "lon": -48.85
+   },
+   {
+    "n": 71,
+    "empresa": "Frigorífico 3 Irmãos",
+    "cidade_uf": "Braço do Norte/SC",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "~100",
+    "mes_anuncio": "2026-12",
+    "data_nota": "encerramento anunciado em 18/12/2026, após quase 30 anos",
+    "lat": -28.27,
+    "lon": -49.16
    }
   ],
   "sem_ponto": [
@@ -1882,7 +1944,7 @@
     "vagas": ">30 (cortes desde 19/11/2026, 19 jornalistas; levantamento do SindijorPR)",
     "mes_anuncio": "2026-11",
     "data_nota": "cortes desde 19/11/2026, nova rodada no início de dez/2026",
-    "motivo_sem_ponto": "várias cidades, sem cidade única"
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
    },
    {
     "n": 66,
@@ -1892,7 +1954,7 @@
     "vagas": "não informado (8 lojas fechadas em out/2026 + São Manuel/SP em dez/2026)",
     "mes_anuncio": "2026-12",
     "data_nota": "8 lojas fechadas em out/2026 + São Manuel/SP em dez/2026",
-    "motivo_sem_ponto": "várias cidades, sem cidade única"
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
    },
    {
     "n": 68,
@@ -2032,8 +2094,8 @@
    },
    {
     "mes": "2026-12",
-    "empresas": 28,
-    "vagas_aprox": 6407,
+    "empresas": 30,
+    "vagas_aprox": 6907,
     "sem_numero": 8,
     "nomes": [
      "Grupo Bimbo",
@@ -2063,19 +2125,21 @@
      "Cybelar",
      "Banco Sofisa",
      "Bradesco",
-     "Brasforma"
+     "Brasforma",
+     "Lepper",
+     "Frigorífico 3 Irmãos"
     ],
-    "acumulado_empresas": 69,
-    "acumulado_vagas_aprox": 22509
+    "acumulado_empresas": 71,
+    "acumulado_vagas_aprox": 23009
    }
   ],
-  "total_empresas": 67,
-  "total_vagas_aprox": 19169
+  "total_empresas": 71,
+  "total_vagas_aprox": 23009
  },
  "termometro_emprego": {
   "nota_0_100": 27,
   "rotulo": "frio",
-  "atualizado_em": "2026-12-17",
+  "atualizado_em": "2026-12-19",
   "componentes": [
    {
     "nome": "CAGED do mês",
@@ -2085,7 +2149,7 @@
    },
    {
     "nome": "Empresas fechando/cortando",
-    "valor": "média de 25.0 casos/mês nos 2 meses mais recentes da lista",
+    "valor": "média de 27.0 casos/mês nos 2 meses mais recentes da lista",
     "nota": 15,
     "fonte": "Varredura do projeto (linha do tempo)"
    },
@@ -2106,7 +2170,7 @@
   "leitura": "Perto de 0 = emprego fraco (pouca vaga nova, muito fechamento, troca-troca alto, serviços caindo). Perto de 100 = emprego forte."
  },
  "quem_investiu": {
-  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 69 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
+  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 71 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
   "casos": [
    {
     "data": "2026-12-10",
@@ -2383,6 +2447,30 @@
     "status": "concluído em 2026",
     "vagas": "pelo menos 50 empregos diretos e 150 indiretos gerados, segundo a fonte",
     "valor": "R$ 50 milhões"
+   },
+   {
+    "data": "2026-12-17",
+    "data_fonte": "2026-12-17",
+    "empresa": "Parks Data Centers",
+    "fonte_nome": "IPESI",
+    "fonte_url": "https://ipesi.com.br/parks-data-centers-sera-inaugurado-em-cachoeirinha-rs/",
+    "local": "Cachoeirinha/RS",
+    "o_que": "Data center inaugurado em 17/12/2026 em Cachoeirinha/RS, com operação inicial de R$ 200 milhões e investimento total previsto de R$ 500 milhões",
+    "status": "inaugurado",
+    "vagas": "cerca de 40 empregos",
+    "valor": "R$ 200 milhões na operação inicial; R$ 500 milhões previstos no total"
+   },
+   {
+    "data": "2026-12-16",
+    "data_fonte": "2026-12-16",
+    "empresa": "Obramax",
+    "fonte_nome": "Jornal Metropolitano Rio",
+    "fonte_url": "https://jornalmetropolitanorio.com.br/obramax-inaugura-setima-loja-no-rio-de-janeiro-e-alcanca-marca-de-20-unidades-no-brasil/",
+    "local": "Campo Grande, Rio de Janeiro/RJ",
+    "o_que": "Loja inaugurada em 16/12/2026 em Campo Grande, na Zona Oeste do Rio — sétima loja da rede no estado do Rio de Janeiro e 20ª unidade no Brasil",
+    "status": "inaugurado",
+    "vagas": "cerca de 150 empregos diretos",
+    "valor": "R$ 150 milhões"
    }
   ]
  },
@@ -2657,6 +2745,51 @@
     "prazo": {
      "data": null,
      "texto": "sem cronograma de obra/operação divulgado"
+    }
+   },
+   {
+    "tema": "GM compra a PACE (Planta Automotiva do Ceará), em Horizonte/CE, e promete R$ 1,4 bilhão",
+    "quem_prometeu": "General Motors (GM)",
+    "promessa": "Acordo para adquirir a PACE, em Horizonte/CE (onde já produz Spark EUV, Captiva EV e Captiva PHEV), com investimento adicional de R$ 1,4 bilhão nos próximos anos para modernizar e ampliar a operação; geração de empregos citada sem número de vagas",
+    "data_promessa": "2026-12-18",
+    "o_que_aconteceu": "Acordo anunciado em 18/12/2026; conclusão prevista para o 1º semestre de 2027, sujeita a aprovações regulatórias (incl. CADE). Valor da compra não divulgado. Ainda é promessa: investimento e vagas não executados.",
+    "status": "em andamento (acordo anunciado, aguardando aprovações)",
+    "data_fonte": "2026-12-18",
+    "fonte_nome": "Release oficial GM/Chevrolet (18/12/2026) e Adece/CE",
+    "fonte_url": "https://news.chevrolet.com.br/newsroom.detail.html/Pages/news/br/pt/2026/dec/1218-gmnext.html",
+    "prazo": {
+     "data": null,
+     "texto": "conclusão da compra prevista para o 1º semestre de 2027; investimento nos próximos anos, sem cronograma detalhado"
+    }
+   },
+   {
+    "tema": "Rota 2 de Julho (BR-116/324, Bahia) — concessão de 30 anos",
+    "quem_prometeu": "Governo Federal / fundo do BTG Pactual (vencedor do leilão)",
+    "promessa": "Concessão da Rota 2 de Julho, na Bahia (BR-116/324, 653 km, por 30 anos): fundo do BTG venceu o leilão em 18/12/2026, com R$ 23,4 bilhões no total em 30 anos, sendo R$ 14,33 bilhões de investimento",
+    "data_promessa": "2026-12-18",
+    "o_que_aconteceu": "Leilão realizado em 18/12/2026 com o fundo do BTG como vencedor; contrato previsto até abril/2027. Investimento e obras ainda são promessa — nada executado até 19/12/2026.",
+    "status": "em andamento (leilão vencido, contrato pendente)",
+    "data_fonte": "2026-12-18",
+    "fonte_nome": "Reuters",
+    "fonte_url": "https://www.reuters.com/pt/economia/KDKNYZ346FMXNORJGTTNJXXQUM-2026-12-18/",
+    "prazo": {
+     "data": null,
+     "texto": "contrato previsto até abril/2027; concessão de 30 anos"
+    }
+   },
+   {
+    "tema": "BYD veículos comerciais elétricos — fábrica de ônibus, vans e caminhões (local em disputa)",
+    "quem_prometeu": "BYD (projeto noticiado; empresa não confirmou local nem valor formal)",
+    "promessa": "Fábrica de veículos comerciais elétricos (ônibus, vans e caminhões) estimada em R$ 1 bilhão e cerca de 2 mil empregos, com operação em 2028-2029; MG, SP e RJ disputam a planta",
+    "data_promessa": "2026-12-19",
+    "o_que_aconteceu": "Projeto noticiado em dezembro/2026, diferente da fábrica de baterias em Minas Gerais. A BYD não confirmou formalmente local nem valor até 19/12/2026 — é promessa em disputa entre estados, sem investimento executado.",
+    "status": "em andamento (projeto noticiado, sem confirmação formal de local/valor)",
+    "data_fonte": "2026-12-19",
+    "fonte_nome": "Canal VE",
+    "fonte_url": "https://canalve.com.br/byd-fabrica-1-bilhao-comerciais-eletricos/",
+    "prazo": {
+     "data": null,
+     "texto": "operação estimada em 2028-2029, sem data fechada confirmada pela BYD"
     }
    }
   ],
@@ -3279,7 +3412,7 @@
   ]
  },
  "novas_empresas": [
-  "Bradesco (Brasil)",
-  "Brasforma (São Paulo/SP)"
+  "Lepper (Joinville/SC)",
+  "Frigorífico 3 Irmãos (Braço do Norte/SC)"
  ]
 }

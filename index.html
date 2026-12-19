@@ -29,6 +29,46 @@ img{max-width:100%;border-radius:12px;margin:8px 0} a{color:#38bdf8} .scroll{ove
 <div class=card><div class=big>+3.271,00</div>CAGED 2026-10 (saldo)</div>
 <div class=card><div class=big>4,82%</div>inflação Brasil, 12 meses até nov/2026</div>
 </div>
+<!-- ENVIAR-CASO:INICIO -->
+<section id="enviar-caso" style="margin:22px 0;padding:22px;border:2px solid #facc15;border-radius:20px;background:linear-gradient(160deg,#1c2438,#0f172a 65%)">
+<h2 style="margin-top:0">📩 Viu uma empresa fechando ou demitindo?</h2>
+<p>Cola o link aqui. Ele entra na <b>fila de conferência</b>: os scripts olham a fila, conferem se já está na lista e a Muse confirma a fonte antes de qualquer atualização — igual quando o Matheus manda um caso que os scripts não pegaram.</p>
+<label style="display:block;margin:12px 0 4px;font-weight:700">Link da notícia ou post *</label>
+<input id="caso-link" type="url" inputmode="url" placeholder="https://..." style="width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:1rem">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div><label style="display:block;margin:12px 0 4px;font-weight:700">Empresa</label>
+<input id="caso-empresa" type="text" placeholder="Nome da empresa" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:1rem"></div>
+<div><label style="display:block;margin:12px 0 4px;font-weight:700">Cidade/UF</label>
+<input id="caso-cidade" type="text" placeholder="Ex.: Joinville/SC" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:1rem"></div>
+</div>
+<label style="display:block;margin:12px 0 4px;font-weight:700">O que aconteceu?</label>
+<select id="caso-tipo" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:1rem">
+<option>Fechou / vai fechar</option><option>Demitiu / vai demitir</option><option>Greve / salário atrasado</option><option>Falência / recuperação judicial</option><option>Investimento / contratação</option><option>Outro</option>
+</select>
+<label style="display:block;margin:12px 0 4px;font-weight:700">Observação (opcional)</label>
+<textarea id="caso-obs" rows="2" placeholder="Ex.: falaram em 200 demitidos" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:1rem"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+<button id="caso-enviar" style="background:#facc15;color:#111827;border:0;border-radius:12px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer">Enviar para a fila</button>
+<button id="caso-copiar" style="background:#1e293b;color:#e2e8f0;border:1px solid #38bdf8;border-radius:12px;padding:14px 20px;font-weight:700;font-size:1rem;cursor:pointer">Copiar texto para mandar no chat</button>
+</div>
+<p id="caso-aviso" style="min-height:1.2em"></p>
+<p><small>Como funciona: “Enviar para a fila” abre a fila pública do projeto no GitHub já preenchida — é só confirmar lá (precisa de conta gratuita no GitHub). Sem conta, usa “Copiar texto” e manda para a Muse no chat. Nada entra na lista sem fonte conferida; caso repetido é descartado na conferência. <a href="https://github.com/matheusfs92/emprego-no-brasil/issues?q=is%3Aissue+is%3Aopen+CASO-ENVIADO" target="_blank" rel="noopener">Ver a fila de casos enviados</a>.</small></p>
+<div id="caso-lista"></div>
+</section>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function dados(){return{link:$('caso-link').value.trim(),empresa:$('caso-empresa').value.trim(),cidade:$('caso-cidade').value.trim(),tipo:$('caso-tipo').value,obs:$('caso-obs').value.trim()}}
+function texto(d){var l=['[CASO-ENVIADO] '+(d.empresa||'Empresa não informada')+(d.cidade?' — '+d.cidade:''),'','- Tipo: '+d.tipo,'- Link: '+d.link];if(d.obs)l.push('- Observação: '+d.obs);l.push('','Enviado pela barra do site Emprego no Brasil. Conferir: já está na lista? fonte confirma fechamento/demissão? quantas vagas (nunca estimar)?');return l.join(String.fromCharCode(10))}
+function validar(d){if(!d.link){$('caso-aviso').textContent='Cola o link primeiro.';$('caso-link').focus();return false}if(!/^https?:\/\//i.test(d.link)){$('caso-aviso').textContent='O link precisa começar com https://';return false}return true}
+function guardar(d){try{var l=JSON.parse(localStorage.getItem('casos-enviados')||'[]');l.unshift({quando:new Date().toISOString(),link:d.link,empresa:d.empresa,cidade:d.cidade});localStorage.setItem('casos-enviados',JSON.stringify(l.slice(0,20)));mostrar()}catch(e){}}
+function mostrar(){try{var l=JSON.parse(localStorage.getItem('casos-enviados')||'[]');if(!l.length)return;$('caso-lista').innerHTML='<p><b>Enviados deste aparelho:</b></p><ul>'+l.map(function(x){return '<li>'+(x.empresa||x.link)+(x.cidade?' — '+x.cidade:'')+' <small>('+x.quando.slice(0,10)+')</small></li>'}).join('')+'</ul>'}catch(e){}}
+$('caso-enviar').onclick=function(){var d=dados();if(!validar(d))return;guardar(d);var titulo='[CASO-ENVIADO] '+(d.empresa||'caso sem nome')+(d.cidade?' — '+d.cidade:'');var url='https://github.com/matheusfs92/emprego-no-brasil/issues/new?title='+encodeURIComponent(titulo)+'&body='+encodeURIComponent(texto(d));window.open(url,'_blank');$('caso-aviso').textContent='Abri a fila já preenchida: confirma o envio lá para o caso entrar.'};
+$('caso-copiar').onclick=function(){var d=dados();if(!validar(d))return;guardar(d);navigator.clipboard.writeText(texto(d)).then(function(){$('caso-aviso').textContent='Texto copiado. Cola no chat da Muse.'})};
+mostrar();
+})();
+</script>
+<!-- ENVIAR-CASO:FIM -->
 <!-- TERMOMETRO:INICIO --><section style="margin:22px 0;padding:22px;border:2px solid #38bdf8;border-radius:20px;background:linear-gradient(160deg,#12263f,#0f172a 65%)">
 <h2 style="margin-top:0">🌡️ Termômetro do emprego: 27 de 100 — frio</h2>
 <p>Um número só para resumir o momento do emprego no Brasil. <b>Perto de 0 = emprego fraco</b> (pouca vaga nova, muito fechamento, troca-troca alto, serviços caindo). <b>Perto de 100 = emprego forte.</b></p>

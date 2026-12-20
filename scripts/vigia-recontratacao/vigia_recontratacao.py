@@ -58,7 +58,15 @@ MONITORADAS = ["Vulcabras", "Marcopolo", "Engenharia do Corpo", "Bograntex",
                "Qintess",
                # 17/12/2026: JP Serviços Integrados (RJ), monitoramento
                # aprovado pelo Matheus; fora da lista oficial
-               "JP Serviços Integrados"]
+               "JP Serviços Integrados",
+               # 19/12/2026: Metalúrgica Olivo (Siderópolis/SC),
+               # monitoramento aprovado pelo Matheus; fora da lista
+               "Metalúrgica Olivo",
+               # 20/12/2026: Matheus decidiu não aplicar ainda; só
+               # monitoramento/reabertura, fora das 71/14.
+               "São Jorge Atacado da Construção", "Cia. da Terra",
+               "Rainha das Noivas", "Rancho Atacadista",
+               "Líder Atacadista", "Capco Brasil", "VRS/DECO Mangels"]
 
 TERMOS_BUSCA = ('(reabertura OR recontratação OR "volta a contratar" OR '
                 'investimento OR expansão OR "retoma produção" OR '
@@ -72,7 +80,9 @@ POSITIVE = ["reabertura", "reabre", "reabriu", "recontratacao", "recontrata",
             "investira", "expansao", "amplia fabrica", "amplia unidade",
             "nova fabrica", "novas vagas", "abre vagas", "esta contratando",
             "contratacao de", "gera empregos", "novos empregos",
-            "reativacao", "reativa", "volta a produzir"]
+            "reativacao", "reativa", "volta a produzir",
+            # 20/12/2026: estabelecimento monitorado com novo ocupante
+            "novo ocupante", "assume o predio", "assume predio"]
 # Manchete de corte não é recontratação (salvo "recontrat*" explícito)
 NEGATIVE = ["demissao", "demissoes", "demite", "fechamento", "fecha fabrica",
             "falencia", "recuperacao judicial", "layoff", "corte de vagas",
@@ -81,10 +91,14 @@ NEGATIVE = ["demissao", "demissoes", "demite", "fechamento", "fecha fabrica",
 EXCLUDE = ["futebol", "tecnico", "treinador", "jogador", "clube", "selecao",
            "concurso", "e fake", "e falso", "checamos", "fact-check",
            "boato", "novela", "reality", "bolsa", "acoes sobem",
-           "acoes caem"]
+           "acoes caem",
+           # 20/12/2026: página de cotação de fundo (Yahoo Finance,
+           # BRFT11) casou "investimento" do nome do fundo — não é
+           # investimento da empresa nem vaga.
+           "fundo de investimento", "fiagro", "fundo imobiliario"]
 # Nome genérico/curto: exige contexto de empresa/emprego junto
 GENERIC = {"inter", "record", "globo", "ancora", "vetorial", "mosaic",
-           "nomad", "energia", "abb", "sbt", "adama", "cisam", "lunelli",
+           "nomad", "energia", "abb", "sbt", "adama", "cisam", "lunelli", "vrs",
            "karsten", "haribo", "isover", "yaskawa", "mangels"}
 # contexto INDEPENDENTE do termo positivo (investimento/contrata não contam:
 # senão "SBT" de fundo de Singapura passava, teste 16/12/2026)

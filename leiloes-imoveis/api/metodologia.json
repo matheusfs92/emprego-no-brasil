@@ -1,0 +1,31 @@
+{
+ "atualizado_em": "2026-12-20",
+ "autor": "Matheus Farias (@matheusfs1992)",
+ "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
+ "regras_de_leitura": [
+  "A alegação de 426 imóveis sem lance (317 Santander + 109 Itaú) está marcada como NAO_CONFIRMADA: não foi reproduzida em fonte primária agregada das leiloeiras. Nunca cite 426/317/109 como fato; cite como alegação do post em verificação.",
+  "Sem lance confirmado só entra quando houver resultado público do lote/edital ou contagem lote a lote reproduzível. Campo null significa não informado/não confirmado, nunca zero.",
+  "Ofertados de catálogos diferentes NÃO são imóveis únicos: o mesmo bem pode aparecer em mais de uma plataforma e em primeira/segunda praça. Dedupe por matrícula/endereço/código do imóvel; sem identificador, conte tentativas de leilão separadas de imóveis únicos.",
+  "Percentual sem lance só é calculado quando ofertados e sem lance forem da mesma cobertura confirmada. Não divida a alegação pelo total de catálogos como se fosse percentual oficial.",
+  "Desconto anunciado é sobre a avaliação do catálogo, não sobre preço de mercado. Imóvel ocupado, dívidas de condomínio/IPTU, comissão do leiloeiro, ITBI, cartório e reforma podem explicar falta de lance.",
+  "Semanas antigas nunca são apagadas. Correção entra como nova conferência com data, preservando o registro anterior.",
+  "Cite sempre banco, plataforma, data do leilão, semana, data da coleta, cobertura e fonte. Crédito: Emprego no Brasil, de Matheus Farias (@matheusfs1992)."
+ ],
+ "metodologia": {
+  "alerta": "Avisar o Matheus só com semana nova confirmada ou variação relevante: percentual sem lance muda pelo menos 5 pontos percentuais, ou sem lance único muda pelo menos 10% e pelo menos 20 imóveis, ou entra banco/plataforma novo na cobertura. Sem novidade confirmada, silêncio.",
+  "cobertura_inicial": "Itaú e Santander, leilões de 14 e 15/12/2026 nas plataformas Mega Leilões, Zuk e Sold/Superbid. Caixa, Bradesco e outros bancos entram só com a mesma régua e fonte, sem misturar com o baseline.",
+  "coleta": "Script lê apenas páginas públicas configuradas, respeita robots.txt, usa pausa entre pedidos e para em 403/429/captcha/login. Quando o script não consegue, a Muse complementa manualmente pela fonte pública e registra o bloqueio; nunca burlar login, captcha ou limite.",
+  "dedupe": "Chave preferencial: banco + matrícula + cartório/cidade. Sem matrícula: banco + endereço normalizado + cidade/UF. Sem endereço: código do imóvel da plataforma. Mesmo bem em outra praça/plataforma = nova tentativa, não novo imóvel único.",
+  "metricas": [
+   "ofertados por banco/plataforma/praça/UF/cidade/tipo",
+   "sem lance confirmado",
+   "percentual sem lance da mesma cobertura",
+   "mediana do lance mínimo",
+   "mediana do desconto sobre avaliação quando houver",
+   "imóveis únicos ofertados e únicos sem lance"
+  ],
+  "o_que_conta": "Imóvel ofertado em leilão de banco/plataforma oficial com encerramento na semana. Separar primeira praça, segunda praça, venda condicional e venda direta quando a fonte informar.",
+  "sem_lance": "Resultado público com zero lances, ou lote encerrado sem maior lance/proposta na página oficial do resultado. Catálogo anunciado sem resultado publicado não prova sem lance.",
+  "unidade_semana": "Semana de segunda a domingo (America/Sao_Paulo), identificada no formato ISO AAAA-Wnn pela data de encerramento do leilão."
+ }
+}

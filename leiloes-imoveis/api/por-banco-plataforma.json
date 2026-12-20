@@ -1,0 +1,70 @@
+{
+ "atualizado_em": "2026-12-20",
+ "autor": "Matheus Farias (@matheusfs1992)",
+ "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
+ "regras_de_leitura": [
+  "A alegação de 426 imóveis sem lance (317 Santander + 109 Itaú) está marcada como NAO_CONFIRMADA: não foi reproduzida em fonte primária agregada das leiloeiras. Nunca cite 426/317/109 como fato; cite como alegação do post em verificação.",
+  "Sem lance confirmado só entra quando houver resultado público do lote/edital ou contagem lote a lote reproduzível. Campo null significa não informado/não confirmado, nunca zero.",
+  "Ofertados de catálogos diferentes NÃO são imóveis únicos: o mesmo bem pode aparecer em mais de uma plataforma e em primeira/segunda praça. Dedupe por matrícula/endereço/código do imóvel; sem identificador, conte tentativas de leilão separadas de imóveis únicos.",
+  "Percentual sem lance só é calculado quando ofertados e sem lance forem da mesma cobertura confirmada. Não divida a alegação pelo total de catálogos como se fosse percentual oficial.",
+  "Desconto anunciado é sobre a avaliação do catálogo, não sobre preço de mercado. Imóvel ocupado, dívidas de condomínio/IPTU, comissão do leiloeiro, ITBI, cartório e reforma podem explicar falta de lance.",
+  "Semanas antigas nunca são apagadas. Correção entra como nova conferência com data, preservando o registro anterior.",
+  "Cite sempre banco, plataforma, data do leilão, semana, data da coleta, cobertura e fonte. Crédito: Emprego no Brasil, de Matheus Farias (@matheusfs1992)."
+ ],
+ "semanas": [
+  {
+   "semana": "2026-W51",
+   "inicio": "2026-12-14",
+   "fim": "2026-12-20",
+   "status": "baseline_parcial",
+   "por_banco": [
+    {
+     "banco": "Itaú",
+     "ofertados_catalogos": 133,
+     "percentual_sem_lance": null,
+     "sem_lance_alegado_post": 109,
+     "sem_lance_confirmado": null,
+     "status": "alegacao_nao_confirmada"
+    },
+    {
+     "banco": "Santander",
+     "ofertados_catalogos_com_quantidade": 400,
+     "percentual_sem_lance": null,
+     "sem_lance_alegado_post": 317,
+     "sem_lance_confirmado": null,
+     "status": "alegacao_nao_confirmada_denominador_incompleto"
+    }
+   ],
+   "por_plataforma": [
+    {
+     "eventos": 3,
+     "ofertados_catalogos_com_quantidade": 145,
+     "plataforma": "Mega Leilões",
+     "sem_lance_confirmado": null
+    },
+    {
+     "eventos": 1,
+     "ofertados_catalogos_com_quantidade": 193,
+     "plataforma": "Zuk",
+     "sem_lance_confirmado": null
+    },
+    {
+     "eventos": 1,
+     "ofertados_catalogos_com_quantidade": 195,
+     "plataforma": "Sold/Superbid",
+     "sem_lance_confirmado": null
+    }
+   ],
+   "por_praca": [
+    {
+     "ofertados_catalogos_com_quantidade": 533,
+     "praca": "venda condicional / praça não separada no resumo público",
+     "sem_lance_confirmado": null
+    }
+   ],
+   "por_uf": [],
+   "por_cidade": [],
+   "por_tipo": []
+  }
+ ]
+}

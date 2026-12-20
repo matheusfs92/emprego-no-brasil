@@ -1,0 +1,85 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Emprego no Brasil — Leilões sem lance",
+  "version": "1.0.0",
+  "description": "JSON estático público, sem chave. Alegação 426 está nao_confirmada; leia regras_de_leitura em cada resposta."
+ },
+ "servers": [
+  {
+   "url": "https://matheusfs92.github.io/emprego-no-brasil"
+  }
+ ],
+ "paths": {
+  "/leiloes-imoveis/api/index.json": {
+   "get": {
+    "summary": "index.json",
+    "responses": {
+     "200": {
+      "description": "JSON com regras_de_leitura, fontes, cobertura e status de confirmação"
+     }
+    }
+   }
+  },
+  "/leiloes-imoveis/api/resumo.json": {
+   "get": {
+    "summary": "resumo.json",
+    "responses": {
+     "200": {
+      "description": "JSON com regras_de_leitura, fontes, cobertura e status de confirmação"
+     }
+    }
+   }
+  },
+  "/leiloes-imoveis/api/semanal.json": {
+   "get": {
+    "summary": "semanal.json",
+    "responses": {
+     "200": {
+      "description": "JSON com regras_de_leitura, fontes, cobertura e status de confirmação"
+     }
+    }
+   }
+  },
+  "/leiloes-imoveis/api/por-banco-plataforma.json": {
+   "get": {
+    "summary": "por-banco-plataforma.json",
+    "responses": {
+     "200": {
+      "description": "JSON com regras_de_leitura, fontes, cobertura e status de confirmação"
+     }
+    }
+   }
+  },
+  "/leiloes-imoveis/api/metodologia.json": {
+   "get": {
+    "summary": "metodologia.json",
+    "responses": {
+     "200": {
+      "description": "JSON com regras_de_leitura, fontes, cobertura e status de confirmação"
+     }
+    }
+   }
+  },
+  "/leiloes-imoveis/api/fontes.json": {
+   "get": {
+    "summary": "fontes.json",
+    "responses": {
+     "200": {
+      "description": "JSON com regras_de_leitura, fontes, cobertura e status de confirmação"
+     }
+    }
+   }
+  },
+  "/leiloes-imoveis/api/baseline.json": {
+   "get": {
+    "summary": "baseline.json",
+    "responses": {
+     "200": {
+      "description": "JSON com regras_de_leitura, fontes, cobertura e status de confirmação"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+name: Leilões de imóveis sem lance (semanal)
+on:
+  schedule:
+    - cron: '30 12 * * 1'  # segunda 09:30 America/Sao_Paulo
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testar e regenerar API/CSV (sem burlar login/captcha/limite)
+        run: |
+          python3 scripts/vigia-leiloes-imoveis/coletor.py --teste
+          python3 scripts/vigia-leiloes-imoveis/coletor.py --conferir-fontes
+      - name: Commit só se a API mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add leiloes-imoveis/api leiloes-sem-lance.json dados-csv/leiloes-sem-lance.csv
+          if git diff --cached --quiet; then echo "sem mudança, sem commit"; else
+            git commit -m "Leilões sem lance: API semanal regenerada"
+            git push
+          fi

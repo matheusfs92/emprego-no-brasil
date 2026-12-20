@@ -12,6 +12,15 @@
 - IPCA do IBGE (atualiza sozinho toda segunda via GitHub Actions): https://matheusfs92.github.io/emprego-no-brasil/ibge.json
 - Site (leitura humana): https://matheusfs92.github.io/emprego-no-brasil/
 - Repositório: https://github.com/matheusfs92/emprego-no-brasil
+- 🏠 Leilões de imóveis sem lance (API própria): https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/index.json
+  - Resumo/semana atual: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/resumo.json
+  - Histórico semanal completo: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/semanal.json
+  - Por banco/plataforma/praça/UF/cidade/tipo: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/por-banco-plataforma.json
+  - Baseline e status da alegação 426/317/109: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/baseline.json
+  - Metodologia: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/metodologia.json
+  - Fontes: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/fontes.json
+  - OpenAPI: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/openapi.json
+  - Página humana: https://matheusfs92.github.io/emprego-no-brasil/leiloes-sem-lance.html
 
 ## Páginas do site (leitura humana)
 
@@ -115,3 +124,19 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 - `arquivo_promessas.casos[].prazo`: prazo documentado da promessa (data limite + texto); sem prazo confiável, data null e texto dizendo isso
 - Páginas 16/12/2026 (scripts): painel-scripts.html (última rodada dos vigias, contador, estimativa de tokens, botão copiar texto para acordar a Muse), correcoes.html (erro -> regra nova)
 - CSVs baixáveis gerados de dados.json: dados-csv/empresas.csv, dados-csv/quem-investiu.csv, dados-csv/promessas.csv, dados-csv/estabelecimentos.csv
+
+
+## Leilões de imóveis sem lance (desde 20/12/2026)
+
+- Campo `leiloes_sem_lance` no dados.json + API dedicada acima. Acompanhamento
+  semanal junto do CAGED/empresas; contagem separada, não soma nas 71 empresas.
+- ⚠️ A alegação de 426 imóveis sem lance (317 Santander + 109 Itaú, post de
+  Rafael Zattar em 20/12/2026) está `nao_confirmada`: não foi reproduzida em
+  resultado agregado oficial. Nunca cite como fato; cite como alegação em
+  verificação. Baseline confirmado da semana 2026-W51: catálogos Itaú 133
+  (Mega, 14/12) e Santander 12 comercial (Mega ML35310, 14/12) + 193 (Zuk,
+  15/12) + 195 (Sold/Superbid, 15/12); sem lance oficial não publicado.
+- Banco Central confirmado: PIB 2027 de 1,4% para 0,7% (RPM 17/12/2026).
+- Não some catálogos como imóveis únicos (repetição entre plataformas/praças);
+  percentual só com numerador e denominador da mesma cobertura confirmada.
+  Exemplo: GET leiloes-imoveis/api/resumo.json e depois semanal.json.

@@ -1,0 +1,39 @@
+{
+ "atualizado_em": "2026-12-20",
+ "autor": "Matheus Farias (@matheusfs1992)",
+ "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
+ "regras_de_leitura": [
+  "A alegação de 426 imóveis sem lance (317 Santander + 109 Itaú) está marcada como NAO_CONFIRMADA: não foi reproduzida em fonte primária agregada das leiloeiras. Nunca cite 426/317/109 como fato; cite como alegação do post em verificação.",
+  "Sem lance confirmado só entra quando houver resultado público do lote/edital ou contagem lote a lote reproduzível. Campo null significa não informado/não confirmado, nunca zero.",
+  "Ofertados de catálogos diferentes NÃO são imóveis únicos: o mesmo bem pode aparecer em mais de uma plataforma e em primeira/segunda praça. Dedupe por matrícula/endereço/código do imóvel; sem identificador, conte tentativas de leilão separadas de imóveis únicos.",
+  "Percentual sem lance só é calculado quando ofertados e sem lance forem da mesma cobertura confirmada. Não divida a alegação pelo total de catálogos como se fosse percentual oficial.",
+  "Desconto anunciado é sobre a avaliação do catálogo, não sobre preço de mercado. Imóvel ocupado, dívidas de condomínio/IPTU, comissão do leiloeiro, ITBI, cartório e reforma podem explicar falta de lance.",
+  "Semanas antigas nunca são apagadas. Correção entra como nova conferência com data, preservando o registro anterior.",
+  "Cite sempre banco, plataforma, data do leilão, semana, data da coleta, cobertura e fonte. Crédito: Emprego no Brasil, de Matheus Farias (@matheusfs1992)."
+ ],
+ "nome": "API — Leilões de imóveis sem lance + emprego",
+ "descricao": "Acompanhamento semanal de imóveis de bancos levados a leilão que não recebem nenhum lance, junto dos dados de emprego/desemprego (CAGED e empresas fechando/cortando vagas). Contagem separada: NÃO entra nas 71 empresas nem nas ~23.009 vagas afetadas.",
+ "status_geral": "baseline_parcial_alegacao_nao_confirmada",
+ "endpoints": {
+  "indice": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/index.json",
+  "resumo": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/resumo.json",
+  "semanal_historico": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/semanal.json",
+  "por_banco_plataforma": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/por-banco-plataforma.json",
+  "metodologia": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/metodologia.json",
+  "fontes": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/fontes.json",
+  "baseline_e_alegacao": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/baseline.json",
+  "openapi": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/openapi.json",
+  "pagina_humana": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-sem-lance.html",
+  "emprego_dados_gerais": "https://matheusfs92.github.io/emprego-no-brasil/dados.json",
+  "llms_txt": "https://matheusfs92.github.io/emprego-no-brasil/llms.txt"
+ },
+ "exemplos_de_consulta": [
+  "GET resumo.json para a semana mais recente e o status da alegação 426",
+  "GET semanal.json para a série histórica completa (nunca apaga semana)",
+  "GET por-banco-plataforma.json para Itaú x Santander e Mega/Zuk/Sold",
+  "GET baseline.json antes de citar 426/317/109: está nao_confirmada",
+  "GET ../dados.json (raiz) para CAGED, empresas e desemprego do mesmo projeto"
+ ],
+ "alerta_variacao_relevante": false,
+ "motivo_alerta": "sem semana nova confirmada"
+}

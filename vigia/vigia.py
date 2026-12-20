@@ -75,6 +75,25 @@ QUERIES = [
     # pelo Matheus (terceirizada cozinhas PMERJ, salário atrasado,
     # sem demissão/fechamento confirmado; fora da lista oficial)
     '"JP Serviços Integrados" OR "JP Serviços" PMERJ demissões OR fechamento OR contrato OR greve OR trabalhadores',
+    # 18/12/2026: BK Bank em monitoramento (liquidação extrajudicial
+    # decretada em 17/12/2026, vagas não informadas; fora da lista)
+    '"BK Bank" demissões OR fechamento OR funcionários OR trabalhadores OR sindicato',
+    # 19/12/2026: Metalúrgica Olivo (Siderópolis/SC) em monitoramento
+    # aprovado pelo Matheus (greve desde 26/11/2026, salário atrasado
+    # desde set/2026, RJ desde jun/2025, liminar 11/12/2026; sem
+    # fechamento nem demissão em massa confirmados; fora da lista)
+    '"Metalúrgica Olivo" demissões OR fechamento OR falência OR leilão OR trabalhadores OR greve',
+    # 20/12/2026: Matheus decidiu NÃO aplicar ainda; só monitoramento.
+    # Anúncio já conhecido é baseline em monitoramento_20_12(); gatilho
+    # novo (número, fechamento efetivo, sentença, transferência,
+    # confirmação primária, reabertura/novo ocupante) acorda.
+    '"São Jorge Atacado da Construção" Taquara OR "Novo Hamburgo" demissões OR funcionários OR fechamento OR reabertura',
+    '"Cia. da Terra" Brasília autofalência OR falência OR demissões OR funcionários OR reabertura',
+    '"Rainha das Noivas" Esteio reabertura OR vagas OR "novo ocupante" OR fechamento',
+    '"Rancho Atacadista" Candelária Monaco OR reabertura OR vagas OR fechamento',
+    '"Líder Atacadista" Laguna OR Imbituba OR "Capivari de Baixo" demissões OR transferência OR fechamento OR venda',
+    '"Capco Brasil" demissões OR demitidos OR funcionários OR sindicato OR empresa',
+    'VRS OR DECO Mangels "Três Corações" demissões OR desligamentos OR sindicato OR trabalhadores',
     # 17/12/2026: escaparam da varredura (RD Station, Senior Sistemas,
     # Grupo Massa, Cybelar, Banco Sofisa) - sindicato de tecnologia/
     # jornalistas/bancários e rede fechando lojas no interior
@@ -95,6 +114,13 @@ QUERIES = [
     '"fecha lojas no interior" OR "fechou lojas no interior" funcionários rede',
     'site:spbancarios.com.br demissões banco',
     '"fechou lojas" interior funcionários rede varejo',
+    # 18/12/2026: Lepper Joinville escapou (encerra producao, portal regional)
+    '"encerra produção" OR "encerrou a produção" fábrica trabalhadores sindicato Brasil',
+    '"encerra" fábrica têxtil trabalhadores desligados sindicato Brasil',
+    # 19/12/2026: Frigorifico 3 Irmaos (Braco do Norte/SC) escapou; so apareceu
+    # em post de portal regional no Facebook, fora do Google News
+    '"encerra atividades" frigorífico OR abatedouro trabalhadores Brasil',
+    '"anuncia encerramento" OR "anunciou o encerramento" empresa trabalhadores anos Brasil',
 ]
 
 # Estabelecimentos comerciais pequenos: sinal SEPARADO, para a aba
@@ -114,6 +140,12 @@ MONITORING = ["marcopolo", "bograntex", "boca grande", "engenharia do corpo",
               "agrogalaxy", "grupo dolly", "tv cultura", "vulcabras",
               "pro-matre", "pró-matre", "grupo gt", "gt bios", "sebominas",
               "qintess", "cimcorp", "jp servicos integrados", "jp servicos",
+              "bk bank", "metalurgica olivo",
+              # 20/12/2026: só monitoramento por decisão do Matheus;
+              # fora das 71/14, baseline/gatilhos em monitoramento_20_12().
+              "sao jorge atacado", "cia da terra", "rainha das noivas",
+              "rancho atacadista", "lider atacadista", "capco",
+              "vrs mangels", "deco mangels",
               # 16/12/2026: Ditália (Monte Belo do Sul/RS) sinalizada pelo
               # vigia-regionais, fora das 61, aguardando decisão do Matheus;
               # se entrar na lista, o check de conhecido roda antes e vence.
@@ -188,6 +220,17 @@ EXCLUDE_CONTEXTO = [
     ("deixou a recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
     ("encerra recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
     ("fim da recuperacao judicial", "saída da recuperação judicial não é falência nova (Americanas)"),
+    # 18/12/2026: "Bancos vão fechar sete dias nos feriados de Natal e Ano
+    # Novo" (O Sul) é o calendário da Febraban (agências fechadas 25/12,
+    # 31/12 e 01/01, volta 04/01), não fechamento/demissão. Demissão real
+    # em banco ("Banco Sofisa demite bancários") não casa estes padrões.
+    ("fechar sete dias nos feriados", "fechamento de feriado (calendário Febraban), não é fechamento de empresa"),
+    ("fechar nos feriados", "fechamento de feriado, não é fechamento de empresa"),
+    ("fecham nos feriados", "fechamento de feriado, não é fechamento de empresa"),
+    ("fechamento nos feriados", "fechamento de feriado, não é fechamento de empresa"),
+    ("feriados de natal e ano novo", "calendário de feriado de fim de ano, não é fechamento de empresa"),
+    ("funcionamento dos bancos", "calendário de funcionamento bancário, não é fechamento de empresa"),
+    ("expediente bancario", "calendário de expediente bancário, não é fechamento de empresa"),
 ]
 
 
@@ -332,12 +375,98 @@ def expand_known(known):
             out += aliases
     return out
 
+
+def monitoramento_20_12(head):
+    """Casos que Matheus mandou só monitorar em 20/12/2026.
+
+    Retorna (classe, motivo) ou None. O fato já conhecido é baseline e
+    não acorda repetido; só gatilho novo vira classe monitoramento.
+    Nada aqui entra na lista oficial nem muda contagem.
+    """
+    numero = bool(re.search(
+        r"\b\d+\s*(funcionarios|trabalhadores|empregados|demitidos|desligados)\b",
+        head))
+    if "sao jorge atacado" in head:
+        if (numero or any(x in head for x in (
+                "fechou as lojas", "fechou lojas", "encerrou as atividades",
+                "fechamento efetivo", "fecha as portas", "ultimo dia",
+                "nova loja", "reabre", "reabertura", "recontrata",
+                "volta a contratar"))):
+            return "monitoramento", ("São Jorge Atacado: gatilho novo "
+                                     "(número/fechamento efetivo/nova loja/"
+                                     "recontratação)")
+        return "ruido", ("São Jorge Atacado: anúncio de 18/12/2026 das lojas "
+                         "de Taquara/Novo Hamburgo já conhecido, monitoramento")
+    if "cia da terra" in head or "cia. da terra" in head:
+        if (any(x in head for x in (
+                "sentenca", "decreta falencia", "falencia decretada",
+                "demissoes confirmadas", "reabre", "reabertura",
+                "volta a contratar")) or
+                (numero and any(x in head for x in
+                                ("demit", "deslig", "funcionarios")))):
+            return "monitoramento", ("Cia. da Terra: gatilho novo "
+                                     "(sentença/demissões/reabertura)")
+        return "ruido", ("Cia. da Terra: encerramento/autofalência pedida em "
+                         "08/12/2026 já conhecidos, monitoramento")
+    if "rainha das noivas" in head:
+        if any(x in head for x in (
+                "reabre", "reabertura", "novo ocupante", "nova loja",
+                "abre vagas", "esta contratando", "volta a contratar")):
+            return "monitoramento", ("Rainha das Noivas: gatilho novo "
+                                     "(reabertura/novo ocupante/vagas)")
+        return "ruido", ("Rainha das Noivas: encerramento anunciado em "
+                         "17/12/2026 já conhecido, monitoramento")
+    if "rancho atacadista" in head:
+        if any(x in head for x in (
+                "monaco inaugura", "monaco abre", "inaugura unidade",
+                "abre unidade", "reabre", "reabertura", "novo ocupante",
+                "abre vagas", "esta contratando", "volta a contratar")):
+            return "monitoramento", ("Rancho Atacadista: gatilho novo "
+                                     "(novo ocupante/reabertura/vagas)")
+        return "ruido", ("Rancho Atacadista: encerramento de 29/11/2026 "
+                         "já conhecido, monitoramento")
+    if "lider atacadista" in head:
+        if (numero or any(x in head for x in (
+                "transferencia concluida", "funcionarios transferidos",
+                "trabalhadores transferidos", "fechamento efetivo",
+                "fechou as lojas", "fechou lojas", "venda concluida",
+                "compradores assumem", "grupo koch assume",
+                "grupo pereira assume", "demissoes", "demitidos"))):
+            return "monitoramento", ("Líder Atacadista: gatilho novo "
+                                     "(demissões/transferência/fechamento/"
+                                     "venda concluída)")
+        return "ruido", ("Líder Atacadista: fechamento/venda anunciados "
+                         "até fev/2027 já conhecidos, monitoramento")
+    if re.search(r"\bcapco\b", head):
+        if (numero or any(x in head for x in (
+                "empresa confirma", "capco confirma", "nota oficial",
+                "posicionamento da empresa", "confirma demissoes",
+                "demissoes confirmadas"))):
+            return "monitoramento", ("Capco Brasil: gatilho novo "
+                                     "(número/confirmação)")
+        return "ruido", ("Capco Brasil: demissões sem número denunciadas "
+                         "em 18/12/2026 já conhecidas, monitoramento")
+    if re.search(r"\b(vrs|deco)\b", head) and any(x in head for x in (
+            "mangels", "tres coracoes", "terceiriz")):
+        if any(x in head for x in (
+                "sindicato confirma", "empresa confirma", "nota oficial",
+                "confirma demissoes", "demissoes confirmadas",
+                "desligamentos confirmados", "confirmou os desligamentos")):
+            return "monitoramento", ("VRS/DECO: confirmação primária nova; "
+                                     "conferir sobreposição com Mangels")
+        return "ruido", ("VRS/DECO: sinal secundário de ~450 afetados já "
+                         "conhecido, sem confirmação primária, monitoramento")
+    return None
+
 def classify(item, known, known_estab=()):
     """Retorna (classe, motivo): novo | estabelecimento | monitoramento |
     conhecido | ruido | estrangeiro | antigo"""
     t = norm(item["title"])
     # título do Google News vem "Manchete - Veículo"; o veículo não deve filtrar
     head = t.rsplit(" - ", 1)[0] if " - " in t else t
+    monitorado = monitoramento_20_12(head)
+    if monitorado:
+        return monitorado
     if any(x in head for x in EXCLUDE):
         return "ruido", "termo excluído"
     nao_caso = contexto_nao_e_caso(head)
@@ -368,6 +497,12 @@ def classify(item, known, known_estab=()):
             if canonico in known:
                 return "conhecido", f"já está na lista: {canonico}"
             return classe, motivo
+    # BK Bank (monitoramento desde 18/12/2026): número de funcionários
+    # sozinho acorda — vagas não foram informadas na liquidação de
+    # 17/12/2026. A liquidação em si é baseline (sem STRONG, cai fora).
+    if "bk bank" in head and re.search(
+            r"\d+\s*(funcionarios|trabalhadores|empregados|demitidos)", head):
+        return "monitoramento", "BK Bank: número de funcionários divulgado"
     if not any(x in head for x in STRONG):
         return "ruido", "sem palavra-chave forte"
     if not any(x in head for x in CONTEXT):
@@ -480,6 +615,50 @@ def test_offline():
         cls = classify({"title": manchete}, depois)[0]
         print(f"{'OK ' if cls == 'novo' else 'FALHA'} generico={cls} | {manchete}")
         if cls != "novo":
+            falhas.append(manchete)
+    for manchete, esperado in [
+            ("Banco Central decreta liquidação extrajudicial do BK Bank",
+             "ruido"),
+            ("BK Bank demite funcionários após liquidação extrajudicial",
+             "monitoramento"),
+            ("Sindicato diz que BK Bank tem 180 funcionários sem destino",
+             "monitoramento")]:
+        cls = classify({"title": manchete}, depois)[0]
+        print(f"{'OK ' if cls == esperado else 'FALHA'} bk-bank={cls} "
+              f"(esperado {esperado}) | {manchete}")
+        if cls != esperado:
+            falhas.append(manchete)
+    for manchete, esperado in [
+            ("Trabalhadores da Metalúrgica Olivo seguem em greve por salários atrasados",
+             "ruido"),
+            ("Metalúrgica Olivo demite funcionários em Siderópolis",
+             "monitoramento"),
+            ("Metalúrgica Olivo fecha fábrica e demite trabalhadores",
+             "monitoramento")]:
+        cls = classify({"title": manchete}, depois)[0]
+        print(f"{'OK ' if cls == esperado else 'FALHA'} olivo={cls} "
+              f"(esperado {esperado}) | {manchete}")
+        if cls != esperado:
+            falhas.append(manchete)
+    for manchete, esperado in [
+            ("São Jorge Atacado da Construção anuncia fechamento das lojas de Taquara e Novo Hamburgo com fim da escala 6x1", "ruido"),
+            ("São Jorge Atacado confirma 80 funcionários demitidos em Taquara e Novo Hamburgo", "monitoramento"),
+            ("Cia. da Terra anuncia encerramento e pede autofalência em Brasília", "ruido"),
+            ("Justiça decreta falência da Cia. da Terra e confirma demissões em Brasília", "monitoramento"),
+            ("Rainha das Noivas anuncia encerramento das atividades em Esteio", "ruido"),
+            ("Rainha das Noivas reabre em Esteio e abre vagas", "monitoramento"),
+            ("Rancho Atacadista encerrou atividades em Candelária e Monaco deve assumir prédio", "ruido"),
+            ("Monaco inaugura unidade no antigo Rancho Atacadista de Candelária e abre vagas", "monitoramento"),
+            ("Líder Atacadista anuncia fechamento de três lojas até fevereiro de 2027", "ruido"),
+            ("Líder Atacadista conclui transferência de funcionários e fechou lojas em Laguna", "monitoramento"),
+            ("Sindicato denuncia demissões na Capco Brasil sem informar número", "ruido"),
+            ("Capco Brasil confirma 45 funcionários demitidos no Rio de Janeiro", "monitoramento"),
+            ("Post cita 450 trabalhadores afetados em VRS e DECO ligadas à Mangels", "ruido"),
+            ("Sindicato confirma demissões na VRS e DECO ligadas à Mangels em Três Corações", "monitoramento")]:
+        cls = classify({"title": manchete}, depois)[0]
+        print(f"{'OK ' if cls == esperado else 'FALHA'} monitoramento-20-12={cls} "
+              f"(esperado {esperado}) | {manchete}")
+        if cls != esperado:
             falhas.append(manchete)
     consultas = " ".join(QUERIES).lower()
     for termo in ("sindpd", "sindijor", "fenaj", "spbancarios",

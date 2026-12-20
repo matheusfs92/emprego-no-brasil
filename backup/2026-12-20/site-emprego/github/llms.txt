@@ -1,0 +1,117 @@
+# Emprego no Brasil — dados abertos para consulta por IAs e pessoas
+
+> Projeto do Matheus Farias (@matheusfs1992) que acompanha o emprego no Brasil:
+> Novo CAGED, empresas fechando ou cortando vagas, estabelecimentos pequenos
+> que fecharam, rotatividade, pessoas em situação de rua, volume de serviços,
+> inflação, cesta básica, PNAD, custo de empregar em 2027, concorrência dos importados e cenário econômico.
+> Atualizado diariamente quando há novidade. Uso livre com crédito ao autor.
+
+## Endpoints (JSON, sem chave, sem login)
+
+- Dados completos: https://matheusfs92.github.io/emprego-no-brasil/dados.json
+- IPCA do IBGE (atualiza sozinho toda segunda via GitHub Actions): https://matheusfs92.github.io/emprego-no-brasil/ibge.json
+- Site (leitura humana): https://matheusfs92.github.io/emprego-no-brasil/
+- Repositório: https://github.com/matheusfs92/emprego-no-brasil
+
+## Páginas do site (leitura humana)
+
+O site foi dividido em página principal + páginas temáticas (15/12/2026). A principal tem termômetro, mapa + linha do tempo, as empresas, CAGED e vídeo; cada tema abaixo tem sua página. Os dados continuam todos no dados.json.
+
+- Principal: https://matheusfs92.github.io/emprego-no-brasil/
+- 🏪 Estabelecimentos que fecharam: https://matheusfs92.github.io/emprego-no-brasil/estabelecimentos.html — Cafés, restaurantes e lojas de bairro que fecharam — contagem separada das empresas.
+- 🏭 Quem investiu: o outro lado: https://matheusfs92.github.io/emprego-no-brasil/quem-investiu.html — Empresas que abriram unidade, contrataram ou anunciaram investimento no Brasil.
+- 📜 Arquivo de promessas: https://matheusfs92.github.io/emprego-no-brasil/promessas.html — Prometeu investimento ou emprego? O que aconteceu depois, com fonte.
+- 🌏 Concorrência dos importados: https://matheusfs92.github.io/emprego-no-brasil/importados.html — Quando o produto de fora aperta a fábrica daqui (caso Mangels/botijão chinês).
+- 🌎 Brasil x Argentina x México: https://matheusfs92.github.io/emprego-no-brasil/comparador.html — Inflação, desemprego e indústria dos três países, sem torcida — e Milei x Lula.
+- 🛒 Custo de vida e vagas na região: https://matheusfs92.github.io/emprego-no-brasil/custo-de-vida-e-vagas.html — Cesta básica, custo de vida em São Leopoldo e vagas abertas de verdade no Vale do Sinos.
+- 💼 Quanto custará empregar em 2027: https://matheusfs92.github.io/emprego-no-brasil/custo-empregar-2027.html — Fim da 6x1, reoneração da folha, reforma tributária e juros: a conta de quem emprega.
+- ✈️ Saídas fiscais, nascimentos e óbitos: https://matheusfs92.github.io/emprego-no-brasil/saidas-fiscais.html — Brasileiros declarando saída definitiva, nascimentos e óbitos ano a ano.
+- 📊 Economia em números: https://matheusfs92.github.io/emprego-no-brasil/economia.html — IPCA ano a ano, salário mínimo, impostos e dívida, reduflação e PNAD.
+
+## Como usar
+
+1. Faça um GET em dados.json. É um único JSON com todos os campos abaixo.
+2. Confira `atualizado_em` para saber a data da última atualização.
+3. Cite os números como aproximados quando o campo disser `_aprox` e sempre
+   dê crédito: "Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992),
+   matheusfs92.github.io/emprego-no-brasil".
+4. O campo `fontes` dentro do JSON diz de onde veio cada dado.
+
+## Campos do dados.json
+
+- `atualizado_em`, `autor`, `descricao`, `como_usar`, `endpoints`: metadados
+- `total_empresas`, `vagas_afetadas_aprox`: totais da lista de empresas
+  (em 2026-12-19: 71 empresas, ~23.009 vagas; contagens separadas:
+  14 estabelecimentos fechados, 25 quem investiu, 21 promessas, 2 casos de concorrência dos importados)
+- `empresas`: lista completa, numerada, de empresas fechando/cortando vagas
+  no Brasil (empresa, cidade_uf, vagas) — nenhuma de fora
+- `empresas_por_estado`: contagem por UF ("Casos nacionais" = sem UF única)
+- `estabelecimentos_fechados`: pequenos negócios (cafés, restaurantes, lojas)
+  que fecharam — contagem separada, NÃO entram em total_empresas
+- `empresas_que_abriram_investiram`: contraponto, quem abriu/investiu
+- `caged`: Novo CAGED mais recente (saldo, admissões, desligamentos, estoque)
+- `rotatividade_pct`: taxa de rotatividade nacional, método DIEESE
+- `moradores_de_rua`: pessoas em situação de rua, OBPopRua/UFMG via CadÚnico
+- `volume_servicos_pct`: volume de serviços PMS/IBGE, variação anual
+- `inflacao_pct_ano`: inflação anual Brasil (IPCA), Argentina, Venezuela, EUA
+- `salario_minimo_brl`: salário mínimo por ano
+- `cesta_basica_pct_salario_minimo_sp`: cesta básica DIEESE/SP em % do salário
+- `pnad`: desemprego e informalidade por ano (PNAD/IBGE)
+- `reduflacao`: produtos encolhendo com preço igual/maior
+- `milei_x_lula`: comparação Argentina x Brasil (inflação, pobreza, desemprego)
+- `cenario_impostos_divida`: impostos novos, dívida bruta, Selic, tendência
+- `custo_empregar_2027`: reoneração da folha (Lei 14.973/2024), fim da 6x1
+  (EC 141/2026), setores impactados e simulação de custo
+- `focus`: projeções do Boletim Focus/BCB (IPCA, PIB, Selic, dólar)
+- `saidas_fiscais`: declarações de saída definitiva (Receita Federal) 2021-2026
+- `nascimentos`: nascimentos IBGE Registro Civil 2021-2025
+- `obitos`: óbitos ocorridos IBGE Registro Civil 2021-2025 e saldo natural
+- `concorrencia_importados`: casos em que importação/concorrência estrangeira
+  pressiona a indústria brasileira (ex.: Mangels/botijão chinês) — contexto,
+  empresas podem já estar na lista principal, não é contagem nova
+- `mapa_empresas`: pontos do mapa das empresas (coordenadas aproximadas
+  do município, categoria, vagas, mês do anúncio) + `sem_ponto` com os
+  casos nacionais/sem cidade única, sem coordenada inventada
+- `linha_do_tempo`: empresas e vagas por mês do anúncio/notícia
+  registrada na varredura, com acumulado (não é a data de cada demissão)
+- `noticias_relevantes`: notícias recentes ligadas ao tema
+- `redes`: redes sociais do autor
+- `fontes`: fonte de cada dado
+
+## Avisos de interpretação
+
+- A lista de empresas é uma contagem jornalística (casos executados, anunciados
+  e futuros), não estatística oficial. Totais são aproximados.
+- Rotatividade usa o método DIEESE; o ano corrente é parcial.
+- CadÚnico é registro, não censo; parte do aumento é melhor cadastro.
+- Projeções (Focus, simulação de custo) são projeções, não fatos.
+
+## Licença
+
+Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
+(@matheusfs1992) e link para o site.
+
+- `saidas_fiscais`: declarações de saída definitiva da Receita Federal 2021-2026, destinos e ressalva.
+- `obitos`: óbitos ocorridos no ano (IBGE Registro Civil) 2021-2025, perfil de 2025 (72,6% com 60+ anos, 91,1% causas naturais) e saldo natural (nascimentos − óbitos; 944.427 em 2025).
+
+## Arquivo de verificação das fontes
+
+- Índice das matérias citadas (empresa, fonte, URL original, data da captura,
+  cópia arquivada com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json
+- Cópias de arquivo para conferência caso o original seja apagado/alterado:
+  https://github.com/matheusfs92/emprego-no-brasil/tree/main/fontes
+  Cite sempre a fonte original (`url_original`); a cópia é só para verificação.
+- `termometro_emprego`: índice didático 0-100 do projeto (CAGED, ritmo de fechamentos, rotatividade, serviços), com componentes e fórmula
+- `quem_investiu`: empresas que abriram/contrataram/investiram (contagem separada, não entra nas 71)
+- `arquivo_promessas`: promessas de investimento/emprego x o que aconteceu, com status e fonte
+- `comparador_br_ar_mx`: Brasil x Argentina x México (inflação, desemprego, indústria, salário mínimo) com fonte oficial e período
+- `custo_vida_sao_leopoldo`: cesta básica DIEESE Porto Alegre e aluguel (São Leopoldo sem dado confiável ainda, referências rotuladas)
+- `vagas_regiao`: vagas de indústria/ofício em São Leopoldo/Vale do Sinos com fonte e data de coleta
+- `relogio_caged`: próximo CAGED esperado (nov/2026, 30/12/2026, data esperada) + previsão registrada antes e veredito depois
+- `termometro_historico`: série do termômetro desde 15/12/2026 (sem passado fabricado)
+- `salario_minimo_real`: cesta Porto Alegre mês a mês x salário mínimo, sobra; aluguel São Leopoldo sem dado confiável ainda
+- `calendario_falencias`: datas documentadas de falências/recuperações/prazos; sem data confiável, o item diz isso
+- Páginas novas 16/12/2026: mapa-calor.html, relogio-caged.html, termometro.html, quem-contratou.html, salario-real.html, fontes-busca.html, calendario-falencias.html
+- `arquivo_promessas.casos[].prazo`: prazo documentado da promessa (data limite + texto); sem prazo confiável, data null e texto dizendo isso
+- Páginas 16/12/2026 (scripts): painel-scripts.html (última rodada dos vigias, contador, estimativa de tokens, botão copiar texto para acordar a Muse), correcoes.html (erro -> regra nova)
+- CSVs baixáveis gerados de dados.json: dados-csv/empresas.csv, dados-csv/quem-investiu.csv, dados-csv/promessas.csv, dados-csv/estabelecimentos.csv

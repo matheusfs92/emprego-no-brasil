@@ -6,7 +6,7 @@ recuperação judicial, atraso de salário, ação caindo forte (notícia) e
 leilão de planta/fábrica — em empresas monitoradas (Vulcabras, Hospital
 Pró-Matre Juazeiro/BA, Marcopolo, Bograntex/Boca Grande, Engenharia do
 Corpo, AgroGalaxy, Grupo Dolly, TV Cultura, Grupo GT Caeté/MG e
-Qintess São Paulo/SP e JP Serviços Integrados Rio de Janeiro/RJ desde 17/12/2026; Medabil já está na lista) e
+Qintess São Paulo/SP e JP Serviços Integrados Rio de Janeiro/RJ desde 17/12/2026, BK Bank desde 18/12/2026 e Metalúrgica Olivo Siderópolis/SC desde 19/12/2026; Medabil já está na lista) e
 em empresa grande genérica no Brasil.
 
 **Sinal daqui entra como MONITORAMENTO para confirmação humana — nunca
@@ -22,7 +22,13 @@ demissão sem número; Grupo GT plano de RJ homologado em 15/12/2026
 (~400 funcionários, sem demissão/fechamento; piora acorda); Qintess
 RJ aceita (~1,5 mil funcionários, sem demissão/fechamento; piora
 acorda); JP Serviços Integrados salário atrasado/processos da PMERJ
-(sem demissão/fechamento/contrato rompido; piora acorda). Empresa já na lista oficial também não
+(sem demissão/fechamento/contrato rompido; piora acorda); BK Bank
+liquidação extrajudicial de 17/12/2026 (demissão/fechamento/número
+de funcionários acordam); Metalúrgica Olivo greve desde 26/11/2026,
+salário atrasado desde setembro/2026, RJ desde junho/2025 e liminar
+de 11/12/2026 com rescisão indireta (~400-450 funcionários, fontes
+divergem; sem fechamento/demissão em massa; falência, fechamento,
+demissão em massa/coletiva ou leilão acordam). Empresa já na lista oficial também não
 acorda de novo (quem cobre é o vigia-empresas). Mesmo evento em vários
 veículos acorda uma vez só (agrupamento por semelhança de manchete).
 
@@ -30,7 +36,7 @@ veículos acorda uma vez só (agrupamento por semelhança de manchete).
 
 ```bash
 python3 vigia_risco.py --test          # varre ao vivo, mostra classificação, sem gravar
-python3 vigia_risco.py --test-offline  # testa filtros/baseline sem internet (41 casos)
+python3 vigia_risco.py --test-offline  # testa filtros/baseline sem internet (51 casos)
 python3 vigia_risco.py --simulacao     # prova que sinal novo acordaria (não grava)
 python3 vigia_risco.py --dry-run       # modo hook sem gravar estado
 python3 vigia_risco.py                 # modo hook (grava estado; 1ª vez só semeia)
@@ -40,7 +46,7 @@ Sozinho: hook `vigia-risco`, a cada 12h. Quando acorda, registra o sinal
 na esteira (`esteira-automatica/esteira.py registrar-sinal --origem
 vigia-risco`, dedupe por link/título). Estado em
 `~/hooks/state/vigia-risco-state.json`, log em `vigia-risco.log` nesta
-pasta. Fontes: RSS público do Google News (18 consultas dirigidas, sem
+pasta. Fontes: RSS público do Google News (20 consultas dirigidas, sem
 login; sem burlar bloqueio). Janela de 7 dias; silêncio sem sinal novo.
 
 ## Onde ajustar (topo do arquivo, comentado)
@@ -61,3 +67,9 @@ anunciado é o `vigia-empresas`; demissão coletiva/RJ em geral é o
 `radar-trabalhista`.
 
 Guia completo: `~/workspace/LEIA-ME-SCRIPTS-EMPREGO.md` (GitHub: `scripts/README.md`).
+
+Atualização 20/12/2026: São Jorge Atacado da Construção, Cia. da
+Terra, Rainha das Noivas, Rancho Atacadista, Líder Atacadista, Capco
+e VRS/DECO estão só em monitoramento por decisão do Matheus, fora das
+71/14. Baseline já conhecido não acorda; gatilho novo acorda para
+confirmação humana. Teste offline: 64/64.

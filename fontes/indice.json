@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-19T13:07:08-03:00",
- "total": 151,
+ "atualizado_em": "2026-12-20T17:02:52-03:00",
+ "total": 159,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -346,6 +346,20 @@
    "detalhe": "Falha ao baixar: <urlopen error Tunnel connection failed: 403 Forbidden>"
   },
   {
+   "empresa": "Capco Brasil",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "empresa",
+   "url_original": "https://sindipetro.org.br/demissoes-na-capco/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T10:51:30-03:00",
+   "status": "arquivada",
+   "titulo": "Trabalhadores da Capco são demitidos e sofrem retaliações após críticas em live da direção -",
+   "copia": "copias/capco-brasil-dbd0a08c.md",
+   "http": 200,
+   "detalhe": "3852 caracteres de texto extraídos.",
+   "url_final": "https://sindipetro.org.br/demissoes-na-capco/"
+  },
+  {
    "empresa": "Casas Bahia",
    "cidade_uf": "Brasil",
    "tipo": "empresa",
@@ -371,6 +385,34 @@
    "http": 200,
    "detalhe": "2842 caracteres de texto extraídos.",
    "url_final": "https://brasilmineral.com.br/noticias/cbpm-anuncia-nova-fabrica-de-clinquer-e-cimento-em-jacobina"
+  },
+  {
+   "empresa": "CBS noventena liminar SP",
+   "cidade_uf": "São Paulo/SP",
+   "tipo": "empresa",
+   "url_original": "https://taxup.com.br/noventena-cbs-liminar-sp/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T17:02:46-03:00",
+   "status": "arquivada",
+   "titulo": "Noventena da CBS: liminar em SP beneficia uma empresa",
+   "copia": "copias/cbs-noventena-liminar-sp-754c0470.md",
+   "http": 200,
+   "detalhe": "12000 caracteres de texto extraídos.",
+   "url_final": "https://taxup.com.br/noventena-cbs-liminar-sp/"
+  },
+  {
+   "empresa": "CBS STF plenário 7 a 3",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T17:02:50-03:00",
+   "status": "arquivada",
+   "titulo": "STF mantém cronograma de implementação da reforma tributária",
+   "copia": "copias/cbs-stf-plenario-7-a-3-da5acd7e.md",
+   "http": 200,
+   "detalhe": "5628 caracteres de texto extraídos.",
+   "url_final": "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria/"
   },
   {
    "empresa": "Cerâmica Incefra (Grupo Fragnani)",
@@ -795,6 +837,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Grupo Piracanjuba",
+   "cidade_uf": "São Jorge d'Oeste/PR",
+   "tipo": "empresa",
+   "url_original": "https://timesbrasil.com.br/brasil/piracanjuba-inaugura-fabrica-de-queijos-no-parana-com-capacidade-para-processar-12-milhao-de-litros-de-leite-por-dia/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T04:39:05-03:00",
+   "status": "arquivada",
+   "titulo": "Piracanjuba inaugura fábrica de queijos no Paraná com capacidade para processar 1,2 milhão de litros de leite por dia - Times Brasil | CNBC",
+   "copia": "copias/grupo-piracanjuba-a43ab382.md",
+   "http": 200,
+   "detalhe": "4944 caracteres de texto extraídos.",
+   "url_final": "https://timesbrasil.com.br/brasil/piracanjuba-inaugura-fabrica-de-queijos-no-parana-com-capacidade-para-processar-12-milhao-de-litros-de-leite-por-dia/"
+  },
+  {
    "empresa": "Grupo-Massa",
    "cidade_uf": "Parana/PR",
    "tipo": "empresa",
@@ -820,6 +876,34 @@
    "http": 200,
    "detalhe": "162 caracteres de texto extraídos. Possível paywall.",
    "url_final": "https://www.gwmmotors.com.br/pt/media-center/news/2026/um-ano-apos-inauguracao-fabrica-da-gwm-em-iracemapolis-consolida-operacao-industrial-e-impulsiona-crescimento-da-marca-no-brasil"
+  },
+  {
+   "empresa": "GWM Aracruz",
+   "cidade_uf": "Aracruz/ES",
+   "tipo": "empresa",
+   "url_original": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-recebe-lorenzo-pazolini-governador-eleito-do-espirito-santo-em-iracemapolis-sp-e-reforca-planos-de-expansao-industrial",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T10:51:27-03:00",
+   "status": "parcial",
+   "titulo": "GWM recebe Lorenzo Pazolini, governador eleito do Espírito Santo, em Iracemápolis (SP) e reforça planos de expansão industrial",
+   "copia": "copias/gwm-aracruz-0ff9c606.md",
+   "http": 200,
+   "detalhe": "161 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-recebe-lorenzo-pazolini-governador-eleito-do-espirito-santo-em-iracemapolis-sp-e-reforca-planos-de-expansao-industrial"
+  },
+  {
+   "empresa": "GWM Aracruz (promessa)",
+   "cidade_uf": "Aracruz/ES",
+   "tipo": "empresa",
+   "url_original": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-recebe-lorenzo-pazolini-governador-eleito-do-espirito-santo-em-iracemapolis-sp-e-reforca-planos-de-expansao-industrial",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T04:39:02-03:00",
+   "status": "parcial",
+   "titulo": "GWM recebe Lorenzo Pazolini, governador eleito do Espírito Santo, em Iracemápolis (SP) e reforça planos de expansão industrial",
+   "copia": "copias/gwm-aracruz-promessa-0ff9c606.md",
+   "http": 200,
+   "detalhe": "161 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-recebe-lorenzo-pazolini-governador-eleito-do-espirito-santo-em-iracemapolis-sp-e-reforca-planos-de-expansao-industrial"
   },
   {
    "empresa": "GWM Iracemápolis — 1.000 empregos até fim de 2025",
@@ -1433,6 +1517,20 @@
    "url_final": "https://maringafm.com.br/noticia/fabrica-fecha-apos-30-meses-e-demite-200-trabalhadores-as-vesperas-do-natal"
   },
   {
+   "empresa": "Prodiet Nutrição Clínica",
+   "cidade_uf": "Curitiba/PR",
+   "tipo": "empresa",
+   "url_original": "https://timesbrasil.com.br/colunas/brazil-health/prodiet-investe-r-50-milhoes-caren-avanca-no-reino-unido-sao-camilo-inaugura-sede-mv-nortia-e-wellon-lancam-servicos-e-phelcom-mira-hospitais/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-19T15:11:17-03:00",
+   "status": "arquivada",
+   "titulo": "Prodiet investe, Caren avança e São Camilo com inauguração - Times Brasil | CNBC",
+   "copia": "copias/prodiet-nutricao-clinica-6d05f8c0.md",
+   "http": 200,
+   "detalhe": "5633 caracteres de texto extraídos.",
+   "url_final": "https://timesbrasil.com.br/colunas/brazil-health/prodiet-investe-r-50-milhoes-caren-avanca-no-reino-unido-sao-camilo-inaugura-sede-mv-nortia-e-wellon-lancam-servicos-e-phelcom-mira-hospitais/"
+  },
+  {
    "empresa": "Pérola Supermercados (Grupo Pérola)",
    "cidade_uf": "Anápolis/GO",
    "tipo": "empresa",
@@ -1473,6 +1571,20 @@
    "http": 200,
    "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
    "url_final": "https://bsky.app/profile/despidometro.com/post/3n4fzintpqs2j"
+  },
+  {
+   "empresa": "Rancho Atacadista",
+   "cidade_uf": "Candelária/RS",
+   "tipo": "empresa",
+   "url_original": "https://facebook.com/100063945341885/posts/pfbid0zSufZA2rzqkZJHeeTEY7sbp9hyDxiRcDCbz8XV4g98nzVAUcbF1dJ3uYrPT6E2hsl/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T10:51:23-03:00",
+   "status": "parcial",
+   "titulo": "A rede Monaco Atacado deve ampliar... - Folha de Candelária",
+   "copia": "copias/rancho-atacadista-e86d4fe9.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.facebook.com/100063945341885/posts/pfbid0zSufZA2rzqkZJHeeTEY7sbp9hyDxiRcDCbz8XV4g98nzVAUcbF1dJ3uYrPT6E2hsl/"
   },
   {
    "empresa": "RD-Station",
@@ -2063,9 +2175,9 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 79,
+  "arquivada": 84,
   "sem_url_registrada": 40,
-  "parcial": 14,
+  "parcial": 17,
   "bloqueada": 14,
   "erro": 4
  }

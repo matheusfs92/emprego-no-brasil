@@ -104,3 +104,12 @@ consulta/filtro, com teste antes de valer.
   aparece via `site:sindpdsc.org.br` e já como conhecido (lista em 67).
   Limite honesto: sindicato/portal que o Google News não indexa continua
   fora do alcance do script — a varredura diária com IA segue em paralelo.
+
+- 20/12/2026: São Jorge Atacado da Construção, Cia. da Terra, Rainha
+  das Noivas, Rancho Atacadista, Líder Atacadista, Capco e VRS/DECO
+  entraram só em monitoramento por decisão do Matheus ("Não aplica
+  nada ainda, só monitoramento"), fora das 71 empresas e dos 14
+  estabelecimentos. O fato já conhecido é baseline e não acorda
+  repetido; número novo, fechamento efetivo, sentença, transferência,
+  confirmação primária, reabertura ou novo ocupante acordam como
+  `monitoramento`. Teste: `python3 vigia.py --test-offline`.

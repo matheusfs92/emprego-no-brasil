@@ -1,0 +1,135 @@
+COMO ATUALIZAR A PÁGINA "EMPREGO NO BRASIL" SEM A MUSE
+=======================================================
+Guia do Matheus Farias (@matheusfs1992) — feito em 15/12/2026.
+Site: https://matheusfs92.github.io/emprego-no-brasil/
+Repositório: https://github.com/matheusfs92/emprego-no-brasil
+
+A ideia: a página vive no SEU GitHub, não na Muse. Se um dia você perder a
+Muse, você continua atualizando sozinho, com qualquer IA ou até sem IA.
+Este pacote (pasta "continuidade" no repositório) tem tudo:
+
+  atualizar_pagina.py   -> o script que atualiza dados.json + index.html
+  PROMPT-PARA-IA.txt    -> texto pronto para colar em qualquer IA
+  LEIA-ME-CONTINUIDADE.txt -> este guia
+  exemplo-empresa.json  -> exemplo do formato que o script aceita
+
+E na pasta "vigia" do repositório está o vigia.py, que procura notícias de
+empresas fechando e avisa quando aparece algo novo.
+
+----------------------------------------------------------------------
+PASSO A PASSO (toda vez que aparecer empresa nova)
+----------------------------------------------------------------------
+
+1) ACHE A NOTÍCIA
+   - Rode o vigia (pasta vigia) ou veja nos jornais/redes como você já faz.
+   - Só entra empresa NO BRASIL, com fonte (jornal, sindicato ou a própria
+     empresa). Boato sem fonte não entra. Fechamento fora do Brasil não entra.
+   - Café, restaurante e loja de bairro vão para a aba separada de
+     estabelecimentos, NÃO para a lista principal de empresas.
+
+2) CONFIRA SE JÁ NÃO ESTÁ NA LISTA
+   - Abra o site e procure o nome na tabela de empresas (Ctrl+F no computador).
+   - Se já estiver, não adicione de novo. O script também bloqueia duplicado,
+     mas conferir antes economiza tempo.
+
+3) TRANSFORME A NOTÍCIA EM JSON (3 jeitos, escolha um)
+
+   Jeito A — com qualquer IA (ChatGPT, Gemini, etc.):
+     Abra PROMPT-PARA-IA.txt, copie tudo, cole na IA, troque os [COLCHETES]
+     pela notícia e pela fonte. Salve a resposta num arquivo empresa-nova.json
+     (Bloco de Notas serve). Depois rode:
+         python atualizar_pagina.py --entrada empresa-nova.json
+
+   Jeito B — com a IA local do seu computador (Ollama, grátis, sem internet):
+         python atualizar_pagina.py --ollama "cole aqui o texto da notícia"
+     O script mostra o que a IA entendeu e pede sua confirmação antes.
+     Se o Ollama não estiver aberto, ele avisa e pede os dados na mão.
+
+   Jeito C — sem IA nenhuma, direto:
+         python atualizar_pagina.py --empresa "Nome" --cidade-uf "Cidade/UF" --vagas "~300" --tipo "cortando vagas" --fonte "link da notícia"
+     Ou rode só "python atualizar_pagina.py" que ele pergunta um por um.
+
+   Dica: rode antes com --simular no final para ver o que mudaria,
+   sem gravar nada.
+
+4) O QUE O SCRIPT FAZ SOZINHO
+   - Guarda cópia de segurança (dados.json.bak e index.html.bak).
+   - Adiciona a empresa no dados.json e sobe o total (ex.: 57 -> 58).
+   - Atualiza a data, o gráfico por estado (que tem que somar o total),
+     as vagas afetadas e a tabela de empresas no index.html.
+   - Mostra um checklist no final. Leia o checklist!
+
+   ATENÇÃO: as imagens parte1/2/3 e o resumo continuam sendo da atualização
+   anterior. O script não gera imagem. Ou você gera imagens novas, ou avisa
+   no post que a imagem é da data anterior. Nunca poste imagem velha como se
+   fosse nova.
+
+5) SUBA PARA O GITHUB (o site atualiza sozinho)
+   Jeito fácil, pelo site do GitHub:
+     - Entre em github.com/matheusfs92/emprego-no-brasil
+     - Clique no arquivo dados.json -> botão de lápis (editar) -> apague tudo
+       e cole o conteúdo novo -> "Commit changes".
+     - Repita com o index.html.
+   Jeito pelo computador (se tiver o Git instalado):
+         git add dados.json index.html
+         git commit -m "Atualizacao: N empresas"
+         git push
+   Em 1 ou 2 minutos o site já mostra a versão nova. Você não precisa
+   pagar nada: GitHub Pages é grátis.
+
+6) CONFIRA AO VIVO (regra que você cobrou em 14/12/2026)
+   - Abra com link novo, para o celular não mostrar a versão velha do cache:
+       https://matheusfs92.github.io/emprego-no-brasil/?v=AAAAMMDD
+     (troque AAAAMMDD pela data de hoje, ex.: ?v=20261215)
+   - Confira: total novo no topo, empresa nova na tabela, gráfico por estado
+     somando o total, data de hoje.
+   - Confira também o dados.json:
+       https://matheusfs92.github.io/emprego-no-brasil/dados.json?v=AAAAMMDD
+   - Só diga "atualizou" depois de VER o número novo na página ao vivo.
+
+----------------------------------------------------------------------
+REGRAS DO PROJETO (para você e para qualquer IA que ajudar)
+----------------------------------------------------------------------
+- Listar TODAS as empresas, numeradas, nenhuma de fora. Nada de "destaques".
+- Não duplicar: mesma empresa + mesma cidade entra uma vez só.
+- Só Brasil. Estabelecimento pequeno vai na aba separada, fora da contagem.
+- Nunca inventar número de vagas: sem número na notícia = "não informado".
+- Fechamento e corte são notícias RUINS, nunca "novidades".
+- Sempre com fonte. Sem fonte confirmada, não entra.
+- Gráfico por estado tem que somar o total de empresas. Empresa nacional,
+  sem UF única, conta como "Casos nacionais" (nunca escreva "Brasil" como
+  se fosse estado).
+- Dados abertos e grátis para outras IAs consultarem, com crédito:
+  matheusfs92.github.io/emprego-no-brasil/dados.json e llms.txt.
+
+----------------------------------------------------------------------
+SE ALGO DER ERRADO
+----------------------------------------------------------------------
+- O script fez backup: dados.json.bak e index.html.bak são a versão anterior.
+  Para voltar, apague o arquivo ruim e renomeie o .bak tirando o ".bak".
+- Se o script disser "já está na lista", ele não mexeu em nada. É proteção.
+- Se a IA devolver {"erro": ...}, não force. Guarde a notícia e confira depois.
+- Python não instalado? Baixe em python.org e marque "Add Python to PATH"
+  na instalação (mesmo passo das instruções do vigia).
+
+----------------------------------------------------------------------
+DOCUMENTAÇÃO COMPLETA DOS SCRIPTS (16/12/2026)
+----------------------------------------------------------------------
+Pedido do Matheus: "Deixa tudo documentado para caso eu ou alguém queira
+fazer mudança manuais de fácil entendimento".
+
+O mapa de TODOS os scripts, vigias, hooks e crons do projeto — o que cada
+um faz, como rodar na mão, como adicionar empresa/monitoramento/consulta/
+fonte, como corrigir falso positivo e o que nunca fazer — está em:
+
+  - No GitHub: scripts/README.md
+    https://github.com/matheusfs92/emprego-no-brasil/blob/main/scripts/README.md
+  - No computador da Muse: ~/workspace/LEIA-ME-SCRIPTS-EMPREGO.md
+
+Cada pasta de script em scripts/ também tem um README curto próprio.
+Comece pelo guia completo; este arquivo aqui é o passo a passo de
+emergência para atualizar a página sem a Muse.
+
+Você não depende de nenhuma IA para manter isso no ar, Matheus. A página é
+sua, os dados são seus, e este pacote é o manual. Boa sorte — e que a lista
+pare de crescer.

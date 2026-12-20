@@ -44,7 +44,25 @@ Baseline do já conhecido em 16/12/2026 (NÃO acorda repetido):
     cozinhas da PMERJ, salário atrasado e processos sancionatórios
     já conhecidos (monitoramento aprovado pelo Matheus em
     17/12/2026; demissão, fechamento, contrato rompido, falência
-    ou greve acordam).
+    ou greve acordam);
+  - BK Bank: liquidação extrajudicial decretada em 17/12/2026,
+    vagas/funcionários não informados (monitoramento desde
+    18/12/2026; demissão, fechamento ou número de funcionários
+    acordam);
+  - São Jorge Atacado, Cia. da Terra, Rainha das Noivas, Rancho
+    Atacadista, Líder Atacadista, Capco e VRS/DECO: decisão do
+    Matheus em 20/12/2026 de NÃO aplicar ainda, só monitoramento;
+    fato já conhecido é baseline, gatilho novo acorda.
+  - Metalúrgica Olivo (Siderópolis/SC): greve desde 26/11/2026,
+    salário atrasado desde setembro/2026, férias vencidas, FGTS
+    sem depósito há ~2 anos, recuperação judicial desde
+    junho/2025 (dívida ~R$ 130,7 milhões), liminar de 11/12/2026
+    mandando pagar atrasados e autorizando rescisão indireta,
+    quadro ~400-450 funcionários (fontes divergem), sem
+    fechamento nem demissão em massa confirmados (monitoramento
+    aprovado pelo Matheus em 19/12/2026: "Ok vamos acompanhar
+    então"; falência, fechamento, demissão em massa/coletiva ou
+    leilão de planta acordam).
 
 Uso:
   vigia_risco.py --test         # varre ao vivo e mostra classificação, sem gravar
@@ -123,6 +141,30 @@ QUERIES = [
     # cozinhas PMERJ, salário atrasado/processos; aprovado pelo Matheus)
     ("monitorada-jp-servicos",
      '"JP Serviços Integrados" OR "JP Serviços" PMERJ OR cozinhas OR batalhões salário OR demissões OR fechamento OR contrato OR greve'),
+    # 18/12/2026: BK Bank em monitoramento (liquidação extrajudicial
+    # decretada em 17/12/2026, vagas não informadas; fora da lista)
+    ("monitorada-bk-bank",
+     '"BK Bank" liquidação OR demissões OR fechamento OR funcionários OR trabalhadores OR sindicato'),
+    # 19/12/2026: Metalúrgica Olivo (Siderópolis/SC) em monitoramento
+    # (greve/atraso salarial/RJ/liminar já conhecidos, sem fechamento
+    # nem demissão em massa confirmados; aprovado pelo Matheus)
+    ("monitorada-metalurgica-olivo",
+     '"Metalúrgica Olivo" greve OR salário OR demissões OR fechamento OR falência OR leilão OR "rescisão indireta" OR trabalhadores'),
+    # 20/12/2026: só monitoramento, sem aplicar nas 71/14.
+    ("monitorada-sao-jorge-atacado",
+     '"São Jorge Atacado da Construção" Taquara OR "Novo Hamburgo" demissões OR funcionários OR fechamento OR reabertura'),
+    ("monitorada-cia-da-terra",
+     '"Cia. da Terra" Brasília autofalência OR falência OR demissões OR funcionários OR reabertura'),
+    ("monitorada-rainha-das-noivas",
+     '"Rainha das Noivas" Esteio reabertura OR vagas OR "novo ocupante" OR fechamento'),
+    ("monitorada-rancho-atacadista",
+     '"Rancho Atacadista" Candelária Monaco OR reabertura OR vagas OR fechamento'),
+    ("monitorada-lider-atacadista",
+     '"Líder Atacadista" Laguna OR Imbituba OR "Capivari de Baixo" demissões OR transferência OR fechamento OR venda'),
+    ("monitorada-capco",
+     '"Capco Brasil" demissões OR demitidos OR funcionários OR sindicato OR empresa'),
+    ("monitorada-vrs-deco",
+     'VRS OR DECO Mangels "Três Corações" demissões OR desligamentos OR sindicato OR trabalhadores'),
 ]
 
 # Empresas nomeadas: (nome exibido, termos normalizados na manchete)
@@ -138,12 +180,23 @@ MONITORADAS = [
     ("Grupo GT (Caeté/MG)", ["grupo gt", "gt bios", "sebominas"]),
     ("Qintess (São Paulo/SP)", ["qintess", "cimcorp"]),
     ("JP Serviços Integrados (Rio de Janeiro/RJ)", ["jp servicos integrados", "jp servicos"]),
+    ("BK Bank", ["bk bank"]),
+    ("Metalúrgica Olivo (Siderópolis/SC)", ["metalurgica olivo", "olivo sideropolis"]),
+    # 20/12/2026: só monitoramento por decisão do Matheus.
+    ("São Jorge Atacado da Construção (Taquara/Novo Hamburgo/RS)", ["sao jorge atacado"]),
+    ("Cia. da Terra (Brasília/DF)", ["cia da terra", "cia. da terra"]),
+    ("Rainha das Noivas (Esteio/RS)", ["rainha das noivas"]),
+    ("Rancho Atacadista (Candelária/RS)", ["rancho atacadista"]),
+    ("Líder Atacadista (Laguna/Imbituba/Capivari de Baixo/SC)", ["lider atacadista"]),
+    ("Capco Brasil (Rio de Janeiro/RJ)", ["capco"]),
+    ("VRS/DECO ligadas à Mangels (Três Corações/MG)", ["vrs mangels", "deco mangels", "vrs e deco", "vrs/deco"]),
     ("Medabil (já na lista oficial)", ["medabil"]),
 ]
 
 # Tipos de sinal precoce: (tipo, termos normalizados)
 SINAIS = [
-    ("recuperacao_judicial", ["recuperacao judicial", "recuperacao extrajudicial"]),
+    ("recuperacao_judicial", ["recuperacao judicial", "recuperacao extrajudicial",
+                              "liquidacao extrajudicial"]),
     ("falencia", ["falencia"]),
     ("atraso_salario", ["salario atrasado", "salarios atrasados", "atraso de salario",
                         "atraso salarial", "sem receber salario", "nao pagou salario",
@@ -162,7 +215,10 @@ SINAIS = [
                                 "demite ", "demissoes", "demitidos",
                                 "fechamento", "fecha fabrica", "fecha unidade",
                                 "encerra atividades", "paralisacao da producao",
-                                "suspende a producao", "greve"]),
+                                "suspende a producao", "greve", "encerramento",
+                                "fechou", "encerrou", "transferidos",
+                                "transferencia de funcionarios",
+                                "trabalhadores afetados"]),
 ]
 
 # Contexto de empresa grande (trilha genérica): sem isso, leilão/dívida de
@@ -181,6 +237,12 @@ EXCLUDE = ["futebol", "tecnico", "treinador", "jogador", "clube", "selecao",
            "leilao de bens", "leilao de mercadorias", "leilao do governo",
            "leilao de energia", "leilao de transmissao", "leilao de petroleo",
            "leilao de baterias", "leilao de concessao", "primeiro leilao",
+           # 18/12/2026: leilão de energia/baterias vencido (venda/investimento,
+           # ex. Windey em Camaçari/BA) não é leilão de planta em dificuldade;
+           # a ordem "baterias após leilão" escapava do "leilao de baterias".
+           "baterias apos leilao", "leilao nacional", "leiloes nacionais",
+           "armazenamento de energia", "vence leilao", "venceu leilao",
+           "vencedora do leilao", "vencedor do leilao", "apos vencer leilao",
            "divida publica", "divida do governo", "divida externa",
            "divida do brasil", "divida dos estados", "divida ativa",
            "cartao de credito", "nome sujo", "serasa", "concurso",
@@ -190,10 +252,15 @@ EXCLUDE = ["futebol", "tecnico", "treinador", "jogador", "clube", "selecao",
            "loteria", "bbb", "novela", "reality"]
 
 # Fora do Brasil não entra (padrão Casa Americana/Stellantis).
+# 19/12/2026: manchete portuguesa sem o nome do país ("Fábrica da antiga
+# Triumph vai hoje a leilão por 5,7 milhões de euros - RTP", Sacavém/
+# Loures, Portugal, leilão de 2018 reciclado) escapava porque só o valor
+# em euros denunciava ser fora do Brasil; milhões/milhão de euros fora.
 FOREIGN = ["paraguai", "argentina", "mexico", "estados unidos", "eua",
            "china", "alemanha", "portugal", "espanha", "italia", "franca",
            "reino unido", "japao", "coreia", "india", "chile", "colombia",
-           "uruguai", "bolivia", "peru", "venezuela", "canada", "australia"]
+           "uruguai", "bolivia", "peru", "venezuela", "canada", "australia",
+           "milhoes de euros", "milhao de euros"]
 
 
 def norm(s):
@@ -280,6 +347,86 @@ def _baseline(head, empresa, tipos):
                   "contrato rescindido", "perde contrato", "encerra contrato")))
         if not piora:
             return "JP Serviços Integrados: salário atrasado/processos já conhecidos, monitoramento"
+    if empresa == "BK Bank":
+        # Liquidação extrajudicial de 17/12/2026 já conhecida; piora
+        # (demissão/fechamento/número de funcionários) acorda.
+        # "encerra atividades" sozinho NÃO é piora: é a própria liquidação
+        # recontada (Plantão Brasil 17/12: "Banco Central encerra
+        # atividades do BK Bank..."), por isso não usa forte_novo aqui.
+        piora = (any(x in head for x in
+                 ("falencia", "demissao em massa", "demissoes em massa",
+                  "fechamento", "fecha fabrica", "fecha unidade",
+                  "demissao", "demissoes", "demite", "demitidos",
+                  "desligamentos", "layoff", "greve"))
+                 or bool(re.search(r"\d+\s*(funcionarios|trabalhadores|empregados|demitidos)", head)))
+        if not piora:
+            return "BK Bank: liquidação extrajudicial de 17/12/2026 já conhecida, monitoramento"
+    if empresa and empresa.startswith("Metalúrgica Olivo"):
+        # Greve desde 26/11/2026, salário atrasado desde set/2026,
+        # RJ desde jun/2025 e liminar/rescisão indireta de 11/12/2026
+        # já conhecidos; piora (falência/fechamento/demissão em
+        # massa ou coletiva/demitidos/leilão) acorda.
+        piora = (forte_novo or "leilao_planta" in tipos
+                 or any(x in head for x in
+                        ("demissao em massa", "demissoes em massa",
+                         "demissao coletiva", "demissoes coletivas",
+                         "demite", "demitidos", "desligamentos",
+                         "layoff", "pdv", "encerra atividades",
+                         "fecha fabrica", "fecha unidade")))
+        if not piora:
+            return ("Metalúrgica Olivo: greve/atraso salarial/RJ/"
+                    "liminar de 11/12/2026 já conhecidos, monitoramento")
+    if empresa and empresa.startswith("São Jorge Atacado"):
+        numero = bool(re.search(r"\b\d+\s*(funcionarios|trabalhadores|empregados|demitidos)\b", head))
+        if not (numero or any(x in head for x in (
+                "fechou as lojas", "fechou lojas", "encerrou as atividades",
+                "fechamento efetivo", "fecha as portas", "nova loja",
+                "reabre", "reabertura", "recontrata"))):
+            return ("São Jorge Atacado: anúncio de 18/12/2026 já conhecido, "
+                    "monitoramento")
+    if empresa and empresa.startswith("Cia. da Terra"):
+        numero = bool(re.search(r"\b\d+\s*(funcionarios|trabalhadores|empregados|demitidos)\b", head))
+        if not (any(x in head for x in (
+                "sentenca", "decreta falencia", "falencia decretada",
+                "demissoes confirmadas", "reabre", "reabertura")) or
+                (numero and any(x in head for x in ("demit", "deslig")))):
+            return ("Cia. da Terra: encerramento/autofalência pedida em "
+                    "08/12/2026 já conhecidos, monitoramento")
+    if empresa and empresa.startswith("Rainha das Noivas"):
+        if not any(x in head for x in (
+                "reabre", "reabertura", "novo ocupante", "nova loja")):
+            return ("Rainha das Noivas: encerramento de 17/12/2026 já "
+                    "conhecido, monitoramento")
+    if empresa and empresa.startswith("Rancho Atacadista"):
+        if not any(x in head for x in (
+                "monaco inaugura", "monaco abre", "inaugura unidade",
+                "abre unidade", "reabre", "reabertura", "novo ocupante")):
+            return ("Rancho Atacadista: encerramento de 29/11/2026 já "
+                    "conhecido, monitoramento")
+    if empresa and empresa.startswith("Líder Atacadista"):
+        numero = bool(re.search(r"\b\d+\s*(funcionarios|trabalhadores|empregados|demitidos)\b", head))
+        if not (numero or any(x in head for x in (
+                "transferencia concluida", "funcionarios transferidos",
+                "trabalhadores transferidos", "fechamento efetivo",
+                "fechou as lojas", "fechou lojas", "venda concluida",
+                "compradores assumem", "demissoes", "demitidos"))):
+            return ("Líder Atacadista: fechamento/venda até fev/2027 já "
+                    "conhecidos, monitoramento")
+    if empresa and empresa.startswith("Capco"):
+        numero = bool(re.search(r"\b\d+\s*(funcionarios|trabalhadores|empregados|demitidos)\b", head))
+        if not (numero or any(x in head for x in (
+                "empresa confirma", "capco confirma", "nota oficial",
+                "posicionamento da empresa", "confirma demissoes",
+                "demissoes confirmadas"))):
+            return ("Capco Brasil: demissões sem número de 18/12/2026 já "
+                    "conhecidas, monitoramento")
+    if empresa and empresa.startswith("VRS/DECO"):
+        if not any(x in head for x in (
+                "sindicato confirma", "empresa confirma", "nota oficial",
+                "confirma demissoes", "demissoes confirmadas",
+                "desligamentos confirmados", "confirmou os desligamentos")):
+            return ("VRS/DECO: sinal secundário de ~450 afetados já "
+                    "conhecido, sem confirmação primária, monitoramento")
     if empresa == "TV Cultura":
         tem_numero = bool(re.search(r"\d+\s*(demitid|funcionari|trabalhador|empregad)", head))
         if not tem_numero and "fechamento" not in head and "falencia" not in head:
@@ -358,6 +505,23 @@ def classify(title):
     if re.search(r"(cai\w*|queda de|despenca\w*|desaba\w*)\s+\d{1,3}\s?%", head) \
             and "acao_caindo_forte" not in tipos:
         tipos.append("acao_caindo_forte")
+    # BK Bank: número de funcionários sozinho também acorda (vagas não
+    # informadas na liquidação de 17/12/2026; baseline decide o resto).
+    if empresa == "BK Bank" and re.search(
+            r"\d+\s*(funcionarios|trabalhadores|empregados|demitidos)", head) \
+            and "demissao_ou_fechamento" not in tipos:
+        tipos.append("demissao_ou_fechamento")
+    # 20/12/2026: número/confirmação em monitorada nova também acorda;
+    # baseline decide se é só o fato já conhecido.
+    if empresa and empresa.startswith(("São Jorge Atacado", "Cia. da Terra",
+                                       "Líder Atacadista", "Capco")) and re.search(
+            r"\b\d+\s*(funcionarios|trabalhadores|empregados|demitidos)\b", head) \
+            and "demissao_ou_fechamento" not in tipos:
+        tipos.append("demissao_ou_fechamento")
+    if empresa and empresa.startswith("VRS/DECO") and any(x in head for x in (
+            "sindicato confirma", "empresa confirma", "nota oficial")) \
+            and "demissao_ou_fechamento" not in tipos:
+        tipos.append("demissao_ou_fechamento")
     # PDV/layoff em monitorada também é sinal precoce (baseline decide).
     if empresa and ("pdv" in head or "layoff" in head) \
             and "demissao_ou_fechamento" not in tipos:
@@ -544,6 +708,40 @@ CASOS_OFFLINE = [
     ("JP Serviços Integrados atrasa salários de funcionários das cozinhas da PM - Ururau", "conhecido"),
     ("JP Serviços Integrados demite funcionários e PM rompe contrato das cozinhas - Ururau", "sinal"),
     ("Funcionários da JP Serviços entram em greve por salários atrasados - Portal RJ", "sinal"),
+    # 18/12/2026: BK Bank em monitoramento: liquidação de 17/12 é
+    # baseline, demissão/fechamento/número de funcionários acordam.
+    ("Banco Central decreta liquidação extrajudicial do BK Bank - Valor", "conhecido"),
+    # 18/12/2026: "encerra atividades" é a liquidação de 17/12 recontada,
+    # sem demissão/número — não acorda de novo.
+    ("Banco Central encerra atividades do BK Bank após denúncias de elos com o crime organizado - Plantão Brasil", "conhecido"),
+    ("BK Bank demite funcionários após liquidação extrajudicial - Portal", "sinal"),
+    ("Sindicato diz que BK Bank tem 180 funcionários sem destino definido - Portal", "sinal"),
+    # 18/12/2026: Windey vendeu no leilão nacional de baterias e implanta
+    # fábrica em Camaçari/BA (investimento) — não é leilão de planta.
+    ("Chinesa Windey vende R$ 244 milhões em baterias após leilão e avança com fábrica de R$ 100 milhões na Bahia - CPG Click Petróleo e Gás", "ruido"),
+    # 19/12/2026: Metalúrgica Olivo em monitoramento aprovado pelo
+    # Matheus: greve/atraso/liminar são baseline, piora acorda.
+    ("Trabalhadores da Metalúrgica Olivo seguem em greve por salários atrasados em Siderópolis - Jornal Razão", "conhecido"),
+    ("Justiça manda Metalúrgica Olivo pagar salários atrasados e autoriza rescisão indireta - Portal Conexão Sul", "conhecido"),
+    ("Metalúrgica Olivo anuncia demissão em massa de funcionários em Siderópolis - Portal SC", "sinal"),
+    ("Metalúrgica Olivo fecha fábrica e demite trabalhadores em Siderópolis - Portal SC", "sinal"),
+    ("Planta da Metalúrgica Olivo vai a leilão e trabalhadores temem fechamento - Portal SC", "sinal"),
+    # 20/12/2026: só monitoramento; baseline não acorda, gatilho acorda.
+    ("São Jorge Atacado da Construção anuncia fechamento das lojas de Taquara e Novo Hamburgo - Portal RS", "conhecido"),
+    ("São Jorge Atacado confirma 80 funcionários demitidos em Taquara - Portal RS", "sinal"),
+    ("Cia. da Terra anuncia encerramento e pede autofalência em Brasília - Portal DF", "conhecido"),
+    ("Justiça decreta falência da Cia. da Terra em Brasília - Portal DF", "sinal"),
+    ("Rainha das Noivas anuncia encerramento das atividades em Esteio - Portal RS", "conhecido"),
+    ("Rancho Atacadista encerrou atividades em Candelária - Folha de Candelária", "conhecido"),
+    ("Líder Atacadista anuncia fechamento de três lojas até fevereiro de 2027 - Portal SC", "conhecido"),
+    ("Líder Atacadista tem funcionários transferidos após fechou lojas em Laguna - Portal SC", "sinal"),
+    ("Sindicato denuncia demissões na Capco Brasil sem número - Sindipetro", "conhecido"),
+    ("Capco Brasil confirma 45 funcionários demitidos - Portal RJ", "sinal"),
+    ("VRS e DECO ligadas à Mangels têm 450 trabalhadores afetados, diz post - LinkedIn", "conhecido"),
+    ("Sindicato confirma demissões na VRS e DECO ligadas à Mangels - Portal MG", "sinal"),
+    # 19/12/2026: antiga Triumph de Sacavém/Loures (Portugal), leilão de
+    # 2018 reciclado; título sem o país, só o valor em euros denunciava.
+    ("Fábrica da antiga Triumph vai hoje a leilão por 5,7 milhões de euros - RTP", "ruido"),
 ]
 
 

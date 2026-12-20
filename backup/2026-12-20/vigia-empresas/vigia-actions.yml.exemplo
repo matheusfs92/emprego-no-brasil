@@ -1,0 +1,57 @@
+# Workflow do vigia para GitHub Actions — PRONTO, MAS NÃO ATIVADO.
+# Para ativar (só com aprovação do Matheus): mover este arquivo para
+# .github/workflows/vigia.yml no repositório matheusfs92/emprego-no-brasil.
+# Custo: zero em repositório público (minutos de Actions gratuitos/ilimitados
+# para repos públicos; cada rodada leva ~1 minuto).
+# O que faz: de hora em hora roda vigia/vigia_standalone.py, guarda o estado
+# entre rodadas via cache e, se houver sinal novo, abre uma Issue no repo.
+
+name: Vigia de empresas
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # de hora em hora (minuto 7, UTC)
+  workflow_dispatch: {}    # permite rodar na mão pela aba Actions
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restaurar estado do vigia
+        uses: actions/cache@v4
+        with:
+          path: vigia/vigia_estado.json
+          key: vigia-estado-${{ github.run_id }}
+          restore-keys: |
+            vigia-estado-
+
+      - name: Rodar o vigia
+        id: vigia
+        working-directory: vigia
+        run: |
+          cp dados.json . 2>/dev/null || cp ../dados.json . 2>/dev/null || true
+          python3 vigia_standalone.py | tee saida.txt
+          if grep -q '"wake": true' saida.txt; then
+            echo "sinal=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "sinal=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Abrir Issue se houver sinal novo
+        if: steps.vigia.outputs.sinal == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "O vigia detectou notícia nova de fechamento/demissão no Brasil."
+            echo "Confira se é real, se é no Brasil e se já não está na lista antes de atualizar."
+            echo
+            grep -A 50 'SINAL NOVO' vigia/saida.txt || cat vigia/sinais.txt
+          } > corpo.md
+          gh issue create --title "Vigia: possível empresa nova fechando/cortando vagas" --body-file corpo.md

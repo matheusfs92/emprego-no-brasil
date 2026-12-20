@@ -24,3 +24,8 @@ Sozinho: hook `vigia-recontratacao`, a cada 12h. Estado em
 - `CONTEXT`/`FOREIGN`/`EXCLUDE`: contexto exigido, fora do Brasil, ruído.
 
 Guia completo: `~/workspace/LEIA-ME-SCRIPTS-EMPREGO.md` (GitHub: `scripts/README.md`).
+
+Atualização 20/12/2026: São Jorge Atacado da Construção, Cia. da
+Terra, Rainha das Noivas, Rancho Atacadista, Líder Atacadista, Capco
+Brasil e VRS/DECO Mangels entraram nas monitoradas para reabertura,
+recontratação, vagas ou novo ocupante, sem aplicar nas 71/14.

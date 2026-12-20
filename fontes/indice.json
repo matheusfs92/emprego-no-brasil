@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-20T17:02:52-03:00",
- "total": 159,
+ "atualizado_em": "2026-12-20T18:54:10-03:00",
+ "total": 162,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -1503,6 +1503,48 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Primeiro Emprego PL 5.228/2019 (Congresso Nacional)",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://www.congressonacional.leg.br/materias/vetos/-/veto/detalhe/18411",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T18:54:02-03:00",
+   "status": "parcial",
+   "titulo": "Veto nº 34/2026 - Vetos - Congresso Nacional",
+   "copia": "copias/primeiro-emprego-pl-5-228-2019-congresso-nacional-11643f9b.md",
+   "http": 200,
+   "detalhe": "574 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.congressonacional.leg.br/materias/vetos/-/veto/detalhe/18411"
+  },
+  {
+   "empresa": "Primeiro Emprego PL 5.228/2019 (Metrópoles)",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://www.metropoles.com/brasil/congresso-derruba-veto-e-cria-contrato-de-primeiro-emprego-com-fgts-menor",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T18:54:06-03:00",
+   "status": "parcial",
+   "titulo": null,
+   "copia": "copias/primeiro-emprego-pl-5-228-2019-metropoles-a1d81758.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.metropoles.com/brasil/congresso-derruba-veto-e-cria-contrato-de-primeiro-emprego-com-fgts-menor"
+  },
+  {
+   "empresa": "Primeiro Emprego PL 5.228/2019 (Portal Contábeis)",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://www.contabeis.com.br/noticias/81946/primeiro-emprego-tera-fgts-reduzido-e-menor-contribuicao-patronal",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-20T18:54:07-03:00",
+   "status": "arquivada",
+   "titulo": "Primeiro emprego terá FGTS reduzido e menor contribuição patronal",
+   "copia": "copias/primeiro-emprego-pl-5-228-2019-portal-contabeis-05e953f8.md",
+   "http": 200,
+   "detalhe": "5958 caracteres de texto extraídos.",
+   "url_final": "https://www.contabeis.com.br/noticias/81946/primeiro-emprego-tera-fgts-reduzido-e-menor-contribuicao-patronal"
+  },
+  {
    "empresa": "Primo Tedesco (papel/papelão ondulado)",
    "cidade_uf": "Lages/SC",
    "tipo": "empresa",
@@ -2175,9 +2217,9 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 84,
+  "arquivada": 85,
   "sem_url_registrada": 40,
-  "parcial": 17,
+  "parcial": 19,
   "bloqueada": 14,
   "erro": 4
  }

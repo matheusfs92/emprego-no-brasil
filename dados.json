@@ -890,7 +890,9 @@
    "fontes": [
     "Resolução do Senado Federal nº 61/2026 (DOU 11/12/2026)",
     "LC 214/2025, arts. 14, 344 e 347",
-    "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/"
+    "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/",
+    "https://taxup.com.br/noventena-cbs-liminar-sp/",
+    "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria/"
    ],
    "decisao_stf": {
     "data": "2026-12-16",
@@ -908,8 +910,37 @@
     "decisao": "Negadas as liminares para adiar a reforma tributária; cronograma mantido, CBS cobrada a partir de 01/01/2027 substituindo PIS/Cofins.",
     "referencia_citada_pct": 10.5,
     "calculo_tcu_pct": 11.3468,
-    "pendente": "Referendo em sessão extraordinária do plenário virtual, sem data marcada.",
-    "fonte": "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/"
+    "pendente": "Referendo realizado em 18/12/2026: plenário do STF confirmou por 7 votos a 3 a negativa das cautelares; mérito das ADIs ainda pendente.",
+    "fonte": "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/",
+    "referendo_plenario": {
+     "data": "2026-12-18",
+     "placar": "7 a 3",
+     "decisao": "Confirmada a decisão de Dias Toffoli; mantido o início da CBS em janeiro/2027 para o restante dos contribuintes.",
+     "fonte": "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria/"
+    }
+   },
+   "nota_judicial_2026_12_20": {
+    "data_nota": "2026-12-20",
+    "liminar_individual": {
+     "juizo": "26ª Vara Cível Federal de São Paulo",
+     "juiza": "Silvia Figueiredo Marques",
+     "data_decisao": "2026-12-16",
+     "empresa_autora": "Confecções Rosa Choque Ltda.",
+     "processo": "5039506-95.2026.4.03.6100",
+     "alcance": "Somente a empresa de confecções autora da ação; não é suspensão geral.",
+     "efeito": "Suspensão da exigibilidade da CBS por 90 dias, pela noventena contada da publicação da Resolução do Senado Federal nº 61/2026 em 11/12/2026.",
+     "se_mantida": "Recolhimento dessa empresa a partir de março/2027.",
+     "fonte": "https://taxup.com.br/noventena-cbs-liminar-sp/"
+    },
+    "stf_plenario": {
+     "data": "2026-12-18",
+     "placar": "7 a 3",
+     "decisao": "Plenário confirmou a decisão de Dias Toffoli e manteve a CBS em janeiro/2027 para o restante.",
+     "fonte": "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria/"
+    },
+    "regra_geral": "Não mudou.",
+    "aliquota_referencia_pct": 10.5,
+    "impacto_nos_numeros_do_site": "Nenhum número ou cálculo do site muda."
    }
   }
  },

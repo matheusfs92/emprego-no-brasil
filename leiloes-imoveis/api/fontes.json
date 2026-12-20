@@ -32,6 +32,38 @@
   },
   {
    "semana": "2026-W51",
+   "evento": "itau-zuk-2026-12-14",
+   "banco": "Itaú",
+   "plataforma": "Zuk",
+   "data_leilao": "2026-12-14",
+   "resultado_status": "catalogo_confirmado_resultados_lote_a_lote_sem_agregado",
+   "fontes": [
+    {
+     "nome": "UOL — leilões em 19 estados a partir de R$ 14 mil (07/12/2026)",
+     "url": "https://economia.uol.com.br/noticias/redacao/2026/12/07/leiloes-de-imoveis-em-19-estados-tem-opcoes-a-partir-de-r-14-mil.ghtm"
+    },
+    {
+     "nome": "Exemplo lote Itaú/Zuk com 0 lances",
+     "url": "https://www.portalzuk.com.br/auditorio-virtual/38404-240871"
+    }
+   ]
+  },
+  {
+   "semana": "2026-W51",
+   "evento": "itau-biasi-2026-12-14",
+   "banco": "Itaú",
+   "plataforma": "Biasi Leilões",
+   "data_leilao": "2026-12-14T14:00:00-03:00",
+   "resultado_status": "resultado_parcial_primario_37_sem_lance_em_48_visiveis_de_78",
+   "fontes": [
+    {
+     "nome": "Biasi Leilões — leilão 4441 Itaú, 14/12/2026",
+     "url": "https://www.biasileiloes.com.br/leilao/4441/grande-leilao-de-imoveis-71-oportunidades-em-diversos-estados-do-brasil-imperdivel-aproveite"
+    }
+   ]
+  },
+  {
+   "semana": "2026-W51",
    "evento": "santander-mega-comercial-2026-12-14",
    "banco": "Santander",
    "plataforma": "Mega Leilões",
@@ -41,20 +73,28 @@
     {
      "nome": "PQN — Santander leiloa mais de 220 imóveis; comercial 14/12 16h, quantidade 12, ML35310",
      "url": "https://www.pqn.com.br/post/santander-leiloa-mais-de-220-imoveis-no-pais"
+    },
+    {
+     "nome": "Mega Leilões ML35310 — pós-leilão",
+     "url": "https://www.megaleiloes.com.br/ML35310"
     }
    ]
   },
   {
    "semana": "2026-W51",
-   "evento": "santander-mega-residencial-2026-12-15",
+   "evento": "santander-sold-superbid-2026-12-15",
    "banco": "Santander",
-   "plataforma": "Mega Leilões",
-   "data_leilao": "2026-12-15T10:00:00-03:00",
-   "resultado_status": "evento_identificado_quantidade_e_resultado_nao_confirmados",
+   "plataforma": "Sold/Superbid",
+   "data_leilao": "2026-12-15",
+   "resultado_status": "catalogo_confirmado_resultado_agregado_nao_publicado",
    "fontes": [
     {
-     "nome": "PQN — evento residencial Santander 15/12 10h na Mega Leilões",
-     "url": "https://www.pqn.com.br/post/santander-leiloa-mais-de-220-imoveis-no-pais"
+     "nome": "Condomínio Interativo — Santander Sold 195 imóveis, desconto até 92%",
+     "url": "https://condominiointerativo.com.br/noticias/bancos-levam-mais-de-700-imoveis-a-leilao-com-descontos-de-ate-92-por-cento"
+    },
+    {
+     "nome": "Morata — Santander 195 lotes, lances de R$ 10 mil a R$ 1,8 milhão",
+     "url": "https://morata.adv.br/news/santander-leilao-imoveis-10mil/"
     }
    ]
   },
@@ -78,19 +118,19 @@
   },
   {
    "semana": "2026-W51",
-   "evento": "santander-sold-superbid-2026-12-15",
+   "evento": "santander-mega-residencial-2026-12-15",
    "banco": "Santander",
-   "plataforma": "Sold/Superbid",
-   "data_leilao": "2026-12-15",
-   "resultado_status": "catalogo_confirmado_resultado_agregado_nao_publicado",
+   "plataforma": "Mega Leilões",
+   "data_leilao": "2026-12-15T10:00:00-03:00",
+   "resultado_status": "evento_identificado_quantidade_e_resultado_nao_confirmados",
    "fontes": [
     {
-     "nome": "Condomínio Interativo — Santander Sold 195 imóveis, desconto até 92%",
-     "url": "https://condominiointerativo.com.br/noticias/bancos-levam-mais-de-700-imoveis-a-leilao-com-descontos-de-ate-92-por-cento"
+     "nome": "PQN — evento residencial Santander 15/12 10h na Mega Leilões",
+     "url": "https://www.pqn.com.br/post/santander-leiloa-mais-de-220-imoveis-no-pais"
     },
     {
-     "nome": "Morata — Santander 195 lotes, lances de R$ 10 mil a R$ 1,8 milhão",
-     "url": "https://morata.adv.br/news/santander-leilao-imoveis-10mil/"
+     "nome": "Edital primário Santander/Mega ML35311 (PDF)",
+     "url": "https://cdn1.megaleiloes.com.br/auctions/35311/megaleiloes_edital__261203-185828.pdf"
     }
    ]
   },
@@ -110,6 +150,10 @@
   {
    "tema": "banco_central",
    "fontes": [
+    {
+     "nome": "Banco Central — RPM dezembro/2026 (fonte primária: PIB 2027 de 1,4% para 0,7%)",
+     "url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202612/rpm202612p.pdf"
+    },
     {
      "nome": "Banco Central — RPM setembro/2026 (projeção anterior: PIB 2027 de 1,4%)",
      "url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609b2p.pdf"

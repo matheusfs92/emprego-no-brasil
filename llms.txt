@@ -133,9 +133,11 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 - ⚠️ A alegação de 426 imóveis sem lance (317 Santander + 109 Itaú, post de
   Rafael Zattar em 20/12/2026) está `nao_confirmada`: não foi reproduzida em
   resultado agregado oficial. Nunca cite como fato; cite como alegação em
-  verificação. Baseline confirmado da semana 2026-W51: catálogos Itaú 133
-  (Mega, 14/12) e Santander 12 comercial (Mega ML35310, 14/12) + 193 (Zuk,
-  15/12) + 195 (Sold/Superbid, 15/12); sem lance oficial não publicado.
+  verificação. Baseline da semana 2026-W51: 703 em catálogos com quantidade conhecida
+  (Itaú 133 Mega + 92 Zuk + 78 Biasi em 14/12; Santander 12 Mega ML35310 +
+  193 Zuk + 195 Sold/Superbid, mais residencial Mega ML35311 sem quantidade
+  confirmada); sem lance total não confirmado, parcial primário Biasi/Itaú
+  37 sem lance em 48 lotes visíveis (77,1%).
 - Banco Central confirmado: PIB 2027 de 1,4% para 0,7% (RPM 17/12/2026).
 - Não some catálogos como imóveis únicos (repetição entre plataformas/praças);
   percentual só com numerador e denominador da mesma cobertura confirmada.

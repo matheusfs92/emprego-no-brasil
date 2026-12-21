@@ -71,10 +71,13 @@ O site foi dividido em página principal + páginas temáticas (15/12/2026). A p
 - `cenario_impostos_divida`: impostos novos, dívida bruta, Selic, tendência
 - `custo_empregar_2027`: reoneração da folha (Lei 14.973/2024), fim da 6x1
   (EC 141/2026), setores impactados, simulação de custo e CBS 2027
-  (referência 10,5%; nota judicial de 20/12/2026 em
-  `custo_empregar_2027.cbs_2027.nota_judicial_2026_12_20`: liminar de 90 dias
-  só para a empresa autora em SP e STF plenário 7 a 3 em 18/12 mantendo
-  janeiro/2027 para o restante; regra geral e números do site inalterados).
+  (referência 10,5%; adiamento em
+  `custo_empregar_2027.cbs_2027.adiamento_2026_12_21`: Toffoli homologou
+  em 21/12/2026 acordo adiando CBS, novas alíquotas do IBS e Imposto
+  Seletivo para 01/03/2027, eficácia imediata, janeiro/fevereiro com
+  PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS; referendo do Plenário
+  pendente até 22/12/2026 às 18h, Toffoli e Fux a favor; totais de
+  empresas/vagas inalterados).
   Primeiro Emprego em `custo_empregar_2027.primeiro_emprego`: PL 5.228/2019,
   veto derrubado em 17/12/2026, em 20/12/2026 aguardando promulgação/
   publicação e ainda NÃO vigente; 18–29 anos sem vínculo formal anterior,

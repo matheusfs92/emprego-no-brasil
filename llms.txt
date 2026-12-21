@@ -137,6 +137,7 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 
 
 ## Leilões de imóveis sem lance (desde 20/12/2026)
+- Conferência 21/12/2026: semana 14–20/12 sem resultado agregado novo confirmado; 426/317/109 segue alegação em verificação; parcial Biasi/Itaú 37/48 inalterado.
 
 - Campo `leiloes_sem_lance` no dados.json + API dedicada acima. Acompanhamento
   semanal junto do CAGED/empresas; contagem separada, não soma nas 71 empresas.

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-20",
+ "atualizado_em": "2026-12-21",
  "autor": "Matheus Farias (@matheusfs1992)",
  "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
  "regras_de_leitura": [
@@ -20,55 +20,55 @@
    "por_banco": [
     {
      "banco": "Itaú",
-     "ofertados_catalogos": 303,
-     "sem_lance_confirmado": null,
-     "sem_lance_parcial_confirmado_biasi": 37,
      "lotes_parciais_conferidos_biasi": 48,
+     "ofertados_catalogos": 303,
      "percentual_sem_lance": null,
      "sem_lance_alegado_post": 109,
+     "sem_lance_confirmado": null,
+     "sem_lance_parcial_confirmado_biasi": 37,
      "status": "alegacao_nao_confirmada_universo_maior_que_recorte"
     },
     {
      "banco": "Santander",
      "ofertados_catalogos_com_quantidade": 400,
-     "sem_lance_confirmado": null,
      "percentual_sem_lance": null,
      "sem_lance_alegado_post": 317,
+     "sem_lance_confirmado": null,
      "status": "alegacao_nao_confirmada_denominador_incompleto_ml35311"
     }
    ],
    "por_plataforma": [
     {
-     "plataforma": "Mega Leilões",
      "eventos": 3,
      "ofertados_catalogos_com_quantidade": 145,
+     "plataforma": "Mega Leilões",
      "sem_lance_confirmado": null
     },
     {
-     "plataforma": "Zuk",
      "eventos": 2,
      "ofertados_catalogos_com_quantidade": 285,
+     "plataforma": "Zuk",
      "sem_lance_confirmado": null
     },
     {
-     "plataforma": "Sold/Superbid",
      "eventos": 1,
      "ofertados_catalogos_com_quantidade": 195,
+     "plataforma": "Sold/Superbid",
      "sem_lance_confirmado": null
     },
     {
-     "plataforma": "Biasi Leilões",
      "eventos": 1,
+     "lotes_visiveis_conferidos": 48,
      "ofertados_catalogos_com_quantidade": 78,
+     "plataforma": "Biasi Leilões",
      "sem_lance_confirmado": null,
-     "sem_lance_parcial_confirmado": 37,
-     "lotes_visiveis_conferidos": 48
+     "sem_lance_parcial_confirmado": 37
     }
    ],
    "por_praca": [
     {
-     "praca": "maior lance condicional / praça única nos grandes catálogos",
      "ofertados_catalogos_com_quantidade": 703,
+     "praca": "maior lance condicional / praça única nos grandes catálogos",
      "sem_lance_confirmado": null
     }
    ],

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-20",
+ "atualizado_em": "2026-12-21",
  "autor": "Matheus Farias (@matheusfs1992)",
  "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
  "regras_de_leitura": [
@@ -98,21 +98,11 @@
     "tipo": "residencial, comercial e terrenos"
    },
    {
-    "id": "itau-zuk-2026-12-14",
     "banco": "Itaú",
-    "plataforma": "Zuk",
+    "cidade_uf": "16 estados",
     "codigo_evento": "Z-38251",
     "data_leilao": "2026-12-14",
-    "praca": "maior lance condicional (praça única)",
-    "tipo": "imóveis em 16 estados",
-    "cidade_uf": "16 estados",
-    "ofertados": 92,
-    "sem_lance_confirmado": null,
-    "percentual_sem_lance": null,
-    "lance_minimo_menor_brl": 14600,
     "desconto_maximo_anunciado_pct": 79,
-    "resultado_status": "catalogo_confirmado_resultados_lote_a_lote_sem_agregado",
-    "observacao": "Páginas de lote mostram zeros e disputas; lote 090 recebeu lance só em 18/12 (prorrogação). Reoferta de não vendidos no evento Z-38409 na semana seguinte, mais baratos: dedupe obrigatório.",
     "fonte": "Catálogo divulgado pelo UOL; páginas primárias do auditório virtual Zuk.",
     "fontes": [
      {
@@ -123,34 +113,44 @@
       "nome": "Exemplo lote Itaú/Zuk com 0 lances",
       "url": "https://www.portalzuk.com.br/auditorio-virtual/38404-240871"
      }
-    ]
+    ],
+    "id": "itau-zuk-2026-12-14",
+    "lance_minimo_menor_brl": 14600,
+    "observacao": "Páginas de lote mostram zeros e disputas; lote 090 recebeu lance só em 18/12 (prorrogação). Reoferta de não vendidos no evento Z-38409 na semana seguinte, mais baratos: dedupe obrigatório.",
+    "ofertados": 92,
+    "percentual_sem_lance": null,
+    "plataforma": "Zuk",
+    "praca": "maior lance condicional (praça única)",
+    "resultado_status": "catalogo_confirmado_resultados_lote_a_lote_sem_agregado",
+    "sem_lance_confirmado": null,
+    "tipo": "imóveis em 16 estados"
    },
    {
-    "id": "itau-biasi-2026-12-14",
     "banco": "Itaú",
-    "plataforma": "Biasi Leilões",
+    "cidade_uf": "diversos estados",
     "codigo_evento": "4441",
     "data_leilao": "2026-12-14T14:00:00-03:00",
-    "praca": "praça única",
-    "tipo": "imóveis em diversos estados",
-    "cidade_uf": "diversos estados",
-    "ofertados": 78,
-    "sem_lance_confirmado": null,
-    "sem_lance_parcial_confirmado": 37,
-    "lotes_visiveis_conferidos": 48,
-    "percentual_sem_lance_parcial": 77.1,
-    "percentual_sem_lance": null,
-    "lance_minimo_menor_brl": null,
     "desconto_maximo_anunciado_pct": null,
-    "resultado_status": "resultado_parcial_primario_37_sem_lance_em_48_visiveis_de_78",
-    "observacao": "Anunciado com 71 oportunidades e exibido com 78; extração pública mostrou 48 lotes (001-050, faltando 011 e 020): 37 com 0 lances e 11 com lance. Lotes 051-078 não expostos na extração.",
     "fonte": "Página primária do leilão Biasi 4441, conferida em 20/12/2026.",
     "fontes": [
      {
       "nome": "Biasi Leilões — leilão 4441 Itaú, 14/12/2026",
       "url": "https://www.biasileiloes.com.br/leilao/4441/grande-leilao-de-imoveis-71-oportunidades-em-diversos-estados-do-brasil-imperdivel-aproveite"
      }
-    ]
+    ],
+    "id": "itau-biasi-2026-12-14",
+    "lance_minimo_menor_brl": null,
+    "lotes_visiveis_conferidos": 48,
+    "observacao": "Anunciado com 71 oportunidades e exibido com 78; extração pública mostrou 48 lotes (001-050, faltando 011 e 020): 37 com 0 lances e 11 com lance. Lotes 051-078 não expostos na extração.",
+    "ofertados": 78,
+    "percentual_sem_lance": null,
+    "percentual_sem_lance_parcial": 77.1,
+    "plataforma": "Biasi Leilões",
+    "praca": "praça única",
+    "resultado_status": "resultado_parcial_primario_37_sem_lance_em_48_visiveis_de_78",
+    "sem_lance_confirmado": null,
+    "sem_lance_parcial_confirmado": 37,
+    "tipo": "imóveis em diversos estados"
    },
    {
     "banco": "Santander",
@@ -171,14 +171,14 @@
     ],
     "id": "santander-mega-comercial-2026-12-14",
     "lance_minimo_menor_brl": null,
+    "observacao": "Página primária em 20/12 mostrava 12 de 12 itens ainda à venda no pós-leilão com contador 0, compatível com nenhum vendido, sem rotular explicitamente como número de lances.",
     "ofertados": 12,
     "percentual_sem_lance": null,
     "plataforma": "Mega Leilões",
     "praca": "venda condicional; praça não informada no resumo público",
     "resultado_status": "catalogo_confirmado_resultado_agregado_nao_publicado",
     "sem_lance_confirmado": null,
-    "tipo": "comercial: prédios, sala/loja, galpões e área rural",
-    "observacao": "Página primária em 20/12 mostrava 12 de 12 itens ainda à venda no pós-leilão com contador 0, compatível com nenhum vendido, sem rotular explicitamente como número de lances."
+    "tipo": "comercial: prédios, sala/loja, galpões e área rural"
    },
    {
     "banco": "Santander",
@@ -239,6 +239,7 @@
    {
     "banco": "Santander",
     "cidade_uf": "diversos estados",
+    "codigo_evento": "ML35311",
     "data_leilao": "2026-12-15T10:00:00-03:00",
     "desconto_maximo_anunciado_pct": null,
     "fonte": "Divulgação do evento residencial Santander/Mega Leilões.",
@@ -261,8 +262,7 @@
     "praca": "venda condicional; praça não informada no resumo público",
     "resultado_status": "evento_identificado_quantidade_e_resultado_nao_confirmados",
     "sem_lance_confirmado": null,
-    "tipo": "apartamentos, casas, terrenos/lotes e imóveis comerciais",
-    "codigo_evento": "ML35311"
+    "tipo": "apartamentos, casas, terrenos/lotes e imóveis comerciais"
    }
   ],
   "fim": "2026-12-20",
@@ -270,56 +270,56 @@
   "por_banco": [
    {
     "banco": "Itaú",
-    "ofertados_catalogos": 303,
-    "sem_lance_confirmado": null,
-    "sem_lance_parcial_confirmado_biasi": 37,
     "lotes_parciais_conferidos_biasi": 48,
+    "ofertados_catalogos": 303,
     "percentual_sem_lance": null,
     "sem_lance_alegado_post": 109,
+    "sem_lance_confirmado": null,
+    "sem_lance_parcial_confirmado_biasi": 37,
     "status": "alegacao_nao_confirmada_universo_maior_que_recorte"
    },
    {
     "banco": "Santander",
     "ofertados_catalogos_com_quantidade": 400,
-    "sem_lance_confirmado": null,
     "percentual_sem_lance": null,
     "sem_lance_alegado_post": 317,
+    "sem_lance_confirmado": null,
     "status": "alegacao_nao_confirmada_denominador_incompleto_ml35311"
    }
   ],
   "por_cidade": [],
   "por_plataforma": [
    {
-    "plataforma": "Mega Leilões",
     "eventos": 3,
     "ofertados_catalogos_com_quantidade": 145,
+    "plataforma": "Mega Leilões",
     "sem_lance_confirmado": null
    },
    {
-    "plataforma": "Zuk",
     "eventos": 2,
     "ofertados_catalogos_com_quantidade": 285,
+    "plataforma": "Zuk",
     "sem_lance_confirmado": null
    },
    {
-    "plataforma": "Sold/Superbid",
     "eventos": 1,
     "ofertados_catalogos_com_quantidade": 195,
+    "plataforma": "Sold/Superbid",
     "sem_lance_confirmado": null
    },
    {
-    "plataforma": "Biasi Leilões",
     "eventos": 1,
+    "lotes_visiveis_conferidos": 48,
     "ofertados_catalogos_com_quantidade": 78,
+    "plataforma": "Biasi Leilões",
     "sem_lance_confirmado": null,
-    "sem_lance_parcial_confirmado": 37,
-    "lotes_visiveis_conferidos": 48
+    "sem_lance_parcial_confirmado": 37
    }
   ],
   "por_praca": [
    {
-    "praca": "maior lance condicional / praça única nos grandes catálogos",
     "ofertados_catalogos_com_quantidade": 703,
+    "praca": "maior lance condicional / praça única nos grandes catálogos",
     "sem_lance_confirmado": null
    }
   ],
@@ -330,14 +330,14 @@
   "totais": {
    "aviso": "703 é soma de catálogos com quantidade conhecida (Itaú 133+92+78=303; Santander 12+193+195=400), não imóveis únicos: pode haver repetição entre plataformas e o residencial Santander/Mega ML35311 ficou sem quantidade confirmada. Sem lance total segue não confirmado; parcial primário Biasi/Itaú: 37 sem lance em 48 lotes visíveis (77,1%).",
    "eventos_identificados": 7,
+   "lotes_parciais_conferidos": 48,
    "mediana_desconto_pct": null,
    "mediana_lance_minimo_brl": null,
    "ofertados_em_catalogos_com_quantidade": 703,
    "ofertados_unicos_confirmados": null,
    "percentual_sem_lance_confirmado": null,
    "sem_lance_confirmado": null,
-   "sem_lance_parcial_confirmado": 37,
-   "lotes_parciais_conferidos": 48
+   "sem_lance_parcial_confirmado": 37
   }
  }
 }

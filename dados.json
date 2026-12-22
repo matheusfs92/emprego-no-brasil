@@ -891,7 +891,7 @@
   "pressoes_simultaneas": [
    "Reoneração da folha",
    "Redução da jornada (fim da 6x1)",
-   "Reforma tributária adiada para 01/03/2027 (CBS referência 10,5%; padrão cobrada 10,4% + IBS 0,1%; referendo do STF pendente em 21/12/2026)",
+   "Reforma tributária adiada para 01/03/2027 (CBS referência 10,5%; padrão cobrada 10,4% + IBS 0,1%; referendo interrompido por destaque de Flávio Dino, adiamento mantido)",
    "Juros elevados (Selic 13,75%)",
    "Inflação acima da meta"
   ],
@@ -934,7 +934,7 @@
    "ibs_detalhe": "0,05% estadual + 0,05% municipal (LC 214/2025, art. 344)",
    "total_padrao_cbs_mais_ibs_pct": 10.5,
    "calculo_tcu_pct": 11.3,
-   "nota": "CBS substitui PIS/Cofins a partir de 01/03/2027, após adiamento homologado por Dias Toffoli em 21/12/2026 com eficácia imediata e referendo do Plenário do STF pendente (sessão virtual até 22/12/2026 às 18h). Em janeiro e fevereiro de 2027 seguem PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS. Regimes com redução e exceções têm conta própria.",
+   "nota": "CBS substitui PIS/Cofins a partir de 01/03/2027, após adiamento homologado por Dias Toffoli em 21/12/2026 com eficácia imediata. O referendo no plenário virtual foi interrompido por pedido de destaque de Flávio Dino em 21/12/2026 e vai ao plenário presencial, ainda sem data; a decisão de Toffoli continua valendo e o adiamento para março está mantido. Em janeiro e fevereiro de 2027 seguem PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS. Regimes com redução e exceções têm conta própria.",
    "fontes": [
     "Resolução do Senado Federal nº 61/2026 (DOU 11/12/2026)",
     "LC 214/2025, arts. 14, 344 e 347",
@@ -943,7 +943,9 @@
     "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria/",
     "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1",
     "https://conjur.com.br/2026-dez-21/toffoli-homologa-acordo-que-adia-implementacao-da-reforma-tributaria-para-marco/",
-    "https://economia.uol.com.br/noticias/redacao/2026/12/21/stf-primeiros-votos-adiamento-reforma-tributaria.ghtm"
+    "https://economia.uol.com.br/noticias/redacao/2026/12/21/stf-primeiros-votos-adiamento-reforma-tributaria.ghtm",
+    "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7761308",
+    "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7773512"
    ],
    "decisao_stf": {
     "data": "2026-12-16",
@@ -989,7 +991,7 @@
      "decisao": "Plenário confirmou a decisão de Dias Toffoli e manteve a CBS em janeiro/2027 para o restante.",
      "fonte": "https://conjur.com.br/2026-dez-18/stf-conclui-julgamento-e-mantem-cronograma-da-reforma-tributaria/"
     },
-    "regra_geral": "Atualizada em 21/12/2026: adiamento geral homologado para 01/03/2027, com referendo do Plenário pendente; ver adiamento_2026_12_21.",
+    "regra_geral": "Atualizada em 22/12/2026: adiamento geral homologado para 01/03/2027 continua valendo; referendo interrompido por destaque de Flávio Dino e vai ao plenário presencial sem data; ver adiamento_2026_12_21.",
     "aliquota_referencia_pct": 10.5,
     "impacto_nos_numeros_do_site": "Nenhum número ou cálculo do site muda."
    },
@@ -1003,9 +1005,10 @@
     "decisao": "Homologado acordo entre União, Comitê Gestor do IBS e entidades do setor produtivo adiando o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo de 01/01/2027 para 01/03/2027.",
     "eficacia": "imediata, vinculante e geral (erga omnes), ad referendum do Plenário",
     "referendo_plenario": {
-     "status": "pendente em 21/12/2026",
-     "sessao_virtual": "21/12/2026 às 18h até 22/12/2026 às 18h",
-     "votos_conhecidos": "Dias Toffoli e Luiz Fux a favor"
+     "status": "interrompido em 21/12/2026 por pedido de destaque de Flávio Dino; vai ao plenário presencial, ainda sem data marcada (conferido em 22/12/2026)",
+     "sessao_virtual": "iniciada em 21/12/2026 e interrompida pelo destaque, sem conclusão em 22/12/2026 às 18h",
+     "votos_conhecidos": "Dias Toffoli, Luiz Fux e André Mendonça a favor antes da interrupção",
+     "efeito": "A decisão de Dias Toffoli continua valendo; CBS, novas alíquotas do IBS e Imposto Seletivo só começam em 01/03/2027."
     },
     "janeiro_fevereiro_2027": "Mantido o regime vigente em 31/12/2026: PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS. Não é isenção; é a troca adiada.",
     "carater": "excepcional, único e improrrogável",
@@ -1014,10 +1017,12 @@
     "fontes": [
      "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1",
      "https://conjur.com.br/2026-dez-21/toffoli-homologa-acordo-que-adia-implementacao-da-reforma-tributaria-para-marco/",
-     "https://economia.uol.com.br/noticias/redacao/2026/12/21/stf-primeiros-votos-adiamento-reforma-tributaria.ghtm"
+     "https://economia.uol.com.br/noticias/redacao/2026/12/21/stf-primeiros-votos-adiamento-reforma-tributaria.ghtm",
+     "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7761308",
+     "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7773512"
     ],
     "fontes_arquivadas": "arquivo de fontes do projeto (fontes/indice.json), capturadas em 21/12/2026",
-    "verificado_em": "2026-12-21"
+    "verificado_em": "2026-12-22"
    }
   },
   "primeiro_emprego": {

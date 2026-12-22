@@ -510,8 +510,16 @@
  ],
  "redes": {
   "x": "https://x.com/matheusfs1992",
-  "youtube": "https://youtu.be/1v02G6BPpgw",
+  "youtube": "https://youtu.be/H8iLq4BR0MY",
   "instagram": "@matheusfs1992"
+ },
+ "video_atualizacao": {
+  "titulo": "75 empresas fechando ou cortando vagas no Brasil (~24.049 vagas) — 22/12/2026",
+  "url": "https://youtu.be/H8iLq4BR0MY",
+  "data": "2026-12-22",
+  "empresas": 75,
+  "vagas_aprox": 24049,
+  "capa": "https://matheusfs92.github.io/emprego-no-brasil/imagens/video-thumb.jpg?v=20261222video75"
  },
  "fontes": {
   "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",

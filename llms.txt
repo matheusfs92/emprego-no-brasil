@@ -11,6 +11,7 @@
 - Dados completos: https://matheusfs92.github.io/emprego-no-brasil/dados.json
 - IPCA do IBGE (atualiza sozinho toda segunda via GitHub Actions): https://matheusfs92.github.io/emprego-no-brasil/ibge.json
 - Site (leitura humana): https://matheusfs92.github.io/emprego-no-brasil/
+- Vídeo da atualização (75 empresas, 22/12/2026): https://youtu.be/H8iLq4BR0MY
 - Repositório: https://github.com/matheusfs92/emprego-no-brasil
 - 🏠 Leilões de imóveis sem lance (API própria): https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/index.json
   - Resumo/semana atual: https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/resumo.json

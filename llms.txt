@@ -76,9 +76,11 @@ O site foi dividido em página principal + páginas temáticas (15/12/2026). A p
   `custo_empregar_2027.cbs_2027.adiamento_2026_12_21`: Toffoli homologou
   em 21/12/2026 acordo adiando CBS, novas alíquotas do IBS e Imposto
   Seletivo para 01/03/2027, eficácia imediata, janeiro/fevereiro com
-  PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS; referendo do Plenário
-  pendente até 22/12/2026 às 18h, Toffoli e Fux a favor; totais de
-  empresas/vagas inalterados).
+  PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS; referendo interrompido
+  em 21/12/2026 por destaque de Flávio Dino, vai ao plenário presencial
+  sem data, Toffoli/Fux/Mendonça a favor antes da interrupção e decisão de
+  Toffoli continua valendo (adiamento para março mantido, conferido em
+  22/12/2026 no STF); totais de empresas/vagas inalterados).
   Primeiro Emprego em `custo_empregar_2027.primeiro_emprego`: PL 5.228/2019,
   veto derrubado em 17/12/2026, em 20/12/2026 aguardando promulgação/
   publicação e ainda NÃO vigente; 18–29 anos sem vínculo formal anterior,

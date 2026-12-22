@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-20T18:54:10-03:00",
- "total": 162,
+ "atualizado_em": "2026-12-22T11:19:46-03:00",
+ "total": 179,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -428,6 +428,20 @@
    "detalhe": "Site respondeu HTTP 429 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
+   "empresa": "Cia. da Terra",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://panoramapetvet.com.br/encerramento-da-cia-da-terra-expoe-fragilidade-do-varejo-pet-brasileiro/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:27-03:00",
+   "status": "arquivada",
+   "titulo": "Encerramento da Cia da Terra expõe fragilidade do varejo pet brasileiro",
+   "copia": "copias/cia-da-terra-a807d421.md",
+   "http": 200,
+   "detalhe": "3278 caracteres de texto extraídos.",
+   "url_final": "https://panoramapetvet.com.br/encerramento-da-cia-da-terra-expoe-fragilidade-do-varejo-pet-brasileiro/"
+  },
+  {
    "empresa": "CIDE-Digital Lei 15.588/2026",
    "cidade_uf": "Brasil",
    "tipo": "empresa",
@@ -509,6 +523,34 @@
    "http": 200,
    "detalhe": "5691 caracteres de texto extraídos.",
    "url_final": "https://www.parana.pr.gov.br/aen/Noticia/Cooperativa-Agraria-preve-investimento-de-R-17-bilhao-na-producao-de-frango-no-Parana"
+  },
+  {
+   "empresa": "Corazul Cruceros (Buenavista)",
+   "cidade_uf": "Santos/SP",
+   "tipo": "empresa",
+   "url_original": "https://portalworldcruises.com/corazul-rescinde-contratos-tripulacao-buenavista/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T10:51:21-03:00",
+   "status": "arquivada",
+   "titulo": "Corazul prevê desembarque no Buenavista até 23/12 e alega fim de experiência; Justiça rejeita - Portal World Cruises",
+   "copia": "copias/corazul-cruceros-buenavista-6366f05c.md",
+   "http": 200,
+   "detalhe": "7692 caracteres de texto extraídos.",
+   "url_final": "https://portalworldcruises.com/corazul-rescinde-contratos-tripulacao-buenavista/"
+  },
+  {
+   "empresa": "Corazul Cruceros (Buenavista) — arresto/pagamento",
+   "cidade_uf": "Santos/SP",
+   "tipo": "empresa",
+   "url_original": "https://portalworldcruises.com/justica-novo-arresto-buenavista-pagamento-tripulantes/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:30-03:00",
+   "status": "arquivada",
+   "titulo": "Justiça decreta novo arresto de navio da Corazul e manda pagar R$ 5,5 mi a 600 tripulantes - Portal World Cruises",
+   "copia": "copias/corazul-cruceros-buenavista-arresto-pagamento-0838e7d3.md",
+   "http": 200,
+   "detalhe": "8472 caracteres de texto extraídos.",
+   "url_final": "https://portalworldcruises.com/justica-novo-arresto-buenavista-pagamento-tripulantes/"
   },
   {
    "empresa": "Correio Braziliense (Diários Associados)",
@@ -770,6 +812,20 @@
    "url_final": "https://www.suldeminasonline.com.br/noticia/19483//cidades/grupo-boticario-suspende-construcao-de-fabrica-de-r-1-8-bilhao-em-pouso-alegre.html"
   },
   {
+   "empresa": "Grupo Bringel / Gases da Amazônia",
+   "cidade_uf": "Manaus/AM",
+   "tipo": "empresa",
+   "url_original": "https://www.agenciaamazonas.am.gov.br/noticias/vice-governador-serafim-correa-participa-da-inauguracao-de-fabrica-de-oxigenio-medicinal-com-investimento-de-r-150-milhoes-em-manaus/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:39-03:00",
+   "status": "arquivada",
+   "titulo": "Vice-governador Serafim Corrêa participa da inauguração de fábrica de oxigênio medicinal com investimento de R$ 150 milhões em Manaus – Agência Amazonas de Notícias",
+   "copia": "copias/grupo-bringel-gases-da-amazonia-c62fc1c8.md",
+   "http": 200,
+   "detalhe": "3443 caracteres de texto extraídos.",
+   "url_final": "https://www.agenciaamazonas.am.gov.br/noticias/vice-governador-serafim-correa-participa-da-inauguracao-de-fabrica-de-oxigenio-medicinal-com-investimento-de-r-150-milhoes-em-manaus/"
+  },
+  {
    "empresa": "Grupo Cativa Têxtil (unidade Carisma Gestão de Pessoas)",
    "cidade_uf": "Rio dos Cedros/SC",
    "tipo": "empresa",
@@ -849,6 +905,19 @@
    "http": 200,
    "detalhe": "4944 caracteres de texto extraídos.",
    "url_final": "https://timesbrasil.com.br/brasil/piracanjuba-inaugura-fabrica-de-queijos-no-parana-com-capacidade-para-processar-12-milhao-de-litros-de-leite-por-dia/"
+  },
+  {
+   "empresa": "Grupo Piracanjuba (ressalva data)",
+   "cidade_uf": "São Jorge d'Oeste/PR",
+   "tipo": "empresa",
+   "url_original": "https://www.comprerural.com/gigante-do-leite-investe-r-612-milhoes-no-parana-e-preve-produzir-ate-6-mil-toneladas-de-whey-por-ano/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:44-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
    "empresa": "Grupo-Massa",
@@ -934,6 +1003,19 @@
    "url_final": "https://www.gov.br/mme/pt-br/assuntos/noticias/novembro-26/gas-do-povo-completa-um-ano-com-15-milhoes-de-familias-beneficiarias-em-todo-o-brasil"
   },
   {
+   "empresa": "H2X",
+   "cidade_uf": "Bacabeira/MA",
+   "tipo": "empresa",
+   "url_original": "https://www.fiema.org.br/noticia/6428/h2x-apresenta-na-fiema-projeto-de-r-2-bilhoes-para-producao-de-e-metanol",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-21T19:01:16-03:00",
+   "status": "erro",
+   "titulo": null,
+   "copia": null,
+   "http": null,
+   "detalhe": "Falha ao baixar: Remote end closed connection without response"
+  },
+  {
    "empresa": "Haribo",
    "cidade_uf": "Bauru/SP",
    "tipo": "empresa",
@@ -945,6 +1027,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Hospital Regional de Pronto Socorro de Pelotas (HPS)",
+   "cidade_uf": "Pelotas/RS",
+   "tipo": "empresa",
+   "url_original": "https://estado.rs.gov.br/governador-eduardo-leite-entrega-novo-hospital-de-pronto-socorro-de-pelotas",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T07:46:38-03:00",
+   "status": "arquivada",
+   "titulo": "Governador Eduardo Leite entrega novo Hospital de Pronto Socorro de Pelotas - Portal do Estado do Rio Grande do Sul",
+   "copia": "copias/hospital-regional-de-pronto-socorro-de-pelotas-hps-6a7e8a3d.md",
+   "http": 200,
+   "detalhe": "4487 caracteres de texto extraídos.",
+   "url_final": "https://estado.rs.gov.br/governador-eduardo-leite-entrega-novo-hospital-de-pronto-socorro-de-pelotas"
   },
   {
    "empresa": "Häagen-Dazs (General Mills)",
@@ -1326,6 +1422,33 @@
    "url_final": "https://www.instagram.com/reel/Dg_beF9Odl0/"
   },
   {
+   "empresa": "Monaco Atacado",
+   "cidade_uf": "Candelária/RS e Cachoeira do Sul/RS",
+   "tipo": "empresa",
+   "url_original": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQN0dmYjdOa0hsRTlVdFcxTVh0T3FtUjl3MWkzMVRzc1Q3QTNLN2ZrS2JyamxhWm92OUVVRFR1VlNabkJvYWs5UHVTUGRoYWxkeVJ4cXNYOVpSTEFMLWZCY1lmNC03VlNMSjJ5Z1NDMGt5aV9xNXpHLU9DODROM19VQWFwY2lJV3pzdXI3WHUtWUxFUldGTVRueEFFeDVGN0NoYUNsVGF1bzVVZnJwVDJ2N3k2RFByMV9xcUlYbnh6d1dFQ0s4SEU0bUFBVFNkbFA1cHlkbHVWVFdSdXFGTkJYMWNBaERDeEtGUFM3QUZB?oc=5",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-21T11:40:12-03:00",
+   "status": "parcial",
+   "titulo": "Google Notícias",
+   "copia": "copias/monaco-atacado-a8824aab.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQN0dmYjdOa0hsRTlVdFcxTVh0T3FtUjl3MWkzMVRzc1Q3QTNLN2ZrS2JyamxhWm92OUVVRFR1VlNabkJvYWs5UHVTUGRoYWxkeVJ4cXNYOVpSTEFMLWZCY1lmNC03VlNMSjJ5Z1NDMGt5aV9xNXpHLU9DODROM19VQWFwY2lJV3pzdXI3WHUtWUxFUldGTVRueEFFeDVGN0NoYUNsVGF1bzVVZnJwVDJ2N3k2RFByMV9xcUlYbnh6d1dFQ0s4SEU0bUFBVFNkbFA1cHlkbHVWVFdSdXFGTkJYMWNBaERDeEtGUFM3QUZB?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+  },
+  {
+   "empresa": "Monaco Atacado",
+   "cidade_uf": "Candelária/RS",
+   "tipo": "empresa",
+   "url_original": "https://gironews.com/tag/monaco-atacado/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:42-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
    "empresa": "Morita Motors",
    "cidade_uf": "Schroeder/SC",
    "tipo": "empresa",
@@ -1447,6 +1570,20 @@
    "http": 200,
    "detalhe": "7592 caracteres de texto extraídos.",
    "url_final": "https://jornalmetropolitanorio.com.br/obramax-inaugura-setima-loja-no-rio-de-janeiro-e-alcanca-marca-de-20-unidades-no-brasil/"
+  },
+  {
+   "empresa": "Oi",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "empresa",
+   "url_original": "https://teletime.com.br/16/12/2026/justica-acordo-ex-funcionarios-oi/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T10:51:23-03:00",
+   "status": "arquivada",
+   "titulo": "Justiça restabelece acordo para pagamento de ex-funcionários da Oi - TELETIME News",
+   "copia": "copias/oi-310ed75c.md",
+   "http": 200,
+   "detalhe": "3605 caracteres de texto extraídos.",
+   "url_final": "https://teletime.com.br/16/12/2026/justica-acordo-ex-funcionarios-oi/"
   },
   {
    "empresa": "Parker Hannifin",
@@ -1655,6 +1792,34 @@
    "http": 200,
    "detalhe": "3636 caracteres de texto extraídos.",
    "url_final": "https://www.abi.org.br/demissoes-na-tv-podem-atingir-quase-500-profissionais-no-brasil/"
+  },
+  {
+   "empresa": "Reforma tributária CBS março 2027 AGU",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-21T19:03:09-03:00",
+   "status": "arquivada",
+   "titulo": "Ministro Toffoli homologa acordo e adia início da reforma tributária — Advocacia-Geral da União",
+   "copia": "copias/reforma-tributaria-cbs-marco-2027-agu-340687ab.md",
+   "http": 200,
+   "detalhe": "2419 caracteres de texto extraídos.",
+   "url_final": "https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1"
+  },
+  {
+   "empresa": "Reforma tributária CBS março 2027 Conjur",
+   "cidade_uf": "Brasília/DF",
+   "tipo": "empresa",
+   "url_original": "https://conjur.com.br/2026-dez-21/toffoli-homologa-acordo-que-adia-implementacao-da-reforma-tributaria-para-marco/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-21T19:03:13-03:00",
+   "status": "arquivada",
+   "titulo": "Toffoli adia implementação da reforma tributária para março",
+   "copia": "copias/reforma-tributaria-cbs-marco-2027-conjur-a1d5e62f.md",
+   "http": 200,
+   "detalhe": "5206 caracteres de texto extraídos.",
+   "url_final": "https://conjur.com.br/2026-dez-21/toffoli-homologa-acordo-que-adia-implementacao-da-reforma-tributaria-para-marco/"
   },
   {
    "empresa": "Renault Geely do Brasil",
@@ -1889,6 +2054,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "São Jorge Atacado da Construção",
+   "cidade_uf": "Taquara/Novo Hamburgo/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.facebook.com/saojorgeatacadodaconstrucao/posts/pfbid02dodtxrLN1feVKfR2pcNLstykYpXjdnzbHKb8AV9nP2AuJDH6ZHo1QwVNtE2xaovzl",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:24-03:00",
+   "status": "parcial",
+   "titulo": "Comunicado importante... - São Jorge Atacado da Construção",
+   "copia": "copias/sao-jorge-atacado-da-construcao-83b7b8e5.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.facebook.com/saojorgeatacadodaconstrucao/posts/pfbid02dodtxrLN1feVKfR2pcNLstykYpXjdnzbHKb8AV9nP2AuJDH6ZHo1QwVNtE2xaovzl"
+  },
+  {
    "empresa": "Taurus",
    "cidade_uf": "São Leopoldo/RS",
    "tipo": "empresa",
@@ -2024,6 +2203,20 @@
    "url_final": "https://observamais.com.br/weg-da-inicio-a-construcao-do-novo-parque-fabri/"
   },
   {
+   "empresa": "Windey Energy",
+   "cidade_uf": "Camaçari/BA",
+   "tipo": "empresa",
+   "url_original": "https://www.industrianews.com/noticia/chinesa-windey-vende-r-244-milhoes-em-baterias-apos-leilao-e-avanca-com-fabrica-de-r-100-milhoes-na-bahia-mxsqkivv",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-21T19:01:32-03:00",
+   "status": "arquivada",
+   "titulo": "Windey investe R$ 100 milhões em fábrica de baterias na Bahia | Indústria News",
+   "copia": "copias/windey-energy-4cab515d.md",
+   "http": 200,
+   "detalhe": "6545 caracteres de texto extraídos.",
+   "url_final": "https://www.industrianews.com/noticia/chinesa-windey-vende-r-244-milhoes-em-baterias-apos-leilao-e-avanca-com-fabrica-de-r-100-milhoes-na-bahia-mxsqkivv"
+  },
+  {
    "empresa": "Yaskawa",
    "cidade_uf": "Diadema/SP",
    "tipo": "empresa",
@@ -2119,6 +2312,20 @@
    "url_final": "https://radiofmsaojose.com.br/noticia/3062825/restaurante-tematico-faraos-do-vale-anuncia-fechamento-em-sao-jose-dos-campos"
   },
   {
+   "empresa": "Katy Calçados (unidade São Leopoldo)",
+   "cidade_uf": "São Leopoldo/RS",
+   "tipo": "estabelecimento",
+   "url_original": "https://exclusivo.com.br/comercio/apos-mais-de-tres-decadas-tradicional-loja-de-calcados-encerra-atividades-no-rs/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T09:45:59-03:00",
+   "status": "arquivada",
+   "titulo": "Após mais de três décadas, tradicional loja de calçados encerra atividades no RS | Exclusivo",
+   "copia": "copias/katy-calcados-unidade-sao-leopoldo-db9eae7b.md",
+   "http": 200,
+   "detalhe": "1528 caracteres de texto extraídos.",
+   "url_final": "https://exclusivo.com.br/comercio/apos-mais-de-tres-decadas-tradicional-loja-de-calcados-encerra-atividades-no-rs/"
+  },
+  {
    "empresa": "Libanus Águas Claras",
    "cidade_uf": "Brasília/DF",
    "tipo": "estabelecimento",
@@ -2188,6 +2395,20 @@
    "url_final": "https://aloalobahia.com/noticias/2026/12/09/cafeteria-do-rio-vermelho-anuncia-fechamento-apos-quatro-anos-lutamos-ate-onde-foi-possivel/"
   },
   {
+   "empresa": "Rainha das Noivas",
+   "cidade_uf": "Esteio/RS",
+   "tipo": "estabelecimento",
+   "url_original": "https://www.instagram.com/p/DhERA5PIIkZ/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:33-03:00",
+   "status": "parcial",
+   "titulo": "Instagram",
+   "copia": "copias/rainha-das-noivas-7398c145.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.instagram.com/p/DhERA5PIIkZ/"
+  },
+  {
    "empresa": "Seu Miyagi Sushi Lounge",
    "cidade_uf": "Santos/SP (Gonzaga)",
    "tipo": "estabelecimento",
@@ -2200,6 +2421,20 @@
    "http": 200,
    "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
    "url_final": "https://www.instagram.com/p/Dg5r1moinJA/"
+  },
+  {
+   "empresa": "Superbom Supermercados (filial Rodoviária)",
+   "cidade_uf": "Cidreira/RS",
+   "tipo": "estabelecimento",
+   "url_original": "https://facebook.com/100085242271871/posts/pfbid0jZPFifLtNz1iKK5qR3v7NyYSF8gEpEyWiVsBBoStnRmEx39xrjYYuT9zuep5Zdb9l/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:19:36-03:00",
+   "status": "parcial",
+   "titulo": "🚨‼️ - Superbom Supermercados",
+   "copia": "copias/superbom-supermercados-filial-rodoviaria-59df9a11.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://www.facebook.com/100085242271871/posts/pfbid0jZPFifLtNz1iKK5qR3v7NyYSF8gEpEyWiVsBBoStnRmEx39xrjYYuT9zuep5Zdb9l/"
   },
   {
    "empresa": "Turnes Bike Shop (Casa Turnes)",
@@ -2217,10 +2452,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 85,
+  "arquivada": 95,
   "sem_url_registrada": 40,
-  "parcial": 19,
-  "bloqueada": 14,
-  "erro": 4
+  "parcial": 23,
+  "bloqueada": 16,
+  "erro": 5
  }
 }

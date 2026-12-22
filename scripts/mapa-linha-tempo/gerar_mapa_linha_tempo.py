@@ -95,6 +95,10 @@ METADADOS = {
  69:("Cortando vagas / demitindo","2026-12","assembleia em 07/12/2026, estado de greve por verbas rescisórias dos 140 demitidos; data/motivo das demissões não informados"),
  70:("Fechando fábrica / unidade","2026-12","operações fabris encerradas em meados de nov/2026; noticiado em 17/12/2026"),
  71:("Fechando fábrica / unidade","2026-12","encerramento anunciado em 18/12/2026, após quase 30 anos"),
+ 72:("Fechando lojas / varejo","2026-12","fechamento das 2 lojas anunciado pela empresa em 18/12/2026, atribuído ao fim da 6x1/início da 5x2; demais lojas abertas"),
+ 73:("Fechando lojas / varejo","2026-12","encerramento e autofalência pedida em 08/12/2026, ainda sem sentença"),
+ 74:("Cortando vagas / demitindo","2026-08","falência confirmada em 25/08/2026; cerca de 1.000 demitidos entre ago e set/2026; acordo de R$ 72 milhões restabelecido em 15/12/2026, sem data de pagamento"),
+ 75:("Saindo do Brasil / encerrando operação","2026-12","temporada brasileira cancelada em 04/12/2026; contratos dos tripulantes rescindidos em 16/12/2026; cerca de 600 tripulantes no total, brasileiros não informados"),
 }
 
 # cidade_uf (como está no dados.json) -> (lat, lon) aproximados do município
@@ -126,12 +130,13 @@ COORDENADAS = {
  "Monte Belo do Sul/RS":(-29.16,-51.63),
  "Florianópolis/SC":(-27.59,-48.55),"Blumenau/SC":(-26.92,-49.07),
  "Joinville/SC":(-26.30,-48.85),"Braço do Norte/SC":(-28.27,-49.16),
+ "Brasília/DF":(-15.79,-47.88),"Rio de Janeiro/RJ":(-22.91,-43.17),"Santos/SP":(-23.96,-46.33),
 }
 # Cabo Verde Mineração também é "MG" no dados.json; coordenada própria por n:
 COORD_POR_N = {14:(-21.47,-46.35)}  # Cabo Verde/Muzambinho-MG
 # Sem cidade única: nunca inventar coordenada
 SEM_CIDADE_UNICA = {"Brasil","Norte/Nordeste","SP/MG/GO","Belo Horizonte/MG e Brasília/DF",
- "Paraná (várias cidades)","Interior de SP (várias cidades)"}
+ "Paraná (várias cidades)","Interior de SP (várias cidades)","Taquara e Novo Hamburgo/RS"}
 
 # Contorno simplificado do Brasil (lon, lat), só para referência visual
 BRASIL = [(-51.5,4.4),(-50.0,0.5),(-44.0,-2.5),(-41.0,-2.9),(-38.5,-4.6),

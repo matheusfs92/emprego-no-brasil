@@ -4163,5 +4163,33 @@
   ],
   "api": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/index.json",
   "pagina": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-sem-lance.html"
+ },
+ "acompanhando_x": {
+  "descricao": "Posts do X que o Matheus pediu para acompanhar no site. Previsão de terceiro em monitoramento: não é fato confirmado, não é recomendação de investimento e não entra em nenhum total de empresas/vagas.",
+  "casos": [
+   {
+    "tema": "Brasil extremamente barato: corrida a ativos quando juros caírem e dívida estabilizar",
+    "status": "acompanhando, não confirmado",
+    "entrou_em": "2026-12-23",
+    "post_matheus": {
+     "autor": "@matheusfs1992",
+     "data": "2026-12-22",
+     "texto": "Quero ver 🔥",
+     "url": "https://x.com/matheusfs1992/status/2135382357699928296"
+    },
+    "post_original": {
+     "autor": "@investorbrasil",
+     "data": "2026-12-21",
+     "resumo": "Afirma que o Brasil está extremamente barato e que, quando os juros começarem a cair e a dívida der sinais de estabilização, haverá corrida em busca de ativos de risco. O autor avisa que não é recomendação.",
+     "url": "https://x.com/investorbrasil/status/2135016363575873734"
+    },
+    "sinais_para_conferir": [
+     "Selic: 13,75% em dez/2026; Focus de 21/12/2026 projeta 12,75% só no fim de 2027",
+     "Dívida bruta: ~83,7% do PIB em out/2026; estabilizar é parar de subir nesse ritmo",
+     "Emprego: efeito tem que aparecer em vaga de verdade no Novo Caged"
+    ],
+    "pagina": "https://matheusfs92.github.io/emprego-no-brasil/economia.html#acompanhando-x"
+   }
+  ]
  }
 }

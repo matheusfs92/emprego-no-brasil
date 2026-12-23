@@ -1356,7 +1356,7 @@
  },
  "concorrencia_importados": {
   "descricao": "Casos em que a importação/concorrência estrangeira pressiona a indústria brasileira: importação disparando, imposto que favorece o produto importado pronto contra a matéria-prima nacional, fábrica brasileira parando ou cortando vagas. É seção de contexto: as empresas citadas podem já estar na lista principal (total_empresas) — não é contagem nova nem soma vagas.",
-  "total_casos": 2,
+  "total_casos": 3,
   "casos": [
    {
     "empresa": "Mangels",
@@ -1402,6 +1402,26 @@
     "fonte_url": "https://www.agrolink.com.br/noticias/tilapia-do-vietna-aumenta-pressao-sobre-frigorificos_522486.html",
     "fonte_url_2": "https://www.embrapa.br/busca-de-noticias/-/noticia/150766279/embrapa-propoe-estrategias-para-fortalecer-a-competitividade-da-tilapia-brasileira",
     "data": "2026-12-19"
+   },
+   {
+    "empresa": "Trigo brasileiro (pressão das importações)",
+    "setor": "Trigo em grão e farinha",
+    "cidade_uf": "Brasil",
+    "ja_na_lista_principal": false,
+    "o_que_aconteceu": "A safra brasileira de trigo de 2026 foi estimada pelo USDA em 5 milhões de toneladas, queda de 36,5% ante a temporada anterior e menor volume desde 2017/18. As importações foram projetadas em 8 milhões de toneladas, equivalentes a 160% da produção nacional prevista. Segundo o Cepea, o volume importado elevado e a escassez de trigo nacional com qualidade industrial reduziram a demanda pelo cereal brasileiro e pressionaram preços em São Paulo e no Rio Grande do Sul, enquanto a farinha seguiu em alta. É caso de contexto: a causa principal é a quebra de safra, sem empresa fechando nem vagas cortadas confirmadas — não soma empresas nem vagas na lista principal.",
+    "numeros": {
+     "producao_brasileira_2026_milhoes_toneladas": 5,
+     "variacao_producao_pct": -36.5,
+     "importacoes_projetadas_2026_milhoes_toneladas": 8,
+     "importacoes_sobre_producao_nacional_pct": 160,
+     "diferenca_importacoes_menos_producao_milhoes_toneladas": 3
+    },
+    "disputa": "O trigo importado ajuda a suprir a quebra da safra, mas o volume elevado, somado à falta de cereal nacional com qualidade industrial, derrubou a demanda pelo trigo brasileiro e pressionou cotações em SP e no RS, segundo o Cepea.",
+    "outro_lado": "A importação é necessária para abastecer o mercado diante da menor safra desde 2017/18. Nas demais regiões acompanhadas pelo Cepea, os preços ficaram próximos da estabilidade, e a farinha subiu pelo repasse de custos elevados da matéria-prima.",
+    "fonte": "Notícias Agrícolas/Cepea e Agrolink, com projeções do USDA, 15/12/2026",
+    "fonte_url": "https://www.noticiasagricolas.com.br/noticias/trigo/433044-trigo-cepea-reducao-da-safra-brasileira-amplia-necessidade-de-importacoes.amp.html",
+    "fonte_url_2": "https://www.agrolink.com.br/noticias/brasil-deve-ter-a-menor-producao-de-trigo-desde-2017-18_522367.html?ib=y",
+    "data": "2026-12-15"
    }
   ]
  },

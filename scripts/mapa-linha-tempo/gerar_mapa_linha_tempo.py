@@ -99,6 +99,7 @@ METADADOS = {
  73:("Fechando lojas / varejo","2026-12","encerramento e autofalência pedida em 08/12/2026, ainda sem sentença"),
  74:("Cortando vagas / demitindo","2026-08","falência confirmada em 25/08/2026; cerca de 1.000 demitidos entre ago e set/2026; acordo de R$ 72 milhões restabelecido em 15/12/2026, sem data de pagamento"),
  75:("Saindo do Brasil / encerrando operação","2026-12","temporada brasileira cancelada em 04/12/2026; contratos dos tripulantes rescindidos em 16/12/2026; cerca de 600 tripulantes no total, brasileiros não informados"),
+ 76:("Cortando vagas / demitindo","2026-12","cerca de 35 desligamentos efetivados em dezembro/2026; cidade exata não informada (área do sindicato: São Paulo, Osasco e região); reunião em 23/12/2026 e homologações em 28 e 29/12/2026"),
 }
 
 # cidade_uf (como está no dados.json) -> (lat, lon) aproximados do município
@@ -136,7 +137,7 @@ COORDENADAS = {
 COORD_POR_N = {14:(-21.47,-46.35)}  # Cabo Verde/Muzambinho-MG
 # Sem cidade única: nunca inventar coordenada
 SEM_CIDADE_UNICA = {"Brasil","Norte/Nordeste","SP/MG/GO","Belo Horizonte/MG e Brasília/DF",
- "Paraná (várias cidades)","Interior de SP (várias cidades)","Taquara e Novo Hamburgo/RS"}
+ "Paraná (várias cidades)","Interior de SP (várias cidades)","Taquara e Novo Hamburgo/RS","São Paulo/Osasco e região/SP"}
 
 # Contorno simplificado do Brasil (lon, lat), só para referência visual
 BRASIL = [(-51.5,4.4),(-50.0,0.5),(-44.0,-2.5),(-41.0,-2.9),(-38.5,-4.6),

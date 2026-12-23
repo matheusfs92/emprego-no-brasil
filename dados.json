@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-22",
+ "atualizado_em": "2026-12-23",
  "autor": "Matheus Farias (@matheusfs1992)",
  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
  "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
@@ -15,8 +15,8 @@
   "leiloes_sem_lance_pagina": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-sem-lance.html"
  },
  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
- "total_empresas": 75,
- "vagas_afetadas_aprox": 24049,
+ "total_empresas": 76,
+ "vagas_afetadas_aprox": 24084,
  "caged": {
   "mes": "2026-10",
   "saldo": 3271,
@@ -480,7 +480,6 @@
    "empresa": "São Jorge Atacado da Construção",
    "cidade_uf": "Taquara e Novo Hamburgo/RS",
    "vagas": "não informado",
-   "nova": true,
    "ressalva": "fechamento das 2 lojas anunciado em 18/12/2026, atribuído ao fim da 6x1/início da 5x2; demais lojas seguem abertas"
   },
   {
@@ -488,7 +487,6 @@
    "empresa": "Cia. da Terra",
    "cidade_uf": "Brasília/DF",
    "vagas": "~40",
-   "nova": true,
    "ressalva": "encerramento e autofalência pedida em 08/12/2026, ainda sem sentença; ~40 afetados (Diário do Eixo)"
   },
   {
@@ -496,7 +494,6 @@
    "empresa": "Oi",
    "cidade_uf": "Rio de Janeiro/RJ",
    "vagas": "~1.000",
-   "nova": true,
    "ressalva": "falência confirmada em 25/08/2026; ~1.000 demitidos entre ago e set/2026; acordo de R$ 72 mi restabelecido em 15/12, sem data de pagamento"
   },
   {
@@ -504,8 +501,15 @@
    "empresa": "Corazul Cruceros (Buenavista)",
    "cidade_uf": "Santos/SP",
    "vagas": "não informado (600 tripulantes no total)",
-   "nova": true,
    "ressalva": "temporada cancelada em 04/12 e contratos rescindidos em 16/12/2026; nº de brasileiros não informado — 600 não somados"
+  },
+  {
+   "n": 76,
+   "empresa": "Stone",
+   "cidade_uf": "São Paulo/Osasco e região/SP",
+   "vagas": "~35",
+   "nova": true,
+   "ressalva": "cerca de 35 desligamentos efetivados em dezembro/2026; cidade exata dos postos não informada na fonte (área do Sindicato dos Bancários e Financiários de São Paulo, Osasco e Região); reunião com demitidos em 23/12/2026 e homologações em 28 e 29/12/2026"
   }
  ],
  "redes": {
@@ -523,7 +527,7 @@
  },
  "fontes": {
   "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",
-  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 22/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
+  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 23/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
   "rotatividade": "Método DIEESE a partir do Novo CAGED (movimentação total, incluindo pedidos de demissão)",
   "moradores_de_rua": "OBPopRua/UFMG a partir do CadÚnico (cadastro, não censo; parte da alta é melhor registro)",
   "volume_servicos": "PMS/IBGE, variação anual; outubro/2026 -1,3% ano contra ano",
@@ -612,7 +616,7 @@
   }
  ],
  "empresas_por_estado": {
-  "SP": 18,
+  "SP": 19,
   "MG": 12,
   "Casos nacionais": 13,
   "SC": 10,
@@ -627,6 +631,11 @@
   "RJ": 1
  },
  "noticias_relevantes": [
+  {
+   "data": "2026-12-23",
+   "titulo": "76 empresas fechando ou cortando no Brasil",
+   "detalhe": "Notícia ruim: entrou a Stone (São Paulo/Osasco e região/SP), com cerca de 35 desligamentos efetivados em dezembro/2026, segundo o Sindicato dos Bancários e Financiários de São Paulo, Osasco e Região, que se reuniu com os demitidos em 23/12/2026. A cidade exata dos postos não foi informada; homologações estão marcadas para 28 e 29/12/2026. Total: 76 empresas e ~24.084 vagas afetadas. Novembro e dezembro somam 58 dos 76 casos. Estabelecimentos separados seguem 18, quem investiu 29, promessas 24 e concorrência importada 3."
+  },
   {
    "data": "2026-12-22",
    "titulo": "75 empresas fechando ou cortando no Brasil",
@@ -1086,7 +1095,7 @@
   }
  },
  "estabelecimentos_fechados": {
-  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 75 empresas principais nem nas vagas afetadas.",
+  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 76 empresas principais nem nas vagas afetadas.",
   "total": 18,
   "casos": [
    {
@@ -1427,9 +1436,9 @@
  },
  "mapa_empresas": {
   "descricao": "Pontos do mapa das empresas da lista: coordenadas aproximadas do município (tabela própria do script, sem API externa). Casos nacionais/sem cidade única ficam em sem_ponto, sem coordenada inventada.",
-  "total_empresas": 75,
+  "total_empresas": 76,
   "com_ponto": 58,
-  "sem_ponto_total": 17,
+  "sem_ponto_total": 18,
   "pontos": [
    {
     "n": 1,
@@ -2240,6 +2249,16 @@
     "mes_anuncio": "2026-12",
     "data_nota": "fechamento das 2 lojas anunciado pela empresa em 18/12/2026, atribuído ao fim da 6x1/início da 5x2; demais lojas abertas",
     "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 76,
+    "empresa": "Stone",
+    "cidade_uf": "São Paulo/Osasco e região/SP",
+    "categoria": "Cortando vagas / demitindo",
+    "vagas": "~35",
+    "mes_anuncio": "2026-12",
+    "data_nota": "cerca de 35 desligamentos efetivados em dezembro/2026; cidade exata não informada (área do sindicato: São Paulo, Osasco e região); reunião em 23/12/2026 e homologações em 28 e 29/12/2026",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
    }
   ]
  },
@@ -2370,8 +2389,8 @@
    },
    {
     "mes": "2026-12",
-    "empresas": 33,
-    "vagas_aprox": 6947,
+    "empresas": 34,
+    "vagas_aprox": 6982,
     "sem_numero": 10,
     "nomes": [
      "Grupo Bimbo",
@@ -2406,19 +2425,20 @@
      "Frigorífico 3 Irmãos",
      "São Jorge Atacado da Construção",
      "Cia. da Terra",
-     "Corazul Cruceros (Buenavista)"
+     "Corazul Cruceros (Buenavista)",
+     "Stone"
     ],
-    "acumulado_empresas": 75,
-    "acumulado_vagas_aprox": 24049
+    "acumulado_empresas": 76,
+    "acumulado_vagas_aprox": 24084
    }
   ],
-  "total_empresas": 75,
-  "total_vagas_aprox": 24049
+  "total_empresas": 76,
+  "total_vagas_aprox": 24084
  },
  "termometro_emprego": {
   "nota_0_100": 27,
   "rotulo": "frio",
-  "atualizado_em": "2026-12-22",
+  "atualizado_em": "2026-12-23",
   "componentes": [
    {
     "nome": "CAGED do mês",
@@ -2428,7 +2448,7 @@
    },
    {
     "nome": "Empresas fechando/cortando",
-    "valor": "média de 28.5 casos/mês nos 2 meses mais recentes da lista",
+    "valor": "média de 29.0 casos/mês nos 2 meses mais recentes da lista",
     "nota": 15,
     "fonte": "Varredura do projeto (linha do tempo)"
    },
@@ -2449,7 +2469,7 @@
   "leitura": "Perto de 0 = emprego fraco (pouca vaga nova, muito fechamento, troca-troca alto, serviços caindo). Perto de 100 = emprego forte."
  },
  "quem_investiu": {
-  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 75 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
+  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 76 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
   "casos": [
    {
     "data": "2026-12-10",
@@ -3635,6 +3655,12 @@
    "nota_0_100": 27,
    "rotulo": "frio",
    "origem": "recálculo com 75 empresas"
+  },
+  {
+   "data": "2026-12-23",
+   "nota_0_100": 27,
+   "rotulo": "frio",
+   "origem": "recálculo com 76 empresas"
   }
  ],
  "salario_minimo_real": {
@@ -3791,10 +3817,7 @@
   ]
  },
  "novas_empresas": [
-  "São Jorge Atacado da Construção (Taquara e Novo Hamburgo/RS)",
-  "Cia. da Terra (Brasília/DF)",
-  "Oi (Rio de Janeiro/RJ)",
-  "Corazul Cruceros (Buenavista) (Santos/SP)"
+  "Stone (São Paulo/Osasco e região/SP)"
  ],
  "leiloes_sem_lance": {
   "descricao": "Imóveis de bancos levados a leilão sem nenhum lance, acompanhamento semanal junto do emprego/desemprego. Contagem separada: NÃO entra em total_empresas nem vagas_afetadas_aprox.",

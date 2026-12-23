@@ -51,7 +51,7 @@ O site foi dividido em página principal + páginas temáticas (15/12/2026). A p
 
 - `atualizado_em`, `autor`, `descricao`, `como_usar`, `endpoints`: metadados
 - `total_empresas`, `vagas_afetadas_aprox`: totais da lista de empresas
-  (em 2026-12-22: 75 empresas, ~24.049 vagas; contagens separadas:
+  (em 2026-12-23: 76 empresas, ~24.084 vagas; contagens separadas:
   18 estabelecimentos fechados, 29 quem investiu, 24 promessas, 3 casos de concorrência dos importados)
 - `empresas`: lista completa, numerada, de empresas fechando/cortando vagas
   no Brasil (empresa, cidade_uf, vagas) — nenhuma de fora
@@ -127,7 +127,7 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
   https://github.com/matheusfs92/emprego-no-brasil/tree/main/fontes
   Cite sempre a fonte original (`url_original`); a cópia é só para verificação.
 - `termometro_emprego`: índice didático 0-100 do projeto (CAGED, ritmo de fechamentos, rotatividade, serviços), com componentes e fórmula
-- `quem_investiu`: empresas que abriram/contrataram/investiram (contagem separada, não entra nas 75)
+- `quem_investiu`: empresas que abriram/contrataram/investiram (contagem separada, não entra nas 76)
 - `arquivo_promessas`: promessas de investimento/emprego x o que aconteceu, com status e fonte
 - `comparador_br_ar_mx`: Brasil x Argentina x México (inflação, desemprego, indústria, salário mínimo) com fonte oficial e período
 - `custo_vida_sao_leopoldo`: cesta básica DIEESE Porto Alegre e aluguel (São Leopoldo sem dado confiável ainda, referências rotuladas)
@@ -146,7 +146,7 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 - Conferência 21/12/2026: semana 14–20/12 sem resultado agregado novo confirmado; 426/317/109 segue alegação em verificação; parcial Biasi/Itaú 37/48 inalterado.
 
 - Campo `leiloes_sem_lance` no dados.json + API dedicada acima. Acompanhamento
-  semanal junto do CAGED/empresas; contagem separada, não soma nas 75 empresas.
+  semanal junto do CAGED/empresas; contagem separada, não soma nas 76 empresas.
 - ⚠️ A alegação de 426 imóveis sem lance (317 Santander + 109 Itaú, post de
   Rafael Zattar em 20/12/2026) está `nao_confirmada`: não foi reproduzida em
   resultado agregado oficial. Nunca cite como fato; cite como alegação em

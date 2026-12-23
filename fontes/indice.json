@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-22T23:15:31-03:00",
- "total": 182,
+ "atualizado_em": "2026-12-23T17:44:43-03:00",
+ "total": 185,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -1985,6 +1985,20 @@
    "url_final": "https://sindpd.org.br/2026/12/11/sindpd-justica-demissoes-coletivas-na-senior-sistemas/"
   },
   {
+   "empresa": "Sesc/RS e Senac/RS (projecao Lei 15.588/2026)",
+   "cidade_uf": "Rio Grande do Sul/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.fecomercio-rs.org.br/noticiadetalhe/2026/12/16/Nova-lei-ameaca-servicos-do-Sesc-e-do-Senac-no-Rio-Grande-do-Sul-e-inviabiliza-parceria-para-recuperacao-do-Teatro-do-IPE/47385e01-e963-44b8-b090-45361e7f293f",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-23T15:42:17-03:00",
+   "status": "arquivada",
+   "titulo": "Fecomércio RS - Nova lei ameaça serviços do Sesc e do Senac no Rio Grande do Sul e inviabiliza parceria para recuperação do Teatro do IPE",
+   "copia": "copias/sesc-rs-e-senac-rs-projecao-lei-15-588-2026-56ce9174.md",
+   "http": 200,
+   "detalhe": "6023 caracteres de texto extraídos.",
+   "url_final": "https://www.fecomercio-rs.org.br/noticiadetalhe/2026/12/16/Nova-lei-ameaca-servicos-do-Sesc-e-do-Senac-no-Rio-Grande-do-Sul-e-inviabiliza-parceria-para-recuperacao-do-Teatro-do-IPE/47385e01-e963-44b8-b090-45361e7f293f"
+  },
+  {
    "empresa": "Skala Cosméticos (nova fábrica)",
    "cidade_uf": "Uberaba/MG",
    "tipo": "empresa",
@@ -2053,6 +2067,20 @@
    "http": 200,
    "detalhe": "7380 caracteres de texto extraídos.",
    "url_final": "https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/stihl-registra-recorde-de-faturamento"
+  },
+  {
+   "empresa": "Stone",
+   "cidade_uf": "São Paulo/SP",
+   "tipo": "empresa",
+   "url_original": "https://spbancarios.com.br/12/2026/demissoes-stone-sindicato-reivindica-melhorias",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-23T17:44:41-03:00",
+   "status": "arquivada",
+   "titulo": "Sindicato cobra fim das demissões na Stone e reivindica melhorias para desligados | Sindicato dos Bancários",
+   "copia": "copias/stone-031d3a1a.md",
+   "http": 200,
+   "detalhe": "4669 caracteres de texto extraídos.",
+   "url_final": "https://spbancarios.com.br/12/2026/demissoes-stone-sindicato-reivindica-melhorias"
   },
   {
    "empresa": "Super Barão (Grupo Barão, supermercados)",
@@ -2423,6 +2451,20 @@
    "url_final": "https://informa-rio.com/2026/12/16/pedro-attayde-encerramento-ophelia/"
   },
   {
+   "empresa": "Portal Moda Shopping (Portal Moda Maracajá)",
+   "cidade_uf": "Maracajá/SC",
+   "tipo": "estabelecimento",
+   "url_original": "https://exclusivo.com.br/comercio/apos-mais-de-15-anos-centro-comercial-com-24-lojas-fecha-as-portas/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-23T15:41:51-03:00",
+   "status": "arquivada",
+   "titulo": "Após mais de 15 anos, centro comercial com 24 lojas fecha as portas | Exclusivo",
+   "copia": "copias/portal-moda-shopping-portal-moda-maracaja-97e81976.md",
+   "http": 200,
+   "detalhe": "1738 caracteres de texto extraídos.",
+   "url_final": "https://exclusivo.com.br/comercio/apos-mais-de-15-anos-centro-comercial-com-24-lojas-fecha-as-portas/"
+  },
+  {
    "empresa": "Preta Cat Café",
    "cidade_uf": "Salvador/BA (Rio Vermelho)",
    "tipo": "estabelecimento",
@@ -2494,7 +2536,7 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 98,
+  "arquivada": 101,
   "sem_url_registrada": 40,
   "parcial": 23,
   "bloqueada": 16,

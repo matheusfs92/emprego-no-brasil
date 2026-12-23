@@ -36,7 +36,7 @@ O site foi dividido em página principal + páginas temáticas (15/12/2026). A p
 - 🛒 Custo de vida e vagas na região: https://matheusfs92.github.io/emprego-no-brasil/custo-de-vida-e-vagas.html — Cesta básica, custo de vida em São Leopoldo e vagas abertas de verdade no Vale do Sinos.
 - 💼 Quanto custará empregar em 2027: https://matheusfs92.github.io/emprego-no-brasil/custo-empregar-2027.html — Fim da 6x1, reoneração da folha, reforma tributária e juros: a conta de quem emprega.
 - ✈️ Saídas fiscais, nascimentos e óbitos: https://matheusfs92.github.io/emprego-no-brasil/saidas-fiscais.html — Brasileiros declarando saída definitiva, nascimentos e óbitos ano a ano.
-- 📊 Economia em números: https://matheusfs92.github.io/emprego-no-brasil/economia.html — IPCA ano a ano, salário mínimo, impostos e dívida, reduflação e PNAD.
+- 📊 Economia em números: https://matheusfs92.github.io/emprego-no-brasil/economia.html — IPCA ano a ano, salário mínimo, impostos e dívida, reduflação, PNAD e a seção 👀 Acompanhando no X (previsões de terceiros em monitoramento, campo `acompanhando_x` do dados.json; não confirmado, não entra nos totais).
 
 ## Como usar
 

@@ -52,7 +52,7 @@ O site foi dividido em página principal + páginas temáticas (15/12/2026). A p
 - `atualizado_em`, `autor`, `descricao`, `como_usar`, `endpoints`: metadados
 - `total_empresas`, `vagas_afetadas_aprox`: totais da lista de empresas
   (em 2026-12-22: 75 empresas, ~24.049 vagas; contagens separadas:
-  18 estabelecimentos fechados, 29 quem investiu, 24 promessas, 2 casos de concorrência dos importados)
+  18 estabelecimentos fechados, 29 quem investiu, 24 promessas, 3 casos de concorrência dos importados)
 - `empresas`: lista completa, numerada, de empresas fechando/cortando vagas
   no Brasil (empresa, cidade_uf, vagas) — nenhuma de fora
 - `empresas_por_estado`: contagem por UF ("Casos nacionais" = sem UF única)

@@ -3311,7 +3311,19 @@
    },
    "ressalva": "Valores na moeda local e na base legal de cada país, SEM conversão cambial. Não ranquear 'quem paga mais' a partir daqui: câmbio, jornada, descontos, informalidade e custo de vida mudam a leitura."
   },
-  "titulo_sugerido": "Comparador Brasil x Argentina x México"
+  "titulo_sugerido": "Comparador Brasil x Argentina x México",
+  "brasil_ipca15_previa_dez2026": {
+   "indicador": "IPCA-15 (prévia da inflação), variação mensal e acumulada no ano/12 meses",
+   "periodo": "dezembro/2026 (coleta de 17/11 a 15/12/2026, comparada a 15/10 a 16/11/2026)",
+   "variacao_mes_percentual": 0.67,
+   "variacao_mes_anterior_percentual": 0.22,
+   "acumulado_ano_percentual": 5.08,
+   "acumulado_12_meses_percentual": 5.08,
+   "cobertura": "Famílias com rendimento de 1 a 40 salários mínimos; regiões metropolitanas de Rio de Janeiro, Porto Alegre, Belo Horizonte, Recife, São Paulo, Belém, Fortaleza, Salvador e Curitiba, além de Brasília e do município de Goiânia",
+   "ressalva": "Prévia: não substitui o IPCA cheio (novembro/2026: 4,82% em 12 meses). O IPCA de dezembro/2026 ainda será divulgado em janeiro/2027. Não é medida de São Leopoldo.",
+   "fonte_oficial": "IBGE, Agência de Notícias (IPCA-15 de dezembro/2026, divulgado em 23/12/2026)",
+   "url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro"
+  }
  },
  "custo_vida_sao_leopoldo": {
   "aluguel": {
@@ -3391,7 +3403,19 @@
    "Aluguel FipeZAP é preço anunciado de apartamento para novo contrato, não o aluguel médio pago nem casas; Porto Alegre e nacional são de novembro/2026.",
    "Para São Leopoldo, o caminho honesto é: publicar 'sem dado confiável ainda' e, se quiser número local, coletar amostra própria de anúncios com metodologia declarada (bairro, m², data) — fora do escopo desta frente."
   ],
-  "titulo_sugerido": "Custo de vida em São Leopoldo/RS"
+  "titulo_sugerido": "Custo de vida em São Leopoldo/RS",
+  "inflacao_nacional_previa_rotulada": {
+   "indicador": "IPCA-15 (prévia da inflação), variação mensal e acumulada no ano/12 meses",
+   "periodo": "dezembro/2026 (coleta de 17/11 a 15/12/2026, comparada a 15/10 a 16/11/2026)",
+   "variacao_mes_percentual": 0.67,
+   "variacao_mes_anterior_percentual": 0.22,
+   "acumulado_ano_percentual": 5.08,
+   "acumulado_12_meses_percentual": 5.08,
+   "cobertura": "Famílias com rendimento de 1 a 40 salários mínimos; regiões metropolitanas de Rio de Janeiro, Porto Alegre, Belo Horizonte, Recife, São Paulo, Belém, Fortaleza, Salvador e Curitiba, além de Brasília e do município de Goiânia",
+   "ressalva": "Prévia: não substitui o IPCA cheio (novembro/2026: 4,82% em 12 meses). O IPCA de dezembro/2026 ainda será divulgado em janeiro/2027. Não é medida de São Leopoldo.",
+   "fonte_oficial": "IBGE, Agência de Notícias (IPCA-15 de dezembro/2026, divulgado em 23/12/2026)",
+   "url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/49166-o-ipca-15-e-de-0-67-em-dezembro"
+  }
  },
  "vagas_regiao": {
   "descricao": "Vagas de indústria/ofício em São Leopoldo e Vale do Sinos coletadas em 15/12/2026. Vaga pode fechar a qualquer momento: confira o link. Nunca pague por seleção.",

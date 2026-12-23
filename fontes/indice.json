@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-22T11:19:46-03:00",
- "total": 179,
+ "atualizado_em": "2026-12-22T23:15:31-03:00",
+ "total": 182,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -1178,6 +1178,20 @@
    "url_final": "https://ncnews.com.br/2026/12/16/fabrica-jacauna-amapa-130-empregos-macapa/"
   },
   {
+   "empresa": "JBS Couros",
+   "cidade_uf": "Montenegro/RS",
+   "tipo": "empresa",
+   "url_original": "https://exclusivo.com.br/negocios/jbs-couros-pode-fechar-unidade-no-rio-grande-do-sul/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T11:45:51-03:00",
+   "status": "arquivada",
+   "titulo": "JBS Couros pode fechar unidade no Rio Grande do Sul | Exclusivo",
+   "copia": "copias/jbs-couros-60f0ed24.md",
+   "http": 200,
+   "detalhe": "2088 caracteres de texto extraídos.",
+   "url_final": "https://exclusivo.com.br/negocios/jbs-couros-pode-fechar-unidade-no-rio-grande-do-sul/"
+  },
+  {
    "empresa": "JMN Mineração",
    "cidade_uf": "MG",
    "tipo": "empresa",
@@ -2150,6 +2164,34 @@
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
+   "empresa": "Trigo importado (concorrência/contexto)",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.noticiasagricolas.com.br/noticias/trigo/433044-trigo-cepea-reducao-da-safra-brasileira-amplia-necessidade-de-importacoes.amp.html",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T23:15:28-03:00",
+   "status": "arquivada",
+   "titulo": "Trigo/Cepea: Redução da safra brasileira amplia necessidade de importações - Notícias Agrícolas",
+   "copia": "copias/trigo-importado-concorrencia-contexto-2f6d9e10.md",
+   "http": 200,
+   "detalhe": "805 caracteres de texto extraídos.",
+   "url_final": "https://www.noticiasagricolas.com.br/noticias/trigo/433044-trigo-cepea-reducao-da-safra-brasileira-amplia-necessidade-de-importacoes.amp.html"
+  },
+  {
+   "empresa": "Trigo importado (concorrência/contexto)",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://www.agrolink.com.br/noticias/brasil-deve-ter-a-menor-producao-de-trigo-desde-2017-18_522367.html?ib=y",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-22T23:15:29-03:00",
+   "status": "arquivada",
+   "titulo": "Brasil deve ter a menor produção de trigo desde 2017/18",
+   "copia": "copias/trigo-importado-concorrencia-contexto-bc08dede.md",
+   "http": 200,
+   "detalhe": "2424 caracteres de texto extraídos.",
+   "url_final": "https://www.agrolink.com.br/noticias/brasil-deve-ter-a-menor-producao-de-trigo-desde-2017-18_522367.html?ib=y"
+  },
+  {
    "empresa": "Turnes Bike Shop (Casa Turnes)",
    "cidade_uf": "Joinville/SC",
    "tipo": "empresa",
@@ -2452,7 +2494,7 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 95,
+  "arquivada": 98,
   "sem_url_registrada": 40,
   "parcial": 23,
   "bloqueada": 16,

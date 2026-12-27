@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🤖 Painel dos scripts — Emprego no Brasil</title>
+<meta name="description" content="Os scripts estão funcionando? Última rodada de cada vigia, contador de acertos e estimativa de tokens evitados — direto dos logs reais.">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;line-height:1.5}
+main{max-width:960px;margin:auto;padding:20px 16px 48px} h1{font-size:2rem;margin:.2em 0} h2{margin-top:1.6em;color:#facc15}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px} .big{font-size:1.8rem;font-weight:800;color:#facc15}
+table{border-collapse:collapse;width:100%;background:#1e293b;border-radius:12px;overflow:hidden} td,th{border-bottom:1px solid #334155;padding:8px;text-align:left;vertical-align:top} th{background:#334155}
+a{color:#38bdf8} .scroll{overflow-x:auto} .voltar{display:inline-block;margin:6px 0 4px;font-weight:700}
+.nav-temas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nav-temas a{background:#1e293b;border:1px solid #334155;border-radius:999px;padding:6px 14px;text-decoration:none;font-size:.92rem}
+.nav-temas a.atual{border-color:#facc15;color:#facc15;font-weight:700}
+.alerta30{background:#7f1d1d;color:#fecaca;font-weight:700;border-radius:8px;padding:2px 8px}
+.alerta60{background:#713f12;color:#fde68a;font-weight:700;border-radius:8px;padding:2px 8px}
+.alerta90{background:#365314;color:#d9f99d;font-weight:700;border-radius:8px;padding:2px 8px}
+.vencido{background:#334155;color:#cbd5e1;border-radius:8px;padding:2px 8px}
+button.acordar{background:#facc15;color:#111827;border:0;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+@media(max-width:640px){body{font-size:15px}main{padding:14px 12px 40px}h1{font-size:1.5rem}td,th{padding:6px;font-size:14px}}</style></head><body><main>
+<a class="voltar" href="index.html">← Emprego no Brasil (página principal)</a>
+<h1>🤖 Painel dos scripts</h1>
+<p>Os scripts estão funcionando? Última rodada de cada vigia, contador de acertos e estimativa de tokens evitados — direto dos logs reais.</p>
+<p><small>Atualizado em 2026-12-26 por Matheus Farias (@matheusfs1992), gerado por script a partir dos logs e dados reais. Dados completos e fontes: <a href="dados.json">dados.json</a> · <a href="llms.txt">llms.txt</a></small></p>
+<nav class="nav-temas"><a href="index.html">🏠 Principal</a><a href="painel-scripts.html" class="atual">🤖 Painel dos scripts</a><a href="correcoes.html">🧯 Correções dos scripts</a><a href="promessas.html">📜 Arquivo de promessas</a><a href="quem-investiu.html">🏭 Quem investiu</a><a href="fontes-busca.html">🔎 Fontes pesquisável</a></nav>
+<!-- CONTEUDO:INICIO -->
+
+<div class="cards">
+<div class="card"><div class="big">59/95</div>casos pegos pelos scripts<br><small>IA 31 · Matheus 5 — contador honesto, caso a caso</small></div>
+<div class="card"><div class="big">≈1.062.270</div>tokens de leitura evitados hoje<br><small><b>Estimativa</b>: 35.409 itens varridos × ~30 tokens/item. Não é medidor exato e não desconta o custo de construir/testar os scripts.</small></div>
+</div>
+<h2>🤖 Última rodada de cada vigia</h2>
+<p>Script vigia e avisa; quem confirma a fonte é gente; quem autoriza postar é o Matheus. Log ausente aparece como "sem registro" — nada aqui é inventado.</p>
+<div class="scroll"><table><tr><th>Vigia</th><th>Última rodada registrada</th><th>Rodadas hoje</th><th>Itens varridos hoje</th></tr>
+<tr><td><b>Vigia empresas</b><br><small>de hora em hora</small></td><td>2026-12-26 18:40 (UTC)</td><td>10</td><td>19.715</td></tr><tr><td><b>Vigia regionais</b><br><small>de hora em hora</small></td><td>2026-12-26 20:40 (UTC)</td><td>13</td><td>11.029</td></tr><tr><td><b>Radar trabalhista</b><br><small>a cada 6h</small></td><td>2026-12-26 17:38 (UTC)</td><td>3</td><td>1.779</td></tr><tr><td><b>Vigia leis (CBS/tributário)</b><br><small>a cada 12h</small></td><td>2026-12-26 11:39 (UTC)</td><td>1</td><td>942</td></tr><tr><td><b>Vigia ações</b><br><small>1x/dia</small></td><td>2026-12-26 13:11 (UTC)</td><td>1</td><td>0</td></tr><tr><td><b>Vigia indicadores</b><br><small>a cada 6h</small></td><td>2026-12-26 17:37 (UTC)</td><td>3</td><td>0</td></tr><tr><td><b>Vigia importados</b><br><small>2x/dia</small></td><td>2026-12-26 11:38 (UTC)</td><td>1</td><td>341</td></tr><tr><td><b>Vigia recontratação</b><br><small>a cada 12h</small></td><td>2026-12-26 11:38 (UTC)</td><td>1</td><td>652</td></tr><tr><td><b>Conferidor de links</b><br><small>1x/dia</small></td><td>2026-12-26 09:30 (UTC)</td><td>1</td><td>951</td></tr><tr><td><b>Espelho X→Facebook</b><br><small>de hora em hora + leitura logada 2x/dia</small></td><td>2026-12-26 17:38</td><td>15</td><td>0</td></tr></table></div>
+<h2>🔔 Sinais registrados hoje nos logs</h2><p>Alguns já foram confirmados e tratados no mesmo dia (o painel mostra o registro do log, não uma fila). O botão copia o texto pronto; cole na conversa com a Muse. Não existe link direto garantido do site para a conversa — por isso é copiar e colar, um toque e cola.</p><div class='card'><p><b>Vigia regionais</b></p><p>SINAL [investimento] (Coluna do Meio via Google News Ivoti/Dois Irmãos/Montenegro/Portão/Sapiranga) Empresário investe R$ 60 milhões em bolões para vencer o prêmio bilionário da Mega da Virada - Coluna do Meio https://news.google.com/rss/articles/CBMiywFBVV95cUxPMWV3aVNJM2RDekJjaWFqVDBhZlpwVU03X3BMb</p><button class='acordar' onclick="navigator.clipboard.writeText("Muse, confere este sinal do Vigia regionais: SINAL [investimento] (Coluna do Meio via Google News Ivoti/Dois Irm\u00e3os/Montenegro/Port\u00e3o/Sapiranga) Empres\u00e1rio investe R$ 60 milh\u00f5es em bol\u00f5es para vencer o pr\u00eamio bilion\u00e1rio da Mega da Virada - Coluna do Meio https://news.google.com/rss/articles/CBMiywFBVV95cUxPMWV3aVNJM2RDekJjaWFqVDBhZlpwVU03X3BMb \u2014 confirma a fonte e me apresenta antes de qualquer publica\u00e7\u00e3o.").then(()=>this.textContent='Copiado! Cola na conversa com a Muse')">🔔 Acordar a Muse (copiar texto)</button></div><div class='card'><p><b>Vigia regionais</b></p><p>SINAL [novo] (Agência GBC via Google News NH/SL/Canoas fechamento) Natal sem dinheiro: empresa de Canoas demite funcionários e não paga salários - Agência GBC https://news.google.com/rss/articles/CBMisAFBVV95cUxNTUJJbldSLTI1WUI5T29PdmxOdTZWRGlUMkhJc0N4STN3SXdrRlhXZ1BPRnhPT3ZMYTdOMlg1TW1ReWhmckdqN0FP</p><button class='acordar' onclick="navigator.clipboard.writeText("Muse, confere este sinal do Vigia regionais: SINAL [novo] (Ag\u00eancia GBC via Google News NH/SL/Canoas fechamento) Natal sem dinheiro: empresa de Canoas demite funcion\u00e1rios e n\u00e3o paga sal\u00e1rios - Ag\u00eancia GBC https://news.google.com/rss/articles/CBMisAFBVV95cUxNTUJJbldSLTI1WUI5T29PdmxOdTZWRGlUMkhJc0N4STN3SXdrRlhXZ1BPRnhPT3ZMYTdOMlg1TW1ReWhmckdqN0FP \u2014 confirma a fonte e me apresenta antes de qualquer publica\u00e7\u00e3o.").then(()=>this.textContent='Copiado! Cola na conversa com a Muse')">🔔 Acordar a Muse (copiar texto)</button></div>
+<h2>📥 Baixar os dados (planilha CSV)</h2>
+<p>Gerados por script a partir do <a href="dados.json">dados.json</a>:</p>
+<ul>
+<li><a href="dados-csv/empresas.csv">empresas.csv</a> — as empresas da lista</li>
+<li><a href="dados-csv/quem-investiu.csv">quem-investiu.csv</a> — quem investiu/contratou</li>
+<li><a href="dados-csv/promessas.csv">promessas.csv</a> — arquivo de promessas com prazos</li>
+<li><a href="dados-csv/estabelecimentos.csv">estabelecimentos.csv</a> — estabelecimentos que fecharam (contagem separada)</li>
+</ul>
+
+<!-- CONTEUDO:FIM -->
+<nav class="nav-temas"><a href="index.html">🏠 Principal</a><a href="painel-scripts.html" class="atual">🤖 Painel dos scripts</a><a href="correcoes.html">🧯 Correções dos scripts</a><a href="promessas.html">📜 Arquivo de promessas</a><a href="quem-investiu.html">🏭 Quem investiu</a><a href="fontes-busca.html">🔎 Fontes pesquisável</a></nav>
+<p><a class="voltar" href="index.html">← Voltar para a página principal</a></p>
+</main></body></html>

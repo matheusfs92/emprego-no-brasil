@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memorial — Neiva Farias da Silva</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #1a1626 0%, #241d38 55%, #17131f 100%);
+    color: #f3ead8; min-height: 100vh; padding: 48px 20px 64px; text-align: center;
+  }
+  .vela { font-size: 44px; margin-bottom: 10px; }
+  .retrato {
+    width: min(280px, 72vw); aspect-ratio: 4/5; object-fit: cover; object-position: top;
+    border-radius: 18px; border: 3px solid rgba(203,185,138,.7);
+    box-shadow: 0 12px 40px rgba(0,0,0,.5); margin-bottom: 22px;
+  }
+  h1 { font-size: clamp(30px, 6vw, 52px); font-weight: normal; letter-spacing: 1px; }
+  .datas { color: #cbb98a; margin-top: 10px; font-size: 18px; font-style: italic; }
+  .linha { width: 120px; height: 1px; background: #cbb98a; margin: 28px auto 0; opacity: .6; }
+  .frase { max-width: 640px; margin: 34px auto 0; font-size: clamp(17px, 3.4vw, 21px); line-height: 1.7; font-style: italic; color: #e8dcc0; }
+  .escolhas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 760px; margin: 44px auto 0; }
+  .cartao {
+    display: block; text-decoration: none; color: #f3ead8;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(203,185,138,.45);
+    border-radius: 16px; padding: 12px; transition: transform .15s ease, border-color .15s ease;
+  }
+  .cartao:hover { transform: translateY(-3px); border-color: #cbb98a; }
+  .cartao img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: top; border-radius: 10px; display: block; }
+  .cartao .titulo { font-size: 26px; margin-top: 14px; letter-spacing: 2px; color: #cbb98a; }
+  .cartao .sub { font-size: 15px; color: #d9cba6; font-style: italic; margin: 6px 0 8px; }
+  footer { margin-top: 70px; color: #9b8f74; font-size: 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <div class="vela">🕯️</div>
+  <img class="retrato" src="fotos/foto08.jpg" alt="Neiva Farias da Silva">
+  <h1>Neiva Farias da Silva</h1>
+  <p class="datas">★ 27/08/1963 &nbsp;&nbsp; ✝ 07/10/2026 &nbsp;·&nbsp; 63 anos</p>
+  <div class="linha"></div>
+  <p class="frase">“Mãe, a saudade é o amor que fica. Este cantinho é para entrar, olhar suas fotos, ouvir sua voz nos vídeos e recordar de você — hoje e sempre.”</p>
+
+  <div class="escolhas">
+    <a class="cartao" href="fotos.html">
+      <img id="capa-fotos" src="fotos/foto08.jpg" alt="Fotos de Neiva Farias da Silva">
+      <div class="titulo">📷 FOTOS</div>
+      <div class="sub">63 fotos para recordar</div>
+    </a>
+    <a class="cartao" href="videos.html">
+      <img id="capa-videos" src="videos/posters/video01.jpg" alt="Vídeos de Neiva Farias da Silva">
+      <div class="titulo">🎬 VÍDEOS</div>
+      <div class="sub">47 vídeos para ouvir a voz dela</div>
+    </a>
+    <a class="cartao" href="audios.html">
+      <img id="capa-audios" src="fotos/foto10.jpg" alt="Áudios de Neiva Farias da Silva">
+      <div class="titulo">🎙️ ÁUDIOS</div>
+      <div class="sub">601 áudios para ouvir a voz dela</div>
+    </a>
+    <a class="cartao" href="recados.html">
+      <img id="capa-recados" src="fotos/foto09.jpg" alt="Recados para Neiva Farias da Silva">
+      <div class="titulo">💌 RECADOS</div>
+      <div class="sub">Mensagens de carinho para ela</div>
+    </a>
+  </div>
+
+  <footer>
+    Memorial feito com amor pelo filho, Matheus.<br>
+    Para sempre em nossos corações. 🤍
+  </footer>
+<script>
+  const capaFotos = document.getElementById("capa-fotos");
+  const capaVideos = document.getElementById("capa-videos");
+  const capaRecados = document.getElementById("capa-recados");
+  const capaAudios = document.getElementById("capa-audios");
+  capaFotos.style.transition = "opacity .8s ease";
+  capaVideos.style.transition = "opacity .8s ease";
+  capaRecados.style.transition = "opacity .8s ease";
+  capaAudios.style.transition = "opacity .8s ease";
+  function trocar() {
+    capaFotos.style.opacity = 0; capaVideos.style.opacity = 0; capaRecados.style.opacity = 0; capaAudios.style.opacity = 0;
+    setTimeout(() => {
+      capaFotos.src = "fotos/foto" + String(1 + Math.floor(Math.random()*63)).padStart(2,"0") + ".jpg";
+      capaVideos.src = "videos/posters/video" + String(1 + Math.floor(Math.random()*42)).padStart(2,"0") + ".jpg";
+      capaFotos.onload = () => capaFotos.style.opacity = 1;
+      capaVideos.onload = () => capaVideos.style.opacity = 1;
+      capaRecados.src = "fotos/foto" + String(1 + Math.floor(Math.random()*63)).padStart(2,"0") + ".jpg";
+      capaRecados.onload = () => capaRecados.style.opacity = 1;
+      capaAudios.src = "fotos/foto" + String(1 + Math.floor(Math.random()*63)).padStart(2,"0") + ".jpg";
+      capaAudios.onload = () => capaAudios.style.opacity = 1;
+    }, 800);
+  }
+  trocar();
+  setInterval(trocar, 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+TERMOS PARA BUSCAR NAS REDES SOCIAIS (Facebook, Instagram e X)
+Projeto Emprego no Brasil — atualizado em 15/12/2026
+
+Por que este arquivo existe:
+O script-vigia NÃO consegue varrer Facebook, Instagram e X sozinho.
+Essas redes bloqueiam leitura automática sem login, e tentar burlar
+isso colocaria as contas do Matheus em risco. Então as redes são
+cobertas pela varredura diária da Muse (10h48), logada nas contas
+dele, usando os termos abaixo. Este arquivo é a lista oficial de
+termos dessa busca, para qualquer IA ou pessoa repetir a varredura.
+
+TERMOS DE EMPRESAS (lista principal):
+- "fechamento de fábrica"
+- "fecha fábrica" demite
+- "encerramento de atividades" empresa
+- "demissão em massa"
+- "PDV" demissão voluntária fábrica
+- "falência decretada" funcionários
+- nomes em monitoramento: Marcopolo, Bograntex, Engenharia do Corpo,
+  AgroGalaxy, Grupo Dolly, TV Cultura
+
+TERMOS DE ESTABELECIMENTOS PEQUENOS (aba separada, fim da página):
+- "fecha as portas" restaurante / café / pizzaria / padaria
+- "encerra atividades" loja / restaurante / café
+- "anuncia fechamento" cafeteria / loja tradicional
+- "último dia" "fecha as portas"
+- "despedida" "fecha as portas"
+- "fechamento" "loja tradicional" comércio
+- no Instagram do Matheus: posts de despedida de cafés, restaurantes
+  e lojas que ele segue
+
+REGRAS:
+- Estabelecimento pequeno NUNCA entra na contagem das empresas
+  principais nem nas vagas: vai para a aba separada.
+- Não duplicar: conferir nome + cidade antes de sinalizar.
+- Só Brasil. Fechamento fora do país não entra.
+- Nada é publicado sem autorização do Matheus.

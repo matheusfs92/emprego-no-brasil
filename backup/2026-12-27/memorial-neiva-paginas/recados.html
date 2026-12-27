@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recados — Memorial Neiva Farias da Silva</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #1a1626 0%, #241d38 55%, #17131f 100%);
+    color: #f3ead8; min-height: 100vh; padding: 48px 20px 64px; text-align: center;
+  }
+  .vela { font-size: 44px; margin-bottom: 10px; }
+  .retrato {
+    width: min(220px, 60vw); aspect-ratio: 4/5; object-fit: cover; object-position: top;
+    border-radius: 18px; border: 3px solid rgba(203,185,138,.7);
+    box-shadow: 0 12px 40px rgba(0,0,0,.5); margin-bottom: 22px;
+  }
+  h1 { font-size: clamp(28px, 6vw, 44px); font-weight: normal; letter-spacing: 1px; }
+  .datas { color: #cbb98a; margin-top: 10px; font-size: 17px; font-style: italic; }
+  nav { margin-top: 30px; }
+  nav a { color: #cbb98a; margin: 0 12px; }
+  h2 { font-weight: normal; margin: 48px 0 20px; font-size: 26px; color: #cbb98a; letter-spacing: 2px; }
+  .recados { max-width: 680px; margin: 0 auto; text-align: left; }
+  .recado {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(203,185,138,.35);
+    border-radius: 14px; padding: 20px 22px; margin-bottom: 16px;
+  }
+  .recado .texto { font-size: 18px; line-height: 1.7; font-style: italic; color: #e8dcc0; }
+  .recado .autor { margin-top: 12px; color: #cbb98a; font-size: 15px; }
+  .vazio { color: #9b8f74; font-style: italic; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+  .botao {
+    display: inline-block; margin-top: 30px; padding: 14px 28px; border-radius: 999px;
+    background: #cbb98a; color: #241d38; text-decoration: none; font-size: 17px;
+  }
+  footer { margin-top: 70px; color: #9b8f74; font-size: 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+  <div class="vela">🕯️</div>
+  <img class="retrato" id="retrato" src="fotos/foto08.jpg" alt="Neiva Farias da Silva">
+  <h1>Neiva Farias da Silva</h1>
+  <p class="datas">★ 27/08/1963 &nbsp;&nbsp; ✝ 07/10/2026 &nbsp;·&nbsp; 63 anos</p>
+  <nav>
+    <a href="index.html">🏠 Início</a>
+    <a href="fotos.html">📷 Fotos</a>
+    <a href="videos.html">🎬 Vídeos</a>
+  </nav>
+
+  <h2>💌 RECADOS PARA ELA</h2>
+  <div class="recados" id="recados"></div>
+  <p class="vazio" id="recados-vazio">Ainda não há recados aqui.<br>Se você conheceu a Neiva, deixe uma mensagem de carinho para ela — ela ficará guardada neste memorial para sempre.</p>
+
+  <a class="botao" href="https://github.com/matheusfs92/memorial-neiva/issues/new?title=Recado%20para%20a%20Neiva&body=Escreva%20aqui%20seu%20recado%20para%20a%20Neiva%2C%20e%20assine%20com%20seu%20nome%3A%0A%0A" target="_blank" rel="noopener">💌 Deixar um recado</a>
+  <p class="vazio" style="margin-top:16px">O recado é enviado para o Matheus, que coloca ele nesta página.</p>
+
+  <footer>
+    Memorial feito com amor pelo filho, Matheus.<br>
+    Para sempre em nossos corações. 🤍
+  </footer>
+
+<script>
+  // Recados aprovados: basta acrescentar { texto: "...", autor: "..." } aqui.
+  const RECADOS = [
+  ];
+  const caixa = document.getElementById("recados");
+  RECADOS.forEach(r => {
+    const div = document.createElement("div");
+    div.className = "recado";
+    div.innerHTML = `<p class="texto">“${r.texto}”</p><p class="autor">— ${r.autor}</p>`;
+    caixa.appendChild(div);
+  });
+  if (RECADOS.length) document.getElementById("recados-vazio").remove();
+  const retrato = document.getElementById("retrato");
+  retrato.style.transition = "opacity .8s ease";
+  function trocarRetrato() {
+    retrato.style.opacity = 0;
+    setTimeout(() => {
+      retrato.src = "fotos/foto" + String(1 + Math.floor(Math.random()*63)).padStart(2,"0") + ".jpg";
+      retrato.onload = () => retrato.style.opacity = 1;
+    }, 800);
+  }
+  trocarRetrato();
+  setInterval(trocarRetrato, 5000);
+</script>
+</body>
+</html>

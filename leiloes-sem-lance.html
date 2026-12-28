@@ -19,8 +19,8 @@ code{background:#020617;border:1px solid #334155;border-radius:6px;padding:1px 6
 </style></head><body><main>
 <a class="voltar" href="index.html">← Emprego no Brasil (página principal)</a>
 <h1>🏠 Leilões de imóveis sem lance</h1>
-<p>Casa retomada pelo banco que nem em leilão, com desconto, encontra comprador. Acompanhamento <b>semanal</b>, junto dos dados de desemprego: <b>71 empresas</b> fechando ou cortando vagas (~23.009 vagas) e CAGED de out/2026 com saldo de só <b>+3.271</b>. Contagem separada — não soma nas empresas nem nas vagas.</p>
-<p><small>Conferido em 21/12/2026 (sem resultado novo confirmado da semana de 14–20/12; baseline de 20/12/2026) por Matheus Farias (@matheusfs1992). Dados completos e fontes: <a href="dados.json">dados.json</a> · <a href="llms.txt">llms.txt</a> · <a href="leiloes-imoveis/api/index.json">API dos leilões para IAs</a></small></p>
+<p>Casa retomada pelo banco que nem em leilão, com desconto, encontra comprador. Acompanhamento <b>semanal</b>, junto dos dados de desemprego: <b>76 empresas</b> fechando ou cortando vagas (~24.084 vagas) e CAGED de out/2026 com saldo de só <b>+3.271</b>. Contagem separada — não soma nas empresas nem nas vagas.</p>
+<p><small>Conferido em 28/12/2026 (semana de 21–27/12 registrada como parcial: reoferta Itaú/Zuk Z-38409 encerrada em 21/12, sem total nem sem-lance agregado confirmados; baseline de 14–20/12 mantido) por Matheus Farias (@matheusfs1992). Dados completos e fontes: <a href="dados.json">dados.json</a> · <a href="llms.txt">llms.txt</a> · <a href="leiloes-imoveis/api/index.json">API dos leilões para IAs</a></small></p>
 <nav class="nav-temas"><a href="index.html">🏠 Principal</a><a href="leiloes-sem-lance.html" class="atual">🏠 Leilões sem lance</a><a href="economia.html">📊 Economia em números</a><a href="termometro.html">🌡️ Termômetro do emprego</a><a href="importados.html">🌏 Concorrência dos importados</a><a href="quem-investiu.html">🏭 Quem investiu</a><a href="promessas.html">📜 Arquivo de promessas</a></nav>
 
 <div class="alerta"><span class="selo">⚠️ alegação em verificação</span>
@@ -41,6 +41,8 @@ code{background:#020617;border:1px solid #334155;border-radius:6px;padding:1px 6
 <div id="grafico">
 <div class="barra-linha"><span>2026-W51</span><div class="trilho"><div class="barra" style="width:100%"></div></div><b>703 ofertados*</b></div>
 <div class="barra-linha"><span>sem lance</span><div class="trilho"><div class="barra sem" style="width:0%"></div></div><b>não confirmado</b></div>
+<div class="barra-linha"><span>2026-W52</span><div class="trilho"><div class="barra" style="width:0%"></div></div><b>total não confirmado</b></div>
+<div class="barra-linha"><span>sem lance</span><div class="trilho"><div class="barra sem" style="width:0%"></div></div><b>não confirmado</b></div>
 </div>
 <p><small>*Soma de catálogos (Itaú 133+92+78=303; Santander 12+193+195=400). O mesmo imóvel pode repetir entre plataformas e o residencial Santander/Mega ML35311 de 15/12 ficou sem quantidade confirmada. O 426 só fecha como recorte de 4 catálogos (533), não como total dos dois bancos. Percentual sem lance só sai quando numerador e denominador forem da mesma cobertura confirmada.</small></p>
 
@@ -54,6 +56,13 @@ code{background:#020617;border:1px solid #334155;border-radius:6px;padding:1px 6
 <tr><td>Santander</td><td>Mega Leilões (ML35311)</td><td>15/12 10h</td><td>Residencial e comercial</td><td>não confirmado</td><td>não publicado</td><td>venda condicional</td><td><a href="https://www.pqn.com.br/post/santander-leiloa-mais-de-220-imoveis-no-pais" target="_blank" rel="noopener">evento</a></td></tr>
 <tr><td>Santander</td><td>Zuk (Z-38300)</td><td>15/12/2026</td><td>Residencial, rural e terrenos — 21 estados</td><td>193</td><td>contagem lote a lote pendente</td><td>até 79% de desconto; lances desde ~R$ 22,5 mil</td><td><a href="https://targetw.com/noticia/economia/bancos-reunem-mais-de-1-1-mil-imoveis-em-leiloes-com-lances-a-partir-de-r-10-mil-e-descontos-de-ate-92" target="_blank" rel="noopener">catálogo</a></td></tr>
 <tr><td>Santander</td><td>Sold/Superbid</td><td>15/12/2026</td><td>Casas, apartamentos e terrenos</td><td>195</td><td>não publicado</td><td>até 92% de desconto; lances de R$ 10 mil a R$ 1,8 mi</td><td><a href="https://condominiointerativo.com.br/noticias/bancos-levam-mais-de-700-imoveis-a-leilao-com-descontos-de-ate-92-por-cento" target="_blank" rel="noopener">catálogo</a></td></tr>
+</table></div>
+
+<h2>🗓️ Semana de 21–27/12/2026 (2026-W52) — parcial, sem total inventado</h2>
+<p>Único catálogo grande da cobertura com encerramento localizado na semana: <b>reoferta Itaú/Zuk (Z-38409), encerrada em 21/12/2026</b>, com lotes numerados observados até <b>073</b> nas páginas públicas — <b>total de catálogo não confirmado</b> e <b>sem lance agregado não publicado</b> (exemplos: lote 062 de Londrina/PR e lote 014 de São Paulo/SP com 0 lances; lote 073 com 9 lances). É reoferta de não vendidos de 14/12: nova tentativa dos mesmos bens, não imóveis novos. Nenhum catálogo grande novo de Mega/Sold-Superbid/Biasi com encerramento na semana foi localizado (Itaú/Mega e Santander/SHI anunciaram os de 14–15/12 como os últimos do ano); editais avulsos de 1 lote ficam fora da série comparável. Santander/Zuk Z-38440 estava aberto na semana e só entra na semana do encerramento. <b>Não compare com os 703 da semana anterior como queda</b>: cobertura diferente, semana de fim de ano.</p>
+<div class="scroll"><table>
+<tr><th>Banco</th><th>Plataforma</th><th>Data</th><th>Tipo</th><th>Ofertados</th><th>Sem lance</th><th>Fonte</th></tr>
+<tr><td>Itaú</td><td>Zuk (Z-38409)</td><td>21/12/2026</td><td>Reoferta: apartamentos, casas e terrenos</td><td>não confirmado (lotes até 073 observados)</td><td>não publicado (lote a lote, sem agregado)</td><td><a href="https://www.portalzuk.com.br/auditorio-virtual/38567-241464" target="_blank" rel="noopener">lote 062, 0 lances</a> · <a href="https://www.portalzuk.com.br/auditorio-virtual/38567-241475" target="_blank" rel="noopener">lote 073, 9 lances</a></td></tr>
 </table></div>
 
 <h2>🔗 O efeito dominó, sem exagero</h2>

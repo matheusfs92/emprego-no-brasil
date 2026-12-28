@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-28",
  "autor": "Matheus Farias (@matheusfs1992)",
  "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
  "regras_de_leitura": [
@@ -72,6 +72,40 @@
      "sem_lance_confirmado": null
     }
    ],
+   "por_uf": [],
+   "por_cidade": [],
+   "por_tipo": []
+  },
+  {
+   "semana": "2026-W52",
+   "inicio": "2026-12-21",
+   "fim": "2026-12-27",
+   "status": "parcial_sem_resultado_agregado",
+   "por_banco": [
+    {
+     "banco": "Itaú",
+     "ofertados_catalogos": null,
+     "percentual_sem_lance": null,
+     "sem_lance_confirmado": null,
+     "status": "reoferta_z38409_encerrada_sem_total_nem_agregado_confirmados"
+    },
+    {
+     "banco": "Santander",
+     "ofertados_catalogos": null,
+     "percentual_sem_lance": null,
+     "sem_lance_confirmado": null,
+     "status": "nenhum_catalogo_grande_com_encerramento_na_semana_localizado_z38440_aberto_para_semana_futura"
+    }
+   ],
+   "por_plataforma": [
+    {
+     "eventos": 1,
+     "ofertados_catalogos_com_quantidade": null,
+     "plataforma": "Zuk",
+     "sem_lance_confirmado": null
+    }
+   ],
+   "por_praca": [],
    "por_uf": [],
    "por_cidade": [],
    "por_tipo": []

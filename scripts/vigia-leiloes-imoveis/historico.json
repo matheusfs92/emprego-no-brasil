@@ -19,7 +19,7 @@
   "status_confirmacao": "nao_confirmada",
   "texto_resumo": "426 imóveis foram a leilão e não receberam nenhum lance. 317 no Santander e 109 no Itaú."
  },
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-28",
  "autor": "Matheus Farias (@matheusfs1992)",
  "banco_central": {
   "afirmacao": "Banco Central cortou pela metade a previsão de crescimento para 2027 na mesma semana.",
@@ -49,13 +49,13 @@
   "pib_2027_depois_pct": 0.7,
   "status_confirmacao": "confirmada"
  },
- "descricao": "Acompanhamento semanal de imóveis de bancos levados a leilão que não recebem nenhum lance, junto dos dados de emprego/desemprego (CAGED e empresas fechando/cortando vagas). Contagem separada: NÃO entra nas 71 empresas nem nas ~23.009 vagas afetadas.",
+ "descricao": "Acompanhamento semanal de imóveis de bancos levados a leilão que não recebem nenhum lance, junto dos dados de emprego/desemprego (CAGED e empresas fechando/cortando vagas). Contagem separada: NÃO entra nas 76 empresas nem nas ~24.084 vagas afetadas.",
  "emprego_contexto": {
   "caged_mes": "2026-10",
   "caged_saldo": 3271,
-  "empresas_fechando_ou_cortando": 71,
+  "empresas_fechando_ou_cortando": 76,
   "leitura": "O leilão sem lance entra como termômetro do efeito dominó: empresa fecha/corta, renda cai, financiamento atrasa, imóvel é retomado e volta ao mercado; se nem com desconto aparece comprador, pode ser falta de dinheiro/crédito — mas também preço, ocupação ou documentação do bem.",
-  "vagas_afetadas_aprox": 23009
+  "vagas_afetadas_aprox": 24084
  },
  "execucoes": [
   {
@@ -76,6 +76,11 @@
   {
    "data": "2026-12-21",
    "resultado": "Semana fechada 2026-W51 (14-20/12) já era o baseline de 20/12; nenhum resultado agregado oficial nem contagem lote a lote nova localizada em Mega Leilões/Zuk/Sold-Superbid/Biasi; coletor --teste OK e --conferir-fontes parou em robots_txt_nao_permite (Zuk e Mega), sem burlar; alegação 426/317/109 segue em verificação; parcial Biasi 37/48 inalterado. Reoferta Itaú/Zuk Z-38409 com lotes indexados encerrando na semana 2026-W52: aguardar fechamento e dedupe, não contar ainda. Caixa (572, 15/12) e Bradesco/Zuk (75, 18/12) só catálogo, sem balanço oficial localizado, fora da cobertura baseline Itaú/Santander para não misturar a série. Sem semana nova confirmada nem variação relevante: sem alerta.",
+   "tipo": "conferencia_semanal_segunda"
+  },
+  {
+   "data": "2026-12-28",
+   "resultado": "Semana fechada 2026-W52 (21-27/12): coletor --teste OK; --conferir-fontes parou em robots_txt_nao_permite (Zuk e Mega), sem burlar. Manual: reoferta Itaú/Zuk Z-38409 encerrada 21/12, lotes numerados observados até 073, sem total nem agregado de sem lance confirmados (sem_lance_confirmado null); nenhum catálogo grande novo Mega/Sold-Superbid/Biasi com encerramento na semana localizado (Itaú/Mega último do ano 14/12; Santander/SHI últimos 14-15/12); editais avulsos de 1 lote fora da série; Santander/Zuk Z-38440 aberto, entra na semana do encerramento. Alegação 426/317/109 segue em verificação. Sem sem-lance confirmado novo nem variação relevante calculável: sem alerta.",
    "tipo": "conferencia_semanal_segunda"
   }
  ],
@@ -387,6 +392,99 @@
     "percentual_sem_lance_confirmado": null,
     "sem_lance_confirmado": null,
     "sem_lance_parcial_confirmado": 37
+   }
+  },
+  {
+   "bloqueios_e_limites": [
+    "robots_txt_nao_permite em portalzuk.com.br e megaleiloes.com.br na conferência do coletor em 28/12/2026; script parou sem burlar, conferência manual por páginas públicas indexadas.",
+    "Z-38409: lotes numerados observados até 073 nas páginas públicas indexadas, sem total de catálogo confirmado em fonte primária; ofertados fica null (não afirmar 73 como total).",
+    "Sem resultado agregado oficial de sem lance do Z-38409; páginas de lote mostram zeros e disputas (ex.: lote 062 Londrina/PR e lote 014 São Paulo/SP com 0 lances; lote 073 com 9 lances em 21/12), mas contagem lote a lote completa não foi reproduzida sem burlar o bloqueio; sem_lance_confirmado null, nunca inventar.",
+    "Reoferta de não vendidos do Z-38251 (14/12): mesmo bem é nova tentativa, não imóvel único novo; dedupe por matrícula/endereço segue obrigatório antes de qualquer total de únicos."
+   ],
+   "cobertura": "Semana de 21-27/12/2026: único catálogo grande da cobertura Itaú/Santander (Mega/Zuk/Sold-Superbid/Biasi) com encerramento localizado foi a reoferta Itaú/Zuk Z-38409, encerrada em 21/12/2026. Itaú/Mega foi anunciado como último pregão do ano em 14/12 e Santander/SHI como últimos leilões residencial (15/12) e comercial (14/12) do ano; nenhum catálogo grande novo de Mega/Sold-Superbid/Biasi com encerramento na semana foi localizado. Editais avulsos de alienação fiduciária de 1 lote (ex.: Santander/Sold 21 e 23/12) não são catálogo comparável e ficaram fora da série. Santander/Zuk Z-38440 estava aberto na semana (lance em 27/12, encerramento futuro) e só entra na semana do encerramento.",
+   "coletado_em": "2026-12-28",
+   "eventos": [
+    {
+     "banco": "Itaú",
+     "cidade_uf": "diversos estados",
+     "codigo_evento": "Z-38409",
+     "data_leilao": "2026-12-21",
+     "desconto_maximo_anunciado_pct": null,
+     "fonte": "Páginas primárias de lote do auditório virtual Zuk (Itaú Unibanco S.A, Extrajudicial Z-38409), encerradas em 21/12/2026.",
+     "fontes": [
+      {
+       "nome": "Zuk Z-38409 lote 062 Londrina/PR — 0 lances",
+       "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241464"
+      },
+      {
+       "nome": "Zuk Z-38409 lote 014 Morumbi São Paulo/SP — 0 lances",
+       "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241416"
+      },
+      {
+       "nome": "Zuk Z-38409 lote 072 Porto Alegre/RS — 11 lances em 21/12/2026",
+       "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241474"
+      },
+      {
+       "nome": "Zuk Z-38409 lote 073 Vila Andrade São Paulo/SP — 9 lances em 21/12/2026",
+       "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241475"
+      }
+     ],
+     "id": "itau-zuk-2026-12-21-z38409",
+     "lance_minimo_menor_brl": null,
+     "lotes_numerados_observados_ate": 73,
+     "observacao": "Exemplos públicos: lote 062 (Londrina/PR) 0 lances; lote 014 (Morumbi, São Paulo/SP) 0 lances; lote 072 (Porto Alegre/RS) 11 lances, maior R$ 231.300 em 21/12; lote 073 (Vila Andrade, São Paulo/SP) 9 lances, maior R$ 476.500 em 21/12. Amostra não é total.",
+     "ofertados": null,
+     "percentual_sem_lance": null,
+     "plataforma": "Zuk",
+     "praca": "extrajudicial; maior lance condicional (praça não separada no resumo público)",
+     "resultado_status": "evento_encerrado_resultados_lote_a_lote_sem_agregado_e_sem_total_confirmado",
+     "sem_lance_confirmado": null,
+     "tipo": "apartamentos, casas e terrenos (reoferta)"
+    }
+   ],
+   "fim": "2026-12-27",
+   "inicio": "2026-12-21",
+   "por_banco": [
+    {
+     "banco": "Itaú",
+     "ofertados_catalogos": null,
+     "percentual_sem_lance": null,
+     "sem_lance_confirmado": null,
+     "status": "reoferta_z38409_encerrada_sem_total_nem_agregado_confirmados"
+    },
+    {
+     "banco": "Santander",
+     "ofertados_catalogos": null,
+     "percentual_sem_lance": null,
+     "sem_lance_confirmado": null,
+     "status": "nenhum_catalogo_grande_com_encerramento_na_semana_localizado_z38440_aberto_para_semana_futura"
+    }
+   ],
+   "por_cidade": [],
+   "por_plataforma": [
+    {
+     "eventos": 1,
+     "ofertados_catalogos_com_quantidade": null,
+     "plataforma": "Zuk",
+     "sem_lance_confirmado": null
+    }
+   ],
+   "por_praca": [],
+   "por_tipo": [],
+   "por_uf": [],
+   "semana": "2026-W52",
+   "status": "parcial_sem_resultado_agregado",
+   "totais": {
+    "aviso": "W52 parcial: reoferta Itaú/Zuk Z-38409 encerrada em 21/12/2026 com lotes numerados observados até 073, sem total de catálogo nem resultado agregado de sem lance confirmados. Não comparar com os 703 da W51 como queda: cobertura diferente (semana de fim de ano, catálogos grandes já encerrados em 14-15/12) e reoferta é nova tentativa dos mesmos bens.",
+    "eventos_identificados": 1,
+    "lotes_parciais_conferidos": null,
+    "mediana_desconto_pct": null,
+    "mediana_lance_minimo_brl": null,
+    "ofertados_em_catalogos_com_quantidade": null,
+    "ofertados_unicos_confirmados": null,
+    "percentual_sem_lance_confirmado": null,
+    "sem_lance_confirmado": null,
+    "sem_lance_parcial_confirmado": null
    }
   }
  ],

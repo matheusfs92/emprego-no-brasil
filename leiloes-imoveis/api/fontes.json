@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-28",
  "autor": "Matheus Farias (@matheusfs1992)",
  "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
  "regras_de_leitura": [
@@ -131,6 +131,32 @@
     {
      "nome": "Edital primário Santander/Mega ML35311 (PDF)",
      "url": "https://cdn1.megaleiloes.com.br/auctions/35311/megaleiloes_edital__261203-185828.pdf"
+    }
+   ]
+  },
+  {
+   "semana": "2026-W52",
+   "evento": "itau-zuk-2026-12-21-z38409",
+   "banco": "Itaú",
+   "plataforma": "Zuk",
+   "data_leilao": "2026-12-21",
+   "resultado_status": "evento_encerrado_resultados_lote_a_lote_sem_agregado_e_sem_total_confirmado",
+   "fontes": [
+    {
+     "nome": "Zuk Z-38409 lote 062 Londrina/PR — 0 lances",
+     "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241464"
+    },
+    {
+     "nome": "Zuk Z-38409 lote 014 Morumbi São Paulo/SP — 0 lances",
+     "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241416"
+    },
+    {
+     "nome": "Zuk Z-38409 lote 072 Porto Alegre/RS — 11 lances em 21/12/2026",
+     "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241474"
+    },
+    {
+     "nome": "Zuk Z-38409 lote 073 Vila Andrade São Paulo/SP — 9 lances em 21/12/2026",
+     "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241475"
     }
    ]
   },

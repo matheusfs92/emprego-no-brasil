@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-23T17:44:43-03:00",
- "total": 185,
+ "atualizado_em": "2026-12-28T10:51:01-03:00",
+ "total": 197,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -139,6 +139,20 @@
    "http": 200,
    "detalhe": "3150 caracteres de texto extraídos.",
    "url_final": "https://spbancarios.com.br/12/2026/demissoes-banco-sofisa-reuniao-coletiva-teams"
+  },
+  {
+   "empresa": "Banzai",
+   "cidade_uf": "Curitiba/PR",
+   "tipo": "empresa",
+   "url_original": "https://ground.news/article/japanese-restaurant-banzai-from-bairro-alto-closes-the-salon-in-curitiba-and-is-alone-in-the-delivery",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-27T10:50:15-03:00",
+   "status": "parcial",
+   "titulo": "Japanese Restaurant Banzai, From Bairro Alto, Closes the Salon in Curitiba and Is Alone in the Delivery",
+   "copia": "copias/banzai-2e9ef504.md",
+   "http": 200,
+   "detalhe": "465 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://ground.news/article/japanese-restaurant-banzai-from-bairro-alto-closes-the-salon-in-curitiba-and-is-alone-in-the-delivery"
   },
   {
    "empresa": "Bistek Supermercados",
@@ -428,6 +442,20 @@
    "detalhe": "Site respondeu HTTP 429 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
+   "empresa": "Chatuba Realengo",
+   "cidade_uf": "Rio de Janeiro/RJ",
+   "tipo": "empresa",
+   "url_original": "https://bangunews.beehiiv.com/p/bangu-em-foco-10-chatuba-fecha-em-realengo-veja-como-resolver-pedidos",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-26T10:50:09-03:00",
+   "status": "arquivada",
+   "titulo": "Bangu em Foco #10 | Chatuba fecha em Realengo — veja como resolver pedidos",
+   "copia": "copias/chatuba-realengo-490e8490.md",
+   "http": 200,
+   "detalhe": "7378 caracteres de texto extraídos.",
+   "url_final": "https://bangunews.beehiiv.com/p/bangu-em-foco-10-chatuba-fecha-em-realengo-veja-como-resolver-pedidos"
+  },
+  {
    "empresa": "Cia. da Terra",
    "cidade_uf": "Brasília/DF",
    "tipo": "empresa",
@@ -649,6 +677,20 @@
    "url_final": "https://fieam.org.br/sesi/codam-encerra-2026-com-recorde-historico-de-projetos-aprovados-e-destaca-importancia-da-qualificacao-profissional/"
   },
   {
+   "empresa": "Farmacor Materiais e Equipamentos Cirúrgicos",
+   "cidade_uf": "Montes Claros/MG",
+   "tipo": "empresa",
+   "url_original": "https://portal.montesclaros.mg.gov.br/noticia/aceleracao-economica/polo-farmaceutico-prefeitura-de-montes-claros-avanca-na-atracao-de-nova-industria-com-previsao-de-r-185-milhoes-em-investimentos-e-100-empregos-d",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-24T20:41:44-03:00",
+   "status": "arquivada",
+   "titulo": "POLO FARMACÊUTICO - Prefeitura avança na atração de nova indústria com previsão de R$ 18,5 milhões em investimentos e 100 empregos diretos",
+   "copia": "copias/farmacor-materiais-e-equipamentos-cirurgicos-4863ff4d.md",
+   "http": 200,
+   "detalhe": "2931 caracteres de texto extraídos.",
+   "url_final": "https://portal.montesclaros.mg.gov.br/noticia/aceleracao-economica/polo-farmaceutico-prefeitura-de-montes-claros-avanca-na-atracao-de-nova-industria-com-previsao-de-r-185-milhoes-em-investimentos-e-100-empregos-d"
+  },
+  {
    "empresa": "Fernanda Yamamoto",
    "cidade_uf": "São Paulo/SP",
    "tipo": "empresa",
@@ -798,6 +840,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Grupo Bomfrigo",
+   "cidade_uf": "Natal/RN",
+   "tipo": "empresa",
+   "url_original": "https://poderdobrasil.com.br/noticia/falencias-327-primeiro-semestre-2026-serasa-empresas-negativadas-26-12-2026?parte=3",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-26T10:50:07-03:00",
+   "status": "arquivada",
+   "titulo": "Falências somam 327 no primeiro semestre de 2026, abaixo das 404 de um ano antes — Parte 3 de 3 — Poder do Brasil",
+   "copia": "copias/grupo-bomfrigo-db583e88.md",
+   "http": 200,
+   "detalhe": "2581 caracteres de texto extraídos.",
+   "url_final": "https://poderdobrasil.com.br/noticia/falencias-327-primeiro-semestre-2026-serasa-empresas-negativadas-26-12-2026?parte=3"
+  },
+  {
    "empresa": "Grupo Boticário — nova fábrica em Pouso Alegre/MG",
    "cidade_uf": "Brasil",
    "tipo": "empresa",
@@ -920,6 +976,19 @@
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
+   "empresa": "Grupo Wolfstore",
+   "cidade_uf": "Novo Hamburgo/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.linkedin.com/posts/preservacred_grupo-wolfstore-pede-recupera%C3%A7%C3%A3o-judicial-activity-7538616511209533440-VzwM",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-27T10:50:18-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
    "empresa": "Grupo-Massa",
    "cidade_uf": "Parana/PR",
    "tipo": "empresa",
@@ -1029,6 +1098,34 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Hipolabor",
+   "cidade_uf": "Montes Claros/MG",
+   "tipo": "empresa",
+   "url_original": "https://portal.montesclaros.mg.gov.br/noticia/aceleracao-economica/polo-farmaceutico-em-expansao-hipolabor-anuncia-previsao-de-investimentos-de-r-180-milhoes-para-2027-com-expansao-da-unidade-de-montes-claros",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-24T20:41:40-03:00",
+   "status": "arquivada",
+   "titulo": "POLO FARMACÊUTICO EM EXPANSÃO - Hipolabor anuncia previsão de investimentos de R$ 180 milhões para 2027, com expansão da unidade de Montes Claros",
+   "copia": "copias/hipolabor-585ab265.md",
+   "http": 200,
+   "detalhe": "2237 caracteres de texto extraídos.",
+   "url_final": "https://portal.montesclaros.mg.gov.br/noticia/aceleracao-economica/polo-farmaceutico-em-expansao-hipolabor-anuncia-previsao-de-investimentos-de-r-180-milhoes-para-2027-com-expansao-da-unidade-de-montes-claros"
+  },
+  {
+   "empresa": "Hospital Pró Matre (monitoramento)",
+   "cidade_uf": "Juazeiro/BA",
+   "tipo": "empresa",
+   "url_original": "https://pretonobranco.org/2026/12/24/apos-protesto-do-hospital-pro-matre-secretaria-de-saude-de-juazeiro-se-manifesta-sobre-decisao-de-encerrar-contrato-com-a-instituicao-hospitalar/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-24T10:50:59-03:00",
+   "status": "arquivada",
+   "titulo": "Após protesto do Hospital Pró Matre, Secretaria de Saúde de Juazeiro se manifesta sobre decisão de encerrar contrato com a instituição hospitalar | Preto no Branco",
+   "copia": "copias/hospital-pro-matre-monitoramento-ab63d3bf.md",
+   "http": 200,
+   "detalhe": "5579 caracteres de texto extraídos.",
+   "url_final": "https://pretonobranco.org/2026/12/24/apos-protesto-do-hospital-pro-matre-secretaria-de-saude-de-juazeiro-se-manifesta-sobre-decisao-de-encerrar-contrato-com-a-instituicao-hospitalar/"
+  },
+  {
    "empresa": "Hospital Regional de Pronto Socorro de Pelotas (HPS)",
    "cidade_uf": "Pelotas/RS",
    "tipo": "empresa",
@@ -1096,6 +1193,20 @@
    "http": 200,
    "detalhe": "2506 caracteres de texto extraídos.",
    "url_final": "https://www.rondonopolis.mt.gov.br/noticias/obras-da-inpasa-ja-estao-em-ritmo-acelerado-em-rondonopolis/"
+  },
+  {
+   "empresa": "Inpasa (Rio Verde/GO e Luís Eduardo Magalhães/BA)",
+   "cidade_uf": "Rio Verde/GO",
+   "tipo": "empresa",
+   "url_original": "https://agfeed.com.br/negocios/inpasa-estreia-em-goias-com-usina-de-r-24-bi-e-avanca-em-plano-de-expansao/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-24T20:41:38-03:00",
+   "status": "arquivada",
+   "titulo": "Inpasa estreia em Goiás com usina de R$ 2,4 bi e avança em plano de expansão - AgFeed",
+   "copia": "copias/inpasa-rio-verde-go-e-luis-eduardo-magalhaes-ba-91eca6a1.md",
+   "http": 200,
+   "detalhe": "6047 caracteres de texto extraídos.",
+   "url_final": "https://agfeed.com.br/negocios/inpasa-estreia-em-goias-com-usina-de-r-24-bi-e-avanca-em-plano-de-expansao/"
   },
   {
    "empresa": "Inter",
@@ -1850,6 +1961,20 @@
    "url_final": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/09/em-reuniao-com-o-governo-federal-renault-geely-do-brasil-anuncia-novo-ciclo-de-r-2-bilhoes-em-investimentos"
   },
   {
+   "empresa": "Restaurante Akira",
+   "cidade_uf": "Londrina/PR",
+   "tipo": "empresa",
+   "url_original": "https://laitajai.com.br/2026/12/tradicional-restaurante-que-comecou-como-bar-e-atravessou-cinco-decadas-de-transformacoes-anuncia-encerramento-das-atividades-saimos-de-coracao-tranquilo/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-27T10:50:12-03:00",
+   "status": "arquivada",
+   "titulo": "Restaurante Akira encerra atividades após 55 anos de história em Londrina – LA Itajaí",
+   "copia": "copias/restaurante-akira-7172941b.md",
+   "http": 200,
+   "detalhe": "2368 caracteres de texto extraídos.",
+   "url_final": "https://laitajai.com.br/2026/12/tradicional-restaurante-que-comecou-como-bar-e-atravessou-cinco-decadas-de-transformacoes-anuncia-encerramento-das-atividades-saimos-de-coracao-tranquilo/"
+  },
+  {
    "empresa": "Rota 2 de Julho",
    "cidade_uf": "Bahia",
    "tipo": "empresa",
@@ -2067,6 +2192,20 @@
    "http": 200,
    "detalhe": "7380 caracteres de texto extraídos.",
    "url_final": "https://corporate.stihl.com.br/pt-br/imprensa/comunicados-de-imprensa-da-empresa/2026/stihl-registra-recorde-de-faturamento"
+  },
+  {
+   "empresa": "Stock Med",
+   "cidade_uf": "Santa Cruz do Sul/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.linkedin.com/posts/preservacred_stock-med-tem-recupera%C3%A7%C3%A3o-judicial-convertida-activity-7535818013250412544-72eO",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-28T10:50:59-03:00",
+   "status": "arquivada",
+   "titulo": "Stock Med: falência decretada após dívida de R$ 41,62 milhões | PreservaCred publicou sobre o tópico | LinkedIn",
+   "copia": "copias/stock-med-2865e798.md",
+   "http": 200,
+   "detalhe": "5110 caracteres de texto extraídos.",
+   "url_final": "https://www.linkedin.com/posts/preservacred_stock-med-tem-recupera%C3%A7%C3%A3o-judicial-convertida-activity-7535818013250412544-72eO"
   },
   {
    "empresa": "Stone",
@@ -2327,6 +2466,20 @@
    "url_final": "https://gazetahora1.com/noticia/13429/babylandia-fecha-as-portas-apos-50-anos-e-expoe-dificuldades-do-comercio-tradicional-de-teresina"
   },
   {
+   "empresa": "Banzai (restaurante japonês)",
+   "cidade_uf": "Curitiba/PR (Bairro Alto)",
+   "tipo": "estabelecimento",
+   "url_original": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPejk2cVNPSmRZeTFkWmhvVEVOdnBRNkl0LWFUQkUyclpiZHVESjAwMlRrNmdXTnBHdnJHVENvVG5jRUZPV0ZQbzNOS1pPXzgyNGFPZm04NV9Sd2lKUUkwZkZ3ZFNTSWRvdnBJYl9yX2tHV3hEcUlUNm52VWZXQXZsZHlYTERKb1h6TTZvc1JCRnhUN2pyOUFiME9PNmJHQmhzcjBXMl9EX2dZUDVoamJjWXkxWHA4Zw?oc=5",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-27T10:19:59-03:00",
+   "status": "parcial",
+   "titulo": "Google Notícias",
+   "copia": "copias/banzai-restaurante-japones-7d296b4c.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPejk2cVNPSmRZeTFkWmhvVEVOdnBRNkl0LWFUQkUyclpiZHVESjAwMlRrNmdXTnBHdnJHVENvVG5jRUZPV0ZQbzNOS1pPXzgyNGFPZm04NV9Sd2lKUUkwZkZ3ZFNTSWRvdnBJYl9yX2tHV3hEcUlUNm52VWZXQXZsZHlYTERKb1h6TTZvc1JCRnhUN2pyOUFiME9PNmJHQmhzcjBXMl9EX2dZUDVoamJjWXkxWHA4Zw?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+  },
+  {
    "empresa": "Celeiro Carnes Especiais",
    "cidade_uf": "Rondonópolis/MT",
    "tipo": "estabelecimento",
@@ -2493,6 +2646,20 @@
    "url_final": "https://www.instagram.com/p/DhERA5PIIkZ/"
   },
   {
+   "empresa": "Roots Açaí Café",
+   "cidade_uf": "Primavera do Leste/MT",
+   "tipo": "estabelecimento",
+   "url_original": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb0xwblkyelA1SUplaXppek9ndC13WTVhTXBoUUxkcmZVSXFoS0tlMExNME1pM0RleTdUbTJha3JkazA5NDYxZlh5YkxsRHpXSFN2MHNOdV9lU1V1R1lXbGRHZzhJQ3NDLW4zWk1BRWYwblI3VVI2aVpQRjdaZkZzaU1iUUE1Q2hfT0tOUUxVTVFyRXlKNFdwNHZwMldtT1Z3N3dYeENNbWRKMmNyVDBmYlVWQnNQQjlGTDkwem5LblBFMjhEMlYzUXltZw?oc=5",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-23T22:53:21-03:00",
+   "status": "parcial",
+   "titulo": "Google Notícias",
+   "copia": "copias/roots-acai-cafe-14ac5899.md",
+   "http": 200,
+   "detalhe": "0 caracteres de texto extraídos. Possível paywall.",
+   "url_final": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb0xwblkyelA1SUplaXppek9ndC13WTVhTXBoUUxkcmZVSXFoS0tlMExNME1pM0RleTdUbTJha3JkazA5NDYxZlh5YkxsRHpXSFN2MHNOdV9lU1V1R1lXbGRHZzhJQ3NDLW4zWk1BRWYwblI3VVI2aVpQRjdaZkZzaU1iUUE1Q2hfT0tOUUxVTVFyRXlKNFdwNHZwMldtT1Z3N3dYeENNbWRKMmNyVDBmYlVWQnNQQjlGTDkwem5LblBFMjhEMlYzUXltZw?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+  },
+  {
    "empresa": "Seu Miyagi Sushi Lounge",
    "cidade_uf": "Santos/SP (Gonzaga)",
    "tipo": "estabelecimento",
@@ -2536,10 +2703,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 101,
+  "arquivada": 109,
   "sem_url_registrada": 40,
-  "parcial": 23,
-  "bloqueada": 16,
+  "parcial": 26,
+  "bloqueada": 17,
   "erro": 5
  }
 }

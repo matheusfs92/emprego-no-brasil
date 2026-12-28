@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-28",
  "autor": "Matheus Farias (@matheusfs1992)",
  "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
  "regras_de_leitura": [
@@ -63,289 +63,101 @@
  "emprego_contexto": {
   "caged_mes": "2026-10",
   "caged_saldo": 3271,
-  "empresas_fechando_ou_cortando": 71,
+  "empresas_fechando_ou_cortando": 76,
   "leitura": "O leilão sem lance entra como termômetro do efeito dominó: empresa fecha/corta, renda cai, financiamento atrasa, imóvel é retomado e volta ao mercado; se nem com desconto aparece comprador, pode ser falta de dinheiro/crédito — mas também preço, ocupação ou documentação do bem.",
-  "vagas_afetadas_aprox": 23009
+  "vagas_afetadas_aprox": 24084
  },
  "ultima_semana": {
   "bloqueios_e_limites": [
-   "Nenhum resultado agregado oficial de sem lance foi localizado para Itaú/Santander na semana.",
-   "Páginas de lote existem em parte das plataformas, mas a lista completa de lotes/URLs de todos os eventos não estava pública de forma simples na coleta de 20/12/2026.",
-   "Possível sobreposição do mesmo imóvel entre Mega Leilões, Zuk e Sold/Superbid impede somar catálogos como imóveis únicos.",
-   "Script não burla login, captcha nem limite de pedidos; lote que exigir cadastro fica manual/pendente e registrado como bloqueio.",
-   "Teste real do coletor em 20/12/2026: robots.txt da Zuk e da Mega Leilões não permite a leitura automática das páginas de lote configuradas; o script parou sem burlar. A conferência lote a lote fica manual (Muse, fonte pública) até haver lista/resultado público permitido.",
-   "Universo maior que o recorte da alegação: Itaú/Zuk 92 e Itaú/Biasi 78 em 14/12 e Santander/Mega residencial ML35311 sem quantidade confirmada; reoferta Z-38409 exige dedupe na semana seguinte."
+   "robots_txt_nao_permite em portalzuk.com.br e megaleiloes.com.br na conferência do coletor em 28/12/2026; script parou sem burlar, conferência manual por páginas públicas indexadas.",
+   "Z-38409: lotes numerados observados até 073 nas páginas públicas indexadas, sem total de catálogo confirmado em fonte primária; ofertados fica null (não afirmar 73 como total).",
+   "Sem resultado agregado oficial de sem lance do Z-38409; páginas de lote mostram zeros e disputas (ex.: lote 062 Londrina/PR e lote 014 São Paulo/SP com 0 lances; lote 073 com 9 lances em 21/12), mas contagem lote a lote completa não foi reproduzida sem burlar o bloqueio; sem_lance_confirmado null, nunca inventar.",
+   "Reoferta de não vendidos do Z-38251 (14/12): mesmo bem é nova tentativa, não imóvel único novo; dedupe por matrícula/endereço segue obrigatório antes de qualquer total de únicos."
   ],
-  "cobertura": "Catálogos Itaú/Santander de 14 e 15/12/2026 identificados em Mega Leilões, Zuk, Sold/Superbid e Biasi. Resultado agregado oficial de sem lance não localizado; única contagem parcial primária: Biasi/Itaú 37 sem lance entre 48 lotes visíveis de 78.",
-  "coletado_em": "2026-12-20",
+  "cobertura": "Semana de 21-27/12/2026: único catálogo grande da cobertura Itaú/Santander (Mega/Zuk/Sold-Superbid/Biasi) com encerramento localizado foi a reoferta Itaú/Zuk Z-38409, encerrada em 21/12/2026. Itaú/Mega foi anunciado como último pregão do ano em 14/12 e Santander/SHI como últimos leilões residencial (15/12) e comercial (14/12) do ano; nenhum catálogo grande novo de Mega/Sold-Superbid/Biasi com encerramento na semana foi localizado. Editais avulsos de alienação fiduciária de 1 lote (ex.: Santander/Sold 21 e 23/12) não são catálogo comparável e ficaram fora da série. Santander/Zuk Z-38440 estava aberto na semana (lance em 27/12, encerramento futuro) e só entra na semana do encerramento.",
+  "coletado_em": "2026-12-28",
   "eventos": [
    {
     "banco": "Itaú",
-    "cidade_uf": "18 estados",
-    "data_leilao": "2026-12-14",
-    "desconto_maximo_anunciado_pct": null,
-    "fonte": "Imprensa econômica com base nos catálogos das leiloeiras; edital Itaú aparece nas páginas de lote da Mega Leilões.",
-    "fontes": [
-     {
-      "nome": "Mundo BA — Itaú e Santander ofertam mais de 500 imóveis (12/12/2026)",
-      "url": "https://mundoba.com.br/economia/itau-e-santander-ofertam-mais-de-500-imoveis-em-leiloes-online-com-descontos-de-ate-92/"
-     },
-     {
-      "nome": "Exemplo de lote Itaú na Mega Leilões com edital condicional de 14/12/2026",
-      "url": "https://www.megaleiloes.com.br/leiloes-realizados/imoveis/casas/pr/pinhais/casa-132-m2-centro-pinhais-pr-x132144"
-     }
-    ],
-    "id": "itau-mega-2026-12-14",
-    "lance_minimo_menor_brl": null,
-    "ofertados": 133,
-    "percentual_sem_lance": null,
-    "plataforma": "Mega Leilões",
-    "praca": "venda condicional (maior lance sujeito à aprovação do vendedor); praça não informada no resumo público",
-    "resultado_status": "catalogo_confirmado_resultado_agregado_nao_publicado",
-    "sem_lance_confirmado": null,
-    "tipo": "residencial, comercial e terrenos"
-   },
-   {
-    "banco": "Itaú",
-    "cidade_uf": "16 estados",
-    "codigo_evento": "Z-38251",
-    "data_leilao": "2026-12-14",
-    "desconto_maximo_anunciado_pct": 79,
-    "fonte": "Catálogo divulgado pelo UOL; páginas primárias do auditório virtual Zuk.",
-    "fontes": [
-     {
-      "nome": "UOL — leilões em 19 estados a partir de R$ 14 mil (07/12/2026)",
-      "url": "https://economia.uol.com.br/noticias/redacao/2026/12/07/leiloes-de-imoveis-em-19-estados-tem-opcoes-a-partir-de-r-14-mil.ghtm"
-     },
-     {
-      "nome": "Exemplo lote Itaú/Zuk com 0 lances",
-      "url": "https://www.portalzuk.com.br/auditorio-virtual/38404-240871"
-     }
-    ],
-    "id": "itau-zuk-2026-12-14",
-    "lance_minimo_menor_brl": 14600,
-    "observacao": "Páginas de lote mostram zeros e disputas; lote 090 recebeu lance só em 18/12 (prorrogação). Reoferta de não vendidos no evento Z-38409 na semana seguinte, mais baratos: dedupe obrigatório.",
-    "ofertados": 92,
-    "percentual_sem_lance": null,
-    "plataforma": "Zuk",
-    "praca": "maior lance condicional (praça única)",
-    "resultado_status": "catalogo_confirmado_resultados_lote_a_lote_sem_agregado",
-    "sem_lance_confirmado": null,
-    "tipo": "imóveis em 16 estados"
-   },
-   {
-    "banco": "Itaú",
     "cidade_uf": "diversos estados",
-    "codigo_evento": "4441",
-    "data_leilao": "2026-12-14T14:00:00-03:00",
+    "codigo_evento": "Z-38409",
+    "data_leilao": "2026-12-21",
     "desconto_maximo_anunciado_pct": null,
-    "fonte": "Página primária do leilão Biasi 4441, conferida em 20/12/2026.",
+    "fonte": "Páginas primárias de lote do auditório virtual Zuk (Itaú Unibanco S.A, Extrajudicial Z-38409), encerradas em 21/12/2026.",
     "fontes": [
      {
-      "nome": "Biasi Leilões — leilão 4441 Itaú, 14/12/2026",
-      "url": "https://www.biasileiloes.com.br/leilao/4441/grande-leilao-de-imoveis-71-oportunidades-em-diversos-estados-do-brasil-imperdivel-aproveite"
+      "nome": "Zuk Z-38409 lote 062 Londrina/PR — 0 lances",
+      "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241464"
+     },
+     {
+      "nome": "Zuk Z-38409 lote 014 Morumbi São Paulo/SP — 0 lances",
+      "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241416"
+     },
+     {
+      "nome": "Zuk Z-38409 lote 072 Porto Alegre/RS — 11 lances em 21/12/2026",
+      "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241474"
+     },
+     {
+      "nome": "Zuk Z-38409 lote 073 Vila Andrade São Paulo/SP — 9 lances em 21/12/2026",
+      "url": "https://www.portalzuk.com.br/auditorio-virtual/38567-241475"
      }
     ],
-    "id": "itau-biasi-2026-12-14",
+    "id": "itau-zuk-2026-12-21-z38409",
     "lance_minimo_menor_brl": null,
-    "lotes_visiveis_conferidos": 48,
-    "observacao": "Anunciado com 71 oportunidades e exibido com 78; extração pública mostrou 48 lotes (001-050, faltando 011 e 020): 37 com 0 lances e 11 com lance. Lotes 051-078 não expostos na extração.",
-    "ofertados": 78,
-    "percentual_sem_lance": null,
-    "percentual_sem_lance_parcial": 77.1,
-    "plataforma": "Biasi Leilões",
-    "praca": "praça única",
-    "resultado_status": "resultado_parcial_primario_37_sem_lance_em_48_visiveis_de_78",
-    "sem_lance_confirmado": null,
-    "sem_lance_parcial_confirmado": 37,
-    "tipo": "imóveis em diversos estados"
-   },
-   {
-    "banco": "Santander",
-    "cidade_uf": "diversos estados",
-    "codigo_evento": "ML35310",
-    "data_leilao": "2026-12-14T16:00:00-03:00",
-    "desconto_maximo_anunciado_pct": null,
-    "fonte": "Divulgação do evento comercial Santander/Mega Leilões.",
-    "fontes": [
-     {
-      "nome": "PQN — Santander leiloa mais de 220 imóveis; comercial 14/12 16h, quantidade 12, ML35310",
-      "url": "https://www.pqn.com.br/post/santander-leiloa-mais-de-220-imoveis-no-pais"
-     },
-     {
-      "nome": "Mega Leilões ML35310 — pós-leilão",
-      "url": "https://www.megaleiloes.com.br/ML35310"
-     }
-    ],
-    "id": "santander-mega-comercial-2026-12-14",
-    "lance_minimo_menor_brl": null,
-    "observacao": "Página primária em 20/12 mostrava 12 de 12 itens ainda à venda no pós-leilão com contador 0, compatível com nenhum vendido, sem rotular explicitamente como número de lances.",
-    "ofertados": 12,
-    "percentual_sem_lance": null,
-    "plataforma": "Mega Leilões",
-    "praca": "venda condicional; praça não informada no resumo público",
-    "resultado_status": "catalogo_confirmado_resultado_agregado_nao_publicado",
-    "sem_lance_confirmado": null,
-    "tipo": "comercial: prédios, sala/loja, galpões e área rural"
-   },
-   {
-    "banco": "Santander",
-    "cidade_uf": "diversas regiões; 62 em São Paulo segundo divulgação",
-    "data_leilao": "2026-12-15",
-    "desconto_maximo_anunciado_pct": 92,
-    "fonte": "Catálogo Sold/Superbid divulgado na imprensa econômica.",
-    "fontes": [
-     {
-      "nome": "Condomínio Interativo — Santander Sold 195 imóveis, desconto até 92%",
-      "url": "https://condominiointerativo.com.br/noticias/bancos-levam-mais-de-700-imoveis-a-leilao-com-descontos-de-ate-92-por-cento"
-     },
-     {
-      "nome": "Morata — Santander 195 lotes, lances de R$ 10 mil a R$ 1,8 milhão",
-      "url": "https://morata.adv.br/news/santander-leilao-imoveis-10mil/"
-     }
-    ],
-    "id": "santander-sold-superbid-2026-12-15",
-    "lance_minimo_maior_brl": 1800000,
-    "lance_minimo_menor_brl": 10000,
-    "observacao": "Maior desconto anunciado: terreno em Pérola/PR com lance inicial de R$ 10 mil. Financiamento até 420 meses e FGTS conforme o imóvel.",
-    "ofertados": 195,
-    "percentual_sem_lance": null,
-    "plataforma": "Sold/Superbid",
-    "praca": "praça por lote no edital; resumo público não separa primeira/segunda praça",
-    "resultado_status": "catalogo_confirmado_resultado_agregado_nao_publicado",
-    "sem_lance_confirmado": null,
-    "tipo": "casas, apartamentos e terrenos"
-   },
-   {
-    "banco": "Santander",
-    "cidade_uf": "21 estados",
-    "codigo_evento": "Z-38300",
-    "data_leilao": "2026-12-15",
-    "desconto_maximo_anunciado_pct": 79,
-    "fonte": "Catálogo Zuk divulgado na imprensa; páginas de lote do auditório virtual.",
-    "fontes": [
-     {
-      "nome": "Target W — Santander Zuk 193 imóveis, desconto até 79%",
-      "url": "https://targetw.com/noticia/economia/bancos-reunem-mais-de-1-1-mil-imoveis-em-leiloes-com-lances-a-partir-de-r-10-mil-e-descontos-de-ate-92"
-     },
-     {
-      "nome": "Exemplo de lote Santander na Zuk (auditório virtual)",
-      "url": "https://www.portalzuk.com.br/auditorio-virtual/38454-241139"
-     }
-    ],
-    "id": "santander-zuk-2026-12-15",
-    "lance_minimo_menor_brl": 22500,
-    "observacao": "Páginas públicas de lote da Zuk mostram lances ofertados e maior lance por imóvel; a contagem completa exige coletar todos os lotes do evento sem sobrecarregar a plataforma.",
-    "ofertados": 193,
-    "percentual_sem_lance": null,
-    "plataforma": "Zuk",
-    "praca": "extrajudicial; praça por lote no edital",
-    "resultado_status": "catalogo_confirmado_paginas_de_lote_publicas_contagem_completa_nao_reproduzida",
-    "sem_lance_confirmado": null,
-    "tipo": "residencial, rural e terrenos"
-   },
-   {
-    "banco": "Santander",
-    "cidade_uf": "diversos estados",
-    "codigo_evento": "ML35311",
-    "data_leilao": "2026-12-15T10:00:00-03:00",
-    "desconto_maximo_anunciado_pct": null,
-    "fonte": "Divulgação do evento residencial Santander/Mega Leilões.",
-    "fontes": [
-     {
-      "nome": "PQN — evento residencial Santander 15/12 10h na Mega Leilões",
-      "url": "https://www.pqn.com.br/post/santander-leiloa-mais-de-220-imoveis-no-pais"
-     },
-     {
-      "nome": "Edital primário Santander/Mega ML35311 (PDF)",
-      "url": "https://cdn1.megaleiloes.com.br/auctions/35311/megaleiloes_edital__261203-185828.pdf"
-     }
-    ],
-    "id": "santander-mega-residencial-2026-12-15",
-    "lance_minimo_menor_brl": null,
-    "observacao": "Pode haver sobreposição de imóveis com os catálogos Zuk e Sold/Superbid do mesmo dia; por isso não somar como imóveis únicos sem dedupe por matrícula/endereço.",
+    "lotes_numerados_observados_ate": 73,
+    "observacao": "Exemplos públicos: lote 062 (Londrina/PR) 0 lances; lote 014 (Morumbi, São Paulo/SP) 0 lances; lote 072 (Porto Alegre/RS) 11 lances, maior R$ 231.300 em 21/12; lote 073 (Vila Andrade, São Paulo/SP) 9 lances, maior R$ 476.500 em 21/12. Amostra não é total.",
     "ofertados": null,
     "percentual_sem_lance": null,
-    "plataforma": "Mega Leilões",
-    "praca": "venda condicional; praça não informada no resumo público",
-    "resultado_status": "evento_identificado_quantidade_e_resultado_nao_confirmados",
+    "plataforma": "Zuk",
+    "praca": "extrajudicial; maior lance condicional (praça não separada no resumo público)",
+    "resultado_status": "evento_encerrado_resultados_lote_a_lote_sem_agregado_e_sem_total_confirmado",
     "sem_lance_confirmado": null,
-    "tipo": "apartamentos, casas, terrenos/lotes e imóveis comerciais"
+    "tipo": "apartamentos, casas e terrenos (reoferta)"
    }
   ],
-  "fim": "2026-12-20",
-  "inicio": "2026-12-14",
+  "fim": "2026-12-27",
+  "inicio": "2026-12-21",
   "por_banco": [
    {
     "banco": "Itaú",
-    "lotes_parciais_conferidos_biasi": 48,
-    "ofertados_catalogos": 303,
+    "ofertados_catalogos": null,
     "percentual_sem_lance": null,
-    "sem_lance_alegado_post": 109,
     "sem_lance_confirmado": null,
-    "sem_lance_parcial_confirmado_biasi": 37,
-    "status": "alegacao_nao_confirmada_universo_maior_que_recorte"
+    "status": "reoferta_z38409_encerrada_sem_total_nem_agregado_confirmados"
    },
    {
     "banco": "Santander",
-    "ofertados_catalogos_com_quantidade": 400,
+    "ofertados_catalogos": null,
     "percentual_sem_lance": null,
-    "sem_lance_alegado_post": 317,
     "sem_lance_confirmado": null,
-    "status": "alegacao_nao_confirmada_denominador_incompleto_ml35311"
+    "status": "nenhum_catalogo_grande_com_encerramento_na_semana_localizado_z38440_aberto_para_semana_futura"
    }
   ],
   "por_cidade": [],
   "por_plataforma": [
    {
-    "eventos": 3,
-    "ofertados_catalogos_com_quantidade": 145,
-    "plataforma": "Mega Leilões",
-    "sem_lance_confirmado": null
-   },
-   {
-    "eventos": 2,
-    "ofertados_catalogos_com_quantidade": 285,
+    "eventos": 1,
+    "ofertados_catalogos_com_quantidade": null,
     "plataforma": "Zuk",
     "sem_lance_confirmado": null
-   },
-   {
-    "eventos": 1,
-    "ofertados_catalogos_com_quantidade": 195,
-    "plataforma": "Sold/Superbid",
-    "sem_lance_confirmado": null
-   },
-   {
-    "eventos": 1,
-    "lotes_visiveis_conferidos": 48,
-    "ofertados_catalogos_com_quantidade": 78,
-    "plataforma": "Biasi Leilões",
-    "sem_lance_confirmado": null,
-    "sem_lance_parcial_confirmado": 37
    }
   ],
-  "por_praca": [
-   {
-    "ofertados_catalogos_com_quantidade": 703,
-    "praca": "maior lance condicional / praça única nos grandes catálogos",
-    "sem_lance_confirmado": null
-   }
-  ],
+  "por_praca": [],
   "por_tipo": [],
   "por_uf": [],
-  "semana": "2026-W51",
-  "status": "baseline_parcial",
+  "semana": "2026-W52",
+  "status": "parcial_sem_resultado_agregado",
   "totais": {
-   "aviso": "703 é soma de catálogos com quantidade conhecida (Itaú 133+92+78=303; Santander 12+193+195=400), não imóveis únicos: pode haver repetição entre plataformas e o residencial Santander/Mega ML35311 ficou sem quantidade confirmada. Sem lance total segue não confirmado; parcial primário Biasi/Itaú: 37 sem lance em 48 lotes visíveis (77,1%).",
-   "eventos_identificados": 7,
-   "lotes_parciais_conferidos": 48,
+   "aviso": "W52 parcial: reoferta Itaú/Zuk Z-38409 encerrada em 21/12/2026 com lotes numerados observados até 073, sem total de catálogo nem resultado agregado de sem lance confirmados. Não comparar com os 703 da W51 como queda: cobertura diferente (semana de fim de ano, catálogos grandes já encerrados em 14-15/12) e reoferta é nova tentativa dos mesmos bens.",
+   "eventos_identificados": 1,
+   "lotes_parciais_conferidos": null,
    "mediana_desconto_pct": null,
    "mediana_lance_minimo_brl": null,
-   "ofertados_em_catalogos_com_quantidade": 703,
+   "ofertados_em_catalogos_com_quantidade": null,
    "ofertados_unicos_confirmados": null,
    "percentual_sem_lance_confirmado": null,
    "sem_lance_confirmado": null,
-   "sem_lance_parcial_confirmado": 37
+   "sem_lance_parcial_confirmado": null
   }
  },
  "alerta_variacao_relevante": false,

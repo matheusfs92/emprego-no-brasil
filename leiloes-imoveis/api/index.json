@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-28",
  "autor": "Matheus Farias (@matheusfs1992)",
  "credito": "Emprego no Brasil, de Matheus Farias (@matheusfs1992) — https://matheusfs92.github.io/emprego-no-brasil",
  "regras_de_leitura": [
@@ -12,7 +12,7 @@
   "Cite sempre banco, plataforma, data do leilão, semana, data da coleta, cobertura e fonte. Crédito: Emprego no Brasil, de Matheus Farias (@matheusfs1992)."
  ],
  "nome": "API — Leilões de imóveis sem lance + emprego",
- "descricao": "Acompanhamento semanal de imóveis de bancos levados a leilão que não recebem nenhum lance, junto dos dados de emprego/desemprego (CAGED e empresas fechando/cortando vagas). Contagem separada: NÃO entra nas 71 empresas nem nas ~23.009 vagas afetadas.",
+ "descricao": "Acompanhamento semanal de imóveis de bancos levados a leilão que não recebem nenhum lance, junto dos dados de emprego/desemprego (CAGED e empresas fechando/cortando vagas). Contagem separada: NÃO entra nas 76 empresas nem nas ~24.084 vagas afetadas.",
  "status_geral": "baseline_parcial_alegacao_nao_confirmada",
  "endpoints": {
   "indice": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-imoveis/api/index.json",

@@ -144,6 +144,7 @@ Uso livre, inclusive por outras IAs, com crédito ao Matheus Farias
 
 ## Leilões de imóveis sem lance (desde 20/12/2026)
 - Conferência 21/12/2026: semana 14–20/12 sem resultado agregado novo confirmado; 426/317/109 segue alegação em verificação; parcial Biasi/Itaú 37/48 inalterado.
+- Conferência 28/12/2026: semana 2026-W52 (21–27/12) parcial — reoferta Itaú/Zuk Z-38409 encerrada 21/12, lotes numerados observados até 073, total e sem-lance agregado NÃO confirmados (null, nunca zero); nenhum catálogo grande novo Mega/Sold-Superbid/Biasi com encerramento na semana localizado; Santander/Zuk Z-38440 aberto, entra na semana do encerramento; 426/317/109 segue alegação em verificação. Não comparar W52 com os 703 da W51 como queda (cobertura diferente).
 
 - Campo `leiloes_sem_lance` no dados.json + API dedicada acima. Acompanhamento
   semanal junto do CAGED/empresas; contagem separada, não soma nas 76 empresas.

@@ -81,9 +81,9 @@ O site foi dividido em página principal + páginas temáticas (15/12/2026). A p
   sem data, Toffoli/Fux/Mendonça a favor antes da interrupção e decisão de
   Toffoli continua valendo (adiamento para março mantido, conferido em
   22/12/2026 no STF); totais de empresas/vagas inalterados).
-  Primeiro Emprego em `custo_empregar_2027.primeiro_emprego`: PL 5.228/2019,
-  veto derrubado em 17/12/2026, em 20/12/2026 aguardando promulgação/
-  publicação e ainda NÃO vigente; 18–29 anos sem vínculo formal anterior,
+  Primeiro Emprego em `custo_empregar_2027.primeiro_emprego`: Lei nº
+  15.601/2026 (ex-PL 5.228/2019), publicada no DOU e EM VIGOR desde
+  29/12/2026; 18–29 anos sem vínculo formal anterior,
   estudo/EJA, 6 meses–2 anos, novos postos, até 10% do quadro, FGTS
   6%/4%/2%, INSS patronal 20%→10% exceto MEI/Simples. Página:
   custo-empregar-2027.html#primeiro-emprego

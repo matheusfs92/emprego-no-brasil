@@ -994,7 +994,7 @@
    "Simulação de @BrandiYeda (post citado)",
    "Resolução do Senado Federal nº 61/2026",
    "LC 214/2025",
-   "PL 5.228/2019 (Primeiro Emprego) — Congresso Nacional, Metropoles e Portal Contabeis, dez/2026"
+   "Lei nº 15.601/2026 (Primeiro Emprego, ex-PL 5.228/2019) — DOU 29/12/2026, em vigor"
   ],
   "reoneracao_folha": {
    "lei": "Lei 14.973/2024",
@@ -1117,10 +1117,10 @@
    }
   },
   "primeiro_emprego": {
-   "status": "aguardando_promulgacao_publicacao",
-   "vigente": false,
-   "aviso": "Em 20/12/2026 ainda NAO esta vigente. Congresso derrubou o veto em 17/12/2026; falta promulgacao e publicacao no Diario Oficial. Empresa ainda nao pode contratar nesse modelo.",
-   "projeto": "PL 5.228/2019 (Lei do Primeiro Emprego)",
+   "status": "vigente",
+   "vigente": true,
+   "aviso": "Em vigor desde 29/12/2026 (Lei nº 15.601/2026, DOU 29/12/2026). Jovem 18-29 sem vínculo formal anterior, contrato 6-24 meses, vaga nova, limite 10% do quadro, FGTS 2%/4%/6%, INSS patronal 10% exceto MEI/Simples.",
+   "projeto": "PL 5.228/2019 -> Lei nº 15.601/2026 (Lei do Primeiro Emprego)",
    "autor": "senador Iraja (PSD-TO)",
    "veto": "Veto total n. 34/2026, derrubado em 17/12/2026 (Camara 317x145; Senado 49x17)",
    "regras": {
@@ -1168,12 +1168,16 @@
    ],
    "pagina": "custo-empregar-2027.html#primeiro-emprego",
    "fontes": [
+    "https://www.lex.com.br/lei-no-15-601-de-28-de-dezembro-de-2026/",
     "https://www.congressonacional.leg.br/materias/vetos/-/veto/detalhe/18411",
     "https://www.metropoles.com/brasil/congresso-derruba-veto-e-cria-contrato-de-primeiro-emprego-com-fgts-menor",
     "https://www.contabeis.com.br/noticias/81946/primeiro-emprego-tera-fgts-reduzido-e-menor-contribuicao-patronal"
    ],
    "fontes_arquivadas": "arquivo de fontes do projeto (fontes/indice.json), capturadas em 20/12/2026",
-   "verificado_em": "2026-12-20"
+   "verificado_em": "2026-12-29",
+   "lei": "Lei nº 15.601, de 28/12/2026",
+   "publicada_dou": "2026-12-29",
+   "vigencia_inicio": "2026-12-29"
   }
  },
  "estabelecimentos_fechados": {

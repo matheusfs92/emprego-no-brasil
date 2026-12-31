@@ -103,6 +103,9 @@ METADADOS = {
  77:("Cortando vagas / demitindo","2026-12","cerca de 30 desligados na semana de 22/12/2026, sem acerto segundo o sindicato; plantas em Canoas e Sapucaia do Sul/RS, divisão por planta não informada; em recuperação judicial"),
  78:("Saindo do Brasil / encerrando operação","2026-12","recuperação judicial convertida em falência, decretação noticiada em 11/12/2026 (dia exato não localizado); 11 unidades fechadas; vagas não informadas"),
  79:("Saindo do Brasil / encerrando operação","2026-12","falência decretada em 04/12/2026; vagas não informadas"),
+ 80:("Fechando fábrica / unidade","2026-12","fechamento comunicado aos funcionários em 18/12/2026; vagas não informadas (manchete de ~200 não confirmada)"),
+ 81:("Fechando fábrica / unidade","2026-12","falência decretada em 04/12/2026; créditos de R$ 53,36 milhões; vagas não informadas"),
+ 82:("Saindo do Brasil / encerrando operação","2026-12","saída do Brasil relatada só por posts de funcionários no LinkedIn (dez/2026), sem imprensa localizada; CNPJ da holding ainda ativo em 18/12/2026; vagas não informadas"),
 }
 
 # cidade_uf (como está no dados.json) -> (lat, lon) aproximados do município
@@ -136,12 +139,13 @@ COORDENADAS = {
  "Joinville/SC":(-26.30,-48.85),"Braço do Norte/SC":(-28.27,-49.16),
  "Brasília/DF":(-15.79,-47.88),"Rio de Janeiro/RJ":(-22.91,-43.17),"Santos/SP":(-23.96,-46.33),
  "Natal/RN":(-5.79,-35.21),"Santa Cruz do Sul/RS":(-29.72,-52.43),
+ "Itabira/MG":(-19.62,-43.23),"Jaguariúna/SP":(-22.71,-46.99),
 }
 # Cabo Verde Mineração também é "MG" no dados.json; coordenada própria por n:
 COORD_POR_N = {14:(-21.47,-46.35)}  # Cabo Verde/Muzambinho-MG
 # Sem cidade única: nunca inventar coordenada
 SEM_CIDADE_UNICA = {"Brasil","Norte/Nordeste","SP/MG/GO","Belo Horizonte/MG e Brasília/DF",
- "Paraná (várias cidades)","Interior de SP (várias cidades)","Taquara e Novo Hamburgo/RS","São Paulo/Osasco e região/SP","Canoas/Sapucaia do Sul/RS"}
+ "Paraná (várias cidades)","Interior de SP (várias cidades)","Taquara e Novo Hamburgo/RS","São Paulo/Osasco e região/SP","Canoas/Sapucaia do Sul/RS","São Bento do Sul/SC e Visconde do Rio Branco/MG"}
 
 # Contorno simplificado do Brasil (lon, lat), só para referência visual
 BRASIL = [(-51.5,4.4),(-50.0,0.5),(-44.0,-2.5),(-41.0,-2.9),(-38.5,-4.6),

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30",
+ "atualizado_em": "2026-12-31",
  "autor": "Matheus Farias (@matheusfs1992)",
  "descricao": "Dados abertos do projeto Emprego no Brasil, de Matheus Farias (@matheusfs1992): Novo CAGED, empresas fechando ou cortando vagas no Brasil (lista completa numerada), estabelecimentos pequenos que fecharam (contagem separada), rotatividade, pessoas em situação de rua, volume de serviços, inflação, cesta básica, PNAD, reduflação, Milei x Lula, cenário de impostos/dívida, custo de empregar em 2027, concorrência dos importados contra a indústria nacional e projeções Focus. Atualizado diariamente quando há novidade.",
  "como_usar": "Faça GET neste JSON (sem chave/login), confira atualizado_em, trate totais _aprox como aproximados, veja o campo fontes e dê crédito: 'Dados: Emprego no Brasil, de Matheus Farias (@matheusfs1992), matheusfs92.github.io/emprego-no-brasil'. Resumo para IAs: /llms.txt",
@@ -15,7 +15,7 @@
   "leiloes_sem_lance_pagina": "https://matheusfs92.github.io/emprego-no-brasil/leiloes-sem-lance.html"
  },
  "licenca": "Uso livre, inclusive por outras IAs, com crédito a Matheus Farias (@matheusfs1992) e link para o site.",
- "total_empresas": 79,
+ "total_empresas": 82,
  "vagas_afetadas_aprox": 24114,
  "caged": {
   "mes": "2026-11",
@@ -537,7 +537,6 @@
     }
    ],
    "n": 77,
-   "nova": true,
    "quem_pegou": "script vigia-regionais (abc+ via Google News, 24/12); Muse confirmou no sindicato",
    "ressalva": "Cerca de 30 metalúrgicos desligados às vésperas do Natal (semana de 22/12/2026), sem acerto salarial segundo o sindicato; empresa em recuperação judicial, prometeu salários de novembro. Plantas em Canoas (bairro São Luís) e Sapucaia do Sul; divisão das demissões por planta não informada. Instrumentos cirúrgicos/materiais médico-hospitalares. Matéria completa do abc+ segue bloqueada para leitura automática (403); nome/número confirmados na fonte do sindicato.",
    "vagas": "~30"
@@ -562,7 +561,6 @@
     }
    ],
    "n": 78,
-   "nova": true,
    "quem_pegou": "varredura IA 26/12 (scripts não pegaram)",
    "ressalva": "Recuperação judicial convertida em falência pela Justiça de Natal, a pedido de credores trabalhistas, após o fechamento das 11 unidades da rede de carnes; juiz apontou esvaziamento patrimonial. Alcança Bomfrigo Indústria, Bomfrigo Varejista de Alimentos e Superprático Atacarejo, com massa única. Dívida declarada em maio/2025: R$ 49,3 milhões (R$ 46,9 mi sujeitos à recuperação + R$ 2,4 mi extraconcursais); relatório ago–nov/2026 da administradora listava R$ 42,2 mi em créditos. Data exata da decretação e número de trabalhadores NÃO informados nas fontes localizadas (post PreservaCred de 11/12/2026) — não estimar. Processo RJ 0833145-43.2025.8.20.5001 (25ª Vara Cível de Natal).",
    "vagas": "não informado"
@@ -590,10 +588,65 @@
     }
    ],
    "n": 79,
-   "nova": true,
    "quem_pegou": "varredura IA 28/12 (scripts não pegaram; vigia fresh=0)",
    "ressalva": "Distribuidora de medicamentos/produtos médico-hospitalares. Recuperação judicial (processo 5013195-02.2024.8.21.0022/RS, Juizado Regional Empresarial de Pelotas; processamento deferido em 09/05/2024) convertida em falência em 04/12/2026, após a paralisação da distribuidora; relação de credores da recuperação (retificada jun/2026, homologada set/2026) de R$ 41,62 milhões; arrecadação de bens determinada. Número de trabalhadores NÃO informado — não estimar. CONFIRMAÇÃO ALÉM DO LINKEDIN (28/12/2026): o cadastro da Receita Federal de dezembro/2026 já traz a razão social como 'STOCK MED S/A FALIDO' (CNPJ 06.106.005/0001-80, sede Av. Paul Harris, 100, Centro, Santa Cruz do Sul/RS), conforme Atlas Público atualizado em 28/12/2026 (nome 'em Recuperação Judicial' usado até nov/2026) e CheckPJ (dados públicos da Receita, cadastro de dez/2026). Identidade/sede/processo confirmados em aviso oficial do TJRJ sobre a RJ de 2024. Imprensa local (Gazeta do Sul/gaz.com.br) e edital/diário do TJRS da decretação NÃO localizados em busca web — a data de 04/12 e os R$ 41,62 mi seguem só da PreservaCred (levantamento nos autos).",
    "vagas": "não informado"
+  },
+  {
+   "n": 80,
+   "empresa": "Usina Siderúrgica Atlas",
+   "cidade_uf": "Itabira/MG",
+   "vagas": "não informado",
+   "nova": true,
+   "data_fato": "2026-12-18",
+   "quem_pegou": "varredura IA 29/12 (scripts não pegaram)",
+   "ressalva": "fechamento comunicado em 18/12/2026; manchete de ~200 demitidos não confirmada, não somada",
+   "detalhe": "Encerramento das atividades comunicado aos funcionários em 18/12/2026, com aviso prévio trabalhado desde 18/12. Número exato de trabalhadores NÃO divulgado na matéria principal; manchete do DeFato (Itabira) fala em cerca de 200 demitidos, NÃO confirmado na matéria lida — não somado nas vagas. Motivos relatados: dificuldades econômicas, falta/qualidade do carvão no período chuvoso, paralisação do alto-forno e barreiras tarifárias dos EUA citadas.",
+   "fontes": [
+    {
+     "nome": "Cidades e Minerais (~28/12/2026)",
+     "url": "https://cidadeseminerais.com.br/siderurgia/usina-atlas-encerra-atividades-itabira/"
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "empresa": "Dioxyl + Vernit (Grupo Dioxyl)",
+   "cidade_uf": "São Bento do Sul/SC e Visconde do Rio Branco/MG",
+   "vagas": "não informado",
+   "nova": true,
+   "data_fato": "2026-12-04",
+   "quem_pegou": "varredura IA 29/12 (scripts não pegaram)",
+   "ressalva": "falência decretada em 04/12/2026; créditos de R$ 53,36 milhões; vagas não informadas",
+   "detalhe": "Dioxyl Revestimentos Químicos (São Bento do Sul/SC) e Vernit Química (Visconde do Rio Branco/MG): falência decretada pela Justiça de SC em 04/12/2026, após recuperação judicial pedida em 2024; juízo apontou abandono dos estabelecimentos e determinou arrecadação urgente dos bens. Créditos da recuperação judicial de R$ 53,36 milhões (jan/2025). Número de trabalhadores NÃO informado — não estimar. Contada em \"Casos nacionais\" no gráfico por estado (duas cidades em UFs diferentes, como Diários Associados MG/DF), para somar 82 sem duplicar.",
+   "fontes": [
+    {
+     "nome": "PreservaCred (LinkedIn) — falência decretada em 04/12/2026",
+     "url": "https://www.linkedin.com/posts/preservacred_dioxyl-e-vernit-t%C3%AAm-recupera%C3%A7%C3%A3o-judicial-activity-7535405282068262912-sGN0"
+    }
+   ]
+  },
+  {
+   "n": 82,
+   "empresa": "Covetrus Brasil",
+   "cidade_uf": "Jaguariúna/SP",
+   "vagas": "não informado",
+   "nova": true,
+   "data_fato": null,
+   "data_fato_nota": "encerramento da operação no Brasil relatado em dezembro/2026 (posts de funcionários de 02/12 e 18/12/2026)",
+   "quem_pegou": "varredura IA 31/12 (scripts não pegaram)",
+   "ressalva": "RESSALVA: só posts de funcionários no LinkedIn, sem imprensa localizada; CNPJ da holding ainda ativo em 18/12/2026",
+   "detalhe": "Saída do Brasil / encerramento das atividades no Brasil em dezembro/2026 relatado SOMENTE por posts de funcionários no LinkedIn (02/12 e 18/12/2026); NENHUMA matéria de imprensa localizada e o CNPJ da holding ainda constava ativo em 18/12/2026 — tratar com essa ressalva até confirmação em fonte primária/imprensa. Sede em Jaguariúna/SP, com unidades também no Rio de Janeiro/RJ e em Lauro de Freitas/BA. Número de trabalhadores NÃO informado (faixa de porte do LinkedIn não é contagem de demissões) — não estimar.",
+   "fontes": [
+    {
+     "nome": "Post de funcionário no LinkedIn (18/12/2026) — último \"sextou\" na Covetrus, encerramento em dezembro/2026",
+     "url": "https://www.linkedin.com/posts/l%C3%A9ojaimema%C3%A7%C3%A3o_%C3%BAltimo-sextou-de-2026-na-empresa-covetrus-activity-7539740443102818305-Pe1o"
+    },
+    {
+     "nome": "Post de funcionário no LinkedIn (02/12/2026) — saída do Brasil",
+     "url": "https://www.linkedin.com/posts/rafael-muller-8a2141190_hoje-encerro-um-ciclo-muito-importante-da-activity-7533898924521046016-Nb6o"
+    }
+   ]
   }
  ],
  "redes": {
@@ -610,8 +663,8 @@
   "capa": "https://matheusfs92.github.io/emprego-no-brasil/imagens/video-thumb.jpg?v=20261228video79"
  },
  "fontes": {
-  "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de outubro/2026 divulgado em 30/11/2026",
-  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 28/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
+  "caged": "Novo CAGED, Ministério do Trabalho e Emprego (MTE), mês de novembro/2026 divulgado em 30/12/2026",
+  "empresas": "Jornais e portais brasileiros (nacionais e regionais), sindicatos e publicações no X/Facebook/Instagram, varredura diária até 31/12/2026; cada empresa com cidade/UF e vagas afetadas conforme a reportagem original. Arquivo de verificação das fontes (índice + cópias com crédito): https://matheusfs92.github.io/emprego-no-brasil/fontes/indice.json",
   "rotatividade": "Método DIEESE a partir do Novo CAGED (movimentação total, incluindo pedidos de demissão)",
   "moradores_de_rua": "OBPopRua/UFMG a partir do CadÚnico (cadastro, não censo; parte da alta é melhor registro)",
   "volume_servicos": "PMS/IBGE, variação anual; outubro/2026 -1,3% ano contra ano",
@@ -700,9 +753,9 @@
   }
  ],
  "empresas_por_estado": {
-  "SP": 19,
-  "MG": 12,
-  "Casos nacionais": 13,
+  "SP": 20,
+  "MG": 13,
+  "Casos nacionais": 14,
   "SC": 10,
   "RS": 8,
   "PR": 4,
@@ -715,6 +768,11 @@
   "RJ": 1
  },
  "noticias_relevantes": [
+  {
+   "data": "2026-12-31",
+   "titulo": "82 empresas fechando ou cortando no Brasil",
+   "detalhe": "Notícia ruim: entraram a Usina Siderúrgica Atlas (Itabira/MG, fechamento comunicado em 18/12/2026, vagas não informadas — manchete de ~200 não confirmada), Dioxyl + Vernit (São Bento do Sul/SC e Visconde do Rio Branco/MG, falência decretada em 04/12/2026, vagas não informadas) e Covetrus Brasil (Jaguariúna/SP, saída do Brasil relatada só por posts de funcionários no LinkedIn, sem imprensa localizada e com CNPJ da holding ainda ativo em 18/12/2026 — ressalva). Total: 82 empresas e ~24.114 vagas afetadas (vagas novas não informadas, nunca estimadas). Estabelecimentos separados 29, quem investiu 39, promessas 34 e concorrência importada 5. CAGED de novembro segue -12.751 e termômetro segue 23/100."
+  },
   {
    "data": "2026-12-30",
    "titulo": "CAGED de novembro negativo: -12.751 vagas formais",
@@ -931,16 +989,14 @@
   }
  ],
  "focus": {
-  "data": "2026-12-21",
-  "ipca_2026_pct": 5.2,
-  "pib_2026_pct": 1.69,
+  "data": "2026-12-28",
+  "ipca_2026_pct": 5.21,
+  "pib_2026_pct": 1.67,
   "pib_2027_pct": 0.6,
   "selic_pct": 13.75,
   "selic_fim_2027_pct": 12.75,
-  "dolar_fim_2026": 5.68,
-  "fonte": "Boletim Focus/Banco Central divulgado em 21/12/2026, via Agência Brasil/Reuters",
-  "ipca_2027_pct": 5.38,
-  "dolar_fim_2027": 5.55
+  "fonte": "Boletim Focus/Banco Central divulgado em 28/12/2026 (estatísticas de 24/12/2026), último de 2026",
+  "ipca_2027_pct": 5.38
  },
  "custo_empregar_2027": {
   "titulo": "2027: quanto custará empregar no Brasil?",
@@ -1195,8 +1251,8 @@
   }
  },
  "estabelecimentos_fechados": {
-  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 79 empresas principais nem nas vagas afetadas.",
-  "total": 27,
+  "descricao": "Pequenos estabelecimentos (cafés, restaurantes, lojas de bairro, serviços) que fecharam ou anunciaram fechamento. Contagem separada: NÃO entram nas 82 empresas principais nem nas vagas afetadas.",
+  "total": 29,
   "casos": [
    {
     "nome": "Oni Coffee House",
@@ -1470,6 +1526,28 @@
     "quem_pegou": "script vigia (título Bem Paraná 27/12); Muse confirmou nome/cidade",
     "status": "fechou a partir de 26/12/2026",
     "tipo": "Panificadora"
+   },
+   {
+    "nome": "Customizei Brechó",
+    "cidade_uf": "Canoas/RS (Centro)",
+    "tipo": "Brechó (fechamento de unidade)",
+    "status": "fecha a unidade do Centro em 15/01/2027",
+    "data_anuncio": "2026-12-30",
+    "n_projetado": 28,
+    "detalhe": "Fecha a unidade da Rua Doutor Barcelos, Centro de Canoas/RS, em 15/01/2027, após 3 anos; motivo pessoal/familiar segundo comunicado da marca. A rede segue em Novo Hamburgo/RS e São Leopoldo/RS e lança loja virtual em janeiro/2027. Vagas não informadas.",
+    "fonte": "https://exclusivo.com.br/comercio/rede-de-brechos-fecha-unidade-no-rio-grande-do-sul/",
+    "quem_pegou": "script vigia-regionais 30/12"
+   },
+   {
+    "nome": "Mariposa",
+    "cidade_uf": "Salvador/BA (Shopping da Bahia)",
+    "tipo": "Restaurante (fechamento de unidade)",
+    "status": "fechamento da unidade do Shopping da Bahia anunciado em 01/12/2026",
+    "data_anuncio": "2026-12-01",
+    "n_projetado": 29,
+    "detalhe": "Fechamento da unidade do Shopping da Bahia, em Salvador/BA, anunciado em 01/12/2026; a rede segue em outras unidades. Vagas não informadas.",
+    "fonte": "https://aloalobahia.com/noticias/2026/12/01/restaurante-de-salvador-anuncia-fechamento-de-unidade-no-shopping-da-bahia/",
+    "quem_pegou": "varredura IA 31/12 (scripts não pegaram)"
    }
   ]
  },
@@ -1576,7 +1654,7 @@
  },
  "concorrencia_importados": {
   "descricao": "Casos em que a importação/concorrência estrangeira pressiona a indústria brasileira: importação disparando, imposto que favorece o produto importado pronto contra a matéria-prima nacional, fábrica brasileira parando ou cortando vagas. É seção de contexto: as empresas citadas podem já estar na lista principal (total_empresas) — não é contagem nova nem soma vagas.",
-  "total_casos": 3,
+  "total_casos": 5,
   "casos": [
    {
     "empresa": "Mangels",
@@ -1642,14 +1720,49 @@
     "fonte_url": "https://www.noticiasagricolas.com.br/noticias/trigo/433044-trigo-cepea-reducao-da-safra-brasileira-amplia-necessidade-de-importacoes.amp.html",
     "fonte_url_2": "https://www.agrolink.com.br/noticias/brasil-deve-ter-a-menor-producao-de-trigo-desde-2017-18_522367.html?ib=y",
     "data": "2026-12-15"
+   },
+   {
+    "empresa": "Rhodia Brasil",
+    "setor": "Acetato de butila (solvente p/ tintas e revestimentos)",
+    "cidade_uf": "Paulínia/SP",
+    "ja_na_lista_principal": false,
+    "o_que_aconteceu": "A Secex abriu em 29/12/2026 (Circular nº 133/2026, Diário Oficial), a pedido da Rhodia Brasil, investigação antidumping sobre o acetato de butila importado da China e dos EUA. Margens preliminares de dumping para fins de abertura: China 178,7% e EUA 119,0%. É abertura de investigação, NÃO é decisão final nem tarifa aplicada; sem fechamento nem corte de vagas — pressão de importação, não soma empresas nem vagas na lista principal.",
+    "numeros": {
+     "margem_dumping_preliminar_china_pct": 178.7,
+     "margem_dumping_preliminar_eua_pct": 119.0,
+     "ncm": "2915.33.00"
+    },
+    "disputa": "A Rhodia alega dumping e dano à indústria doméstica; a Secex viu indícios suficientes para abrir a investigação. Importadores e exportadores serão ouvidos antes de qualquer direito antidumping.",
+    "outro_lado": "Até 31/12/2026 não há decisão final nem direito antidumping aplicado sobre o produto; a investigação pode terminar sem medida.",
+    "fonte": "Circular Secex nº 133/2026, publicada no Diário Oficial em 29/12/2026 (pedido da Rhodia Brasil)",
+    "fonte_url": "https://www.f5legis.com.br/dou/circular-secex-133-2026/",
+    "data": "2026-12-29",
+    "quem_pegou": "script vigia-importados; Muse conferiu na fonte oficial"
+   },
+   {
+    "empresa": "Siderurgia brasileira (aço importado da China)",
+    "setor": "Aço em produto pronto (carros, máquinas e outros)",
+    "cidade_uf": "Brasil",
+    "ja_na_lista_principal": false,
+    "o_que_aconteceu": "Em 2026 entraram no Brasil cerca de 7,3 milhões de toneladas de aço embutido em produto pronto vindo da China (carros, máquinas e outros bens), enquanto as usinas brasileiras trabalham com cerca de 64% da capacidade. É pressão de concorrência importada sobre a siderurgia nacional — sem fechamento novo nem vagas somadas neste caso (empresas do setor já citadas na lista principal seguem contadas uma vez só).",
+    "numeros": {
+     "aco_em_produto_pronto_china_2026_milhoes_toneladas": 7.3,
+     "uso_capacidade_usinas_brasil_pct": 64
+    },
+    "disputa": "Fabricantes de aço do Brasil se preparam para novo embate sobre a importação de carros e máquinas da China, que traz o aço já dentro do produto pronto e escapa das medidas sobre o aço em si.",
+    "outro_lado": "O aço embutido em produto pronto não é, por si, importação ilegal; a disputa é sobre concorrência e defesa comercial, sem decisão registrada até 31/12/2026.",
+    "fonte": "Estadão, 28/12/2026, via Rio Preto e Região",
+    "fonte_url": "https://riopretoeregiao.com/fabricantes-de-aco-no-brasil-se-preparam-para-novo-embate-importacao-de-carros-e-maquinas-da-china/",
+    "data": "2026-12-28",
+    "quem_pegou": "script vigia-importados"
    }
   ]
  },
  "mapa_empresas": {
   "descricao": "Pontos do mapa das empresas da lista: coordenadas aproximadas do município (tabela própria do script, sem API externa). Casos nacionais/sem cidade única ficam em sem_ponto, sem coordenada inventada.",
-  "total_empresas": 79,
-  "com_ponto": 60,
-  "sem_ponto_total": 19,
+  "total_empresas": 82,
+  "com_ponto": 62,
+  "sem_ponto_total": 20,
   "pontos": [
    {
     "n": 1,
@@ -2310,6 +2423,28 @@
     "data_nota": "falência decretada em 04/12/2026; vagas não informadas",
     "lat": -29.72,
     "lon": -52.43
+   },
+   {
+    "n": 80,
+    "empresa": "Usina Siderúrgica Atlas",
+    "cidade_uf": "Itabira/MG",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-12",
+    "data_nota": "fechamento comunicado aos funcionários em 18/12/2026; vagas não informadas (manchete de ~200 não confirmada)",
+    "lat": -19.62,
+    "lon": -43.23
+   },
+   {
+    "n": 82,
+    "empresa": "Covetrus Brasil",
+    "cidade_uf": "Jaguariúna/SP",
+    "categoria": "Saindo do Brasil / encerrando operação",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-12",
+    "data_nota": "saída do Brasil relatada só por posts de funcionários no LinkedIn (dez/2026), sem imprensa localizada; CNPJ da holding ainda ativo em 18/12/2026; vagas não informadas",
+    "lat": -22.71,
+    "lon": -46.99
    }
   ],
   "sem_ponto": [
@@ -2502,6 +2637,16 @@
     "mes_anuncio": "2026-12",
     "data_nota": "cerca de 30 desligados na semana de 22/12/2026, sem acerto segundo o sindicato; plantas em Canoas e Sapucaia do Sul/RS, divisão por planta não informada; em recuperação judicial",
     "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
+   },
+   {
+    "n": 81,
+    "empresa": "Dioxyl + Vernit (Grupo Dioxyl)",
+    "cidade_uf": "São Bento do Sul/SC e Visconde do Rio Branco/MG",
+    "categoria": "Fechando fábrica / unidade",
+    "vagas": "não informado",
+    "mes_anuncio": "2026-12",
+    "data_nota": "falência decretada em 04/12/2026; créditos de R$ 53,36 milhões; vagas não informadas",
+    "motivo_sem_ponto": "caso nacional / várias cidades, sem cidade única"
    }
   ]
  },
@@ -2632,9 +2777,9 @@
    },
    {
     "mes": "2026-12",
-    "empresas": 37,
+    "empresas": 40,
     "vagas_aprox": 7012,
-    "sem_numero": 12,
+    "sem_numero": 15,
     "nomes": [
      "Grupo Bimbo",
      "Medabil",
@@ -2672,13 +2817,16 @@
      "Stone",
      "Metalúrgica EDLO",
      "Grupo Bomfrigo",
-     "Stock Med"
+     "Stock Med",
+     "Usina Siderúrgica Atlas",
+     "Dioxyl + Vernit (Grupo Dioxyl)",
+     "Covetrus Brasil"
     ],
-    "acumulado_empresas": 79,
+    "acumulado_empresas": 82,
     "acumulado_vagas_aprox": 24114
    }
   ],
-  "total_empresas": 79,
+  "total_empresas": 82,
   "total_vagas_aprox": 24114
  },
  "termometro_emprego": {
@@ -2715,7 +2863,7 @@
   "leitura": "Perto de 0 = emprego fraco (pouca vaga nova, muito fechamento, troca-troca alto, serviços caindo). Perto de 100 = emprego forte."
  },
  "quem_investiu": {
-  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 79 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
+  "descricao": "Empresas que abriram unidade, contrataram ou investiram no Brasil. Contagem separada: NÃO entra nas 82 empresas nem nas vagas afetadas. Valores plurianuais são plano anunciado, não gasto executado.",
   "casos": [
    {
     "data": "2026-12-10",
@@ -3192,6 +3340,32 @@
     "status": "inauguração prevista para dezembro/2026 (dia exato não informado, operação não confirmada)",
     "vagas": "60 empregos diretos na fase inicial (previstos)",
     "valor": "mais de R$ 150 milhões"
+   },
+   {
+    "empresa": "MRV",
+    "local": "Canoas/RS",
+    "data": "2026-12-29",
+    "data_fonte": "2026-12-29",
+    "o_que": "Lançamento do residencial Porto Chardonnay em Canoas/RS: 340 apartamentos em 17 blocos, Faixa 2 do Minha Casa Minha Vida. Matérias citam o bairro Olaria; a página oficial da MRV indica Estância Velha — divergência de bairro registrada.",
+    "valor": "R$ 50,3 milhões",
+    "vagas": "não informado",
+    "status": "lançamento anunciado",
+    "fonte_nome": "Hub News / imprensa regional (sinal do vigia-regionais de 29/12/2026: \"MRV investe R$ 50 milhões em Canoas\", rdliberdade.com.br via Google News)",
+    "fonte_url": "https://hubnews.io/rs/canoas/cidade-e-regiao?ordem=destaques&page=3",
+    "quem_pegou": "script vigia-regionais 29/12"
+   },
+   {
+    "empresa": "Cooperalfa / Alfabiodiesel",
+    "local": "Chapecó/SC",
+    "data": "2026-12-11",
+    "data_fonte": "2026-12-30",
+    "o_que": "Usina de biodiesel da Cooperalfa (Alfabiodiesel) em Chapecó/SC com 92% de execução da obra em 11/12/2026; cerca de 110 empregos previstos na operação, ainda sem data de início comercial.",
+    "valor": "R$ 280 milhões",
+    "vagas": "~110 empregos na operação (previstos)",
+    "status": "obra em reta final (92% executada em 11/12/2026), sem data comercial",
+    "fonte_nome": "Sistema OCESC (11/12/2026)",
+    "fonte_url": "https://www.sistemaocesc.coop.br/noticias/alfabiodiesel-cooperalfa-92-por-cento-execucao",
+    "quem_pegou": "script vigia-investimentos 30/12; Muse conferiu na fonte"
    }
   ]
  },
@@ -3662,6 +3836,54 @@
     "quem_prometeu": "Farmacor / Prefeitura de Montes Claros",
     "status": "em andamento (terreno aprovado, obras em até 2 anos)",
     "tema": "Farmacor Montes Claros/MG — nova indústria farmacêutica"
+   },
+   {
+    "tema": "Passarela / Via Atacadista Encantado/RS — nova loja de R$ 25 milhões",
+    "quem_prometeu": "Grupo Passarela (Via Atacadista)",
+    "data_promessa": "2026-12-24",
+    "data_fonte": "2026-12-24",
+    "promessa": "Nova loja Via Atacadista em Encantado/RS: R$ 25 milhões em obra civil e equipamentos (sem o terreno), 120 a 130 empregos diretos previstos, abertura prevista para 2027.",
+    "prazo": {
+     "data": "2027-12-31",
+     "texto": "abertura prevista para 2027; projeto ainda em análise/aprovação na prefeitura (dez/2026)"
+    },
+    "o_que_aconteceu": "Anunciado em dezembro/2026 com projeto ainda em análise/aprovação na prefeitura; até 31/12/2026 é promessa — loja não aberta.",
+    "status": "em andamento (anunciado, projeto na prefeitura)",
+    "fonte_nome": "Radar Capex citando Grupo A Hora (24/12/2026)",
+    "fonte_url": "https://radarcapex.com.br/2026/12/grupo-passarela-via-atacadista-encantado-rs-r-25-milhoes/",
+    "quem_pegou": "script vigia-regionais"
+   },
+   {
+    "tema": "BVR Atelier Sinimbu/RS — segunda fábrica de calçados",
+    "quem_prometeu": "BVR Atelier de Calçados (prestadora da Calçados Beira Rio) / Prefeitura de Sinimbu",
+    "data_promessa": "2026-12-14",
+    "data_fonte": "2026-12-30",
+    "promessa": "Segunda fábrica da BVR em Sinimbu/RS (Linha São João), em pavilhão de 2,7 mil m² cedido pela prefeitura por 10 anos (parceria firmada em 14/12/2026). Compromisso: 100 empregos no 1º semestre de funcionamento, 120 a partir do 7º mês, 130 no 2º ano e até 150 a partir do 3º ano.",
+    "prazo": {
+     "data": null,
+     "texto": "sem previsão de instalação de equipamentos, seleção ou início das atividades (dez/2026)"
+    },
+    "o_que_aconteceu": "Parceria firmada em 14/12/2026; até 31/12/2026 é promessa — fábrica não instalada. Por isso entra em Promessas, não em Quem investiu.",
+    "status": "em andamento (parceria firmada, sem previsão de instalação)",
+    "fonte_nome": "Jornal Exclusivo (30/12/2026)",
+    "fonte_url": "https://exclusivo.com.br/negocios/nova-fabrica-de-calcados-projeta-gerar-ate-150-empregos-no-rs/",
+    "quem_pegou": "script vigia-regionais 30/12"
+   },
+   {
+    "tema": "Doctor Clin Porto Alegre/RS — nova unidade de R$ 6 milhões",
+    "quem_prometeu": "Doctor Clin",
+    "data_promessa": "2026-12-30",
+    "data_fonte": "2026-12-30",
+    "promessa": "Nova unidade de atendimento em Porto Alegre/RS: investimento de R$ 6 milhões, inauguração prevista para junho/2027, cerca de 120 profissionais — mas só cerca de 30 contratados diretos, o restante prestadores.",
+    "prazo": {
+     "data": "2027-06-30",
+     "texto": "inauguração prevista para junho/2027"
+    },
+    "o_que_aconteceu": "Anunciado em dezembro/2026 com obras em andamento; até 31/12/2026 é promessa — unidade não inaugurada.",
+    "status": "em andamento (obras, inauguração prevista jun/2027)",
+    "fonte_nome": "Doctor Clin (site oficial)",
+    "fonte_url": "https://www.doctorclin.com.br/post/doctor-clin-investe-r-6-milhoes-em-nova-unidade-de-atendimento-em-porto-alegre/561",
+    "quem_pegou": "script vigia-investimentos 30/12"
    }
   ],
   "prazos_nota": "Prazo só quando a própria promessa/fonte documenta; data é o limite documentado (ano sem mês vira 31/12 daquele ano; \"a partir de 2027\" vira 01/01/2027). Sem prazo confiável, prazo.data é null e o texto diz isso."
@@ -4332,9 +4554,9 @@
   ]
  },
  "novas_empresas": [
-  "Metalúrgica EDLO (Canoas/Sapucaia do Sul/RS)",
-  "Grupo Bomfrigo (Natal/RN)",
-  "Stock Med (Santa Cruz do Sul/RS)"
+  "Usina Siderúrgica Atlas (Itabira/MG)",
+  "Dioxyl + Vernit (São Bento do Sul/SC e Visconde do Rio Branco/MG)",
+  "Covetrus Brasil (Jaguariúna/SP)"
  ],
  "leiloes_sem_lance": {
   "descricao": "Imóveis de bancos levados a leilão sem nenhum lance, acompanhamento semanal junto do emprego/desemprego. Contagem separada: NÃO entra em total_empresas nem vagas_afetadas_aprox.",

@@ -2,8 +2,8 @@
  "descricao": "Arquivo de verificação das fontes do projeto Emprego no Brasil: cópias com crédito das matérias citadas, para qualquer IA/pessoa conferir mesmo se o original sumir. Cite sempre a fonte original (url_original).",
  "autor": "Matheus Farias (@matheusfs1992)",
  "site": "https://matheusfs92.github.io/emprego-no-brasil/",
- "atualizado_em": "2026-12-28T10:51:01-03:00",
- "total": 197,
+ "atualizado_em": "2026-12-31T13:02:27-03:00",
+ "total": 214,
  "fontes": [
   {
    "empresa": "+Energia S/A (terceirizada da Suzano, transporte florestal)",
@@ -239,6 +239,20 @@
    "url_final": "https://maringafm.com.br/noticia/fabrica-demite-cerca-de-180-funcionarios-em-duas-cidades-do-parana"
   },
   {
+   "empresa": "BVR Atelier de Calçados (prestadora da Calçados Beira Rio)",
+   "cidade_uf": "Sinimbu/RS",
+   "tipo": "empresa",
+   "url_original": "https://exclusivo.com.br/negocios/nova-fabrica-de-calcados-projeta-gerar-ate-150-empregos-no-rs/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T13:08:51-03:00",
+   "status": "arquivada",
+   "titulo": "Nova fábrica de calçados projeta gerar até 150 empregos no RS | Exclusivo",
+   "copia": "copias/bvr-atelier-de-calcados-prestadora-da-calcados-beira-rio-2a89b678.md",
+   "http": 200,
+   "detalhe": "2162 caracteres de texto extraídos.",
+   "url_final": "https://exclusivo.com.br/negocios/nova-fabrica-de-calcados-projeta-gerar-ate-150-empregos-no-rs/"
+  },
+  {
    "empresa": "BYD",
    "cidade_uf": "Camaçari/BA",
    "tipo": "empresa",
@@ -318,6 +332,20 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "CAGED novembro 2026",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://midiacuiaba.com.br/variedades/brasil-fecha-127-mil-empregos-formais-em-novembro-pior-resultado-para-o-mes-desde-2020/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T10:50:37-03:00",
+   "status": "arquivada",
+   "titulo": "Brasil fecha 12,7 mil empregos formais em novembro, pior resultado para o mês desde 2020 | MIDIA CUIABÁ",
+   "copia": "copias/caged-novembro-2026-badc7843.md",
+   "http": 200,
+   "detalhe": "3079 caracteres de texto extraídos.",
+   "url_final": "https://midiacuiaba.com.br/variedades/brasil-fecha-127-mil-empregos-formais-em-novembro-pior-resultado-para-o-mes-desde-2020/"
   },
   {
    "empresa": "Calçados Q-Sonho (marca Stéphanie Classic)",
@@ -539,6 +567,19 @@
    "url_final": "https://www.estado.rs.gov.br/governador-eduardo-leite-sanciona-lei-para-viabilizar-nova-unidade-da-cmpc-no-rio-grande-do-sul"
   },
   {
+   "empresa": "Cooperalfa (Alfabiodiesel)",
+   "cidade_uf": "Chapecó/SC",
+   "tipo": "empresa",
+   "url_original": "https://www.sistemaocesc.coop.br/noticias/alfabiodiesel-cooperalfa-92-por-cento-execucao",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T22:39:26-03:00",
+   "status": "erro",
+   "titulo": null,
+   "copia": null,
+   "http": null,
+   "detalhe": "Falha ao baixar: Remote end closed connection without response"
+  },
+  {
    "empresa": "Cooperativa Agrária (complexo de frango - promessa)",
    "cidade_uf": "Guarapuava/PR",
    "tipo": "empresa",
@@ -594,6 +635,34 @@
    "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
   },
   {
+   "empresa": "Covetrus Brasil",
+   "cidade_uf": "Jaguariúna/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.linkedin.com/posts/l%C3%A9ojaimema%C3%A7%C3%A3o_%C3%BAltimo-sextou-de-2026-na-empresa-covetrus-activity-7539740443102818305-Pe1o",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-31T10:51:30-03:00",
+   "status": "arquivada",
+   "titulo": "Último \"Sextou\" na Covetrus: encerramento em dezembro de 2026 | Léo Jaime Mação publicou sobre o tópico | LinkedIn",
+   "copia": "copias/covetrus-brasil-085592fe.md",
+   "http": 200,
+   "detalhe": "5603 caracteres de texto extraídos.",
+   "url_final": "https://www.linkedin.com/posts/l%C3%A9ojaimema%C3%A7%C3%A3o_%C3%BAltimo-sextou-de-2026-na-empresa-covetrus-activity-7539740443102818305-Pe1o"
+  },
+  {
+   "empresa": "Covetrus Brasil",
+   "cidade_uf": "Jaguariúna/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.linkedin.com/posts/rafael-muller-8a2141190_hoje-encerro-um-ciclo-muito-importante-da-activity-7533898924521046016-Nb6o",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-31T13:02:16-03:00",
+   "status": "arquivada",
+   "titulo": "Covetrus: Encerro ciclo profissional e inico nova jornada no mercado veterinário | Rafael Muller publicou sobre o tópico | LinkedIn",
+   "copia": "copias/covetrus-brasil-7023b86f.md",
+   "http": 200,
+   "detalhe": "7767 caracteres de texto extraídos.",
+   "url_final": "https://www.linkedin.com/posts/rafael-muller-8a2141190_hoje-encerro-um-ciclo-muito-importante-da-activity-7533898924521046016-Nb6o"
+  },
+  {
    "empresa": "Cybelar",
    "cidade_uf": "Interior/SP",
    "tipo": "empresa",
@@ -608,6 +677,20 @@
    "url_final": "https://www.interativasm.com/noticia/3062738/cybelar-fecha-lojas-no-interior-de-sp-enfrenta-reclamacoes-de-clientes-e-denuncias-de-ex-funcionarios"
   },
   {
+   "empresa": "Dioxyl + Vernit (Grupo Dioxyl)",
+   "cidade_uf": "São Bento do Sul/SC e Visconde do Rio Branco/MG",
+   "tipo": "empresa",
+   "url_original": "https://www.linkedin.com/posts/preservacred_dioxyl-e-vernit-t%C3%AAm-recupera%C3%A7%C3%A3o-judicial-activity-7535405282068262912-sGN0",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-31T13:02:13-03:00",
+   "status": "arquivada",
+   "titulo": "Dioxyl: falência decretada em 4 de dezembro de 2026 | PreservaCred publicou sobre o tópico | LinkedIn",
+   "copia": "copias/dioxyl-vernit-grupo-dioxyl-4f25bc84.md",
+   "http": 200,
+   "detalhe": "5401 caracteres de texto extraídos.",
+   "url_final": "https://www.linkedin.com/posts/preservacred_dioxyl-e-vernit-t%C3%AAm-recupera%C3%A7%C3%A3o-judicial-activity-7535405282068262912-sGN0"
+  },
+  {
    "empresa": "Diários Associados",
    "cidade_uf": "Belo Horizonte/MG e Brasília/DF",
    "tipo": "empresa",
@@ -620,6 +703,20 @@
    "http": 200,
    "detalhe": "3704 caracteres de texto extraídos.",
    "url_final": "https://www.portaldosjornalistas.com.br/diarios-associados-fecha-o-ano-com-demissoes-que-atingem-mais-de-300-trabalhadores/"
+  },
+  {
+   "empresa": "Doctor Clin",
+   "cidade_uf": "Porto Alegre/RS",
+   "tipo": "empresa",
+   "url_original": "https://www.doctorclin.com.br/post/doctor-clin-investe-r-6-milhoes-em-nova-unidade-de-atendimento-em-porto-alegre/561",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T22:39:56-03:00",
+   "status": "arquivada",
+   "titulo": "Blog - Doctor Clin",
+   "copia": "copias/doctor-clin-253f93b8.md",
+   "http": 200,
+   "detalhe": "3144 caracteres de texto extraídos.",
+   "url_final": "https://www.doctorclin.com.br/post/doctor-clin-investe-r-6-milhoes-em-nova-unidade-de-atendimento-em-porto-alegre/561"
   },
   {
    "empresa": "Ecopaper",
@@ -949,6 +1046,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Grupo Passarela (Via Atacadista)",
+   "cidade_uf": "Encantado/RS",
+   "tipo": "empresa",
+   "url_original": "https://radarcapex.com.br/2026/12/grupo-passarela-via-atacadista-encantado-rs-r-25-milhoes/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-29T18:32:21-03:00",
+   "status": "arquivada",
+   "titulo": "Grupo Passarela anuncia nova loja do Via Atacadista em Encantado (RS) com R$ 25 milhões · Radar Capex",
+   "copia": "copias/grupo-passarela-via-atacadista-c0c23acb.md",
+   "http": 200,
+   "detalhe": "8421 caracteres de texto extraídos.",
+   "url_final": "https://radarcapex.com.br/2026/12/grupo-passarela-via-atacadista-encantado-rs-r-25-milhoes/"
+  },
+  {
    "empresa": "Grupo Piracanjuba",
    "cidade_uf": "São Jorge d'Oeste/PR",
    "tipo": "empresa",
@@ -969,6 +1080,19 @@
    "url_original": "https://www.comprerural.com/gigante-do-leite-investe-r-612-milhoes-no-parana-e-preve-produzir-ate-6-mil-toneladas-de-whey-por-ano/",
    "fonte_texto": "",
    "capturado_em": "2026-12-22T11:19:44-03:00",
+   "status": "bloqueada",
+   "titulo": null,
+   "copia": null,
+   "http": 403,
+   "detalhe": "Site respondeu HTTP 403 (bloqueio/paywall). Tentativa registrada, sem burlar."
+  },
+  {
+   "empresa": "Grupo Santa Fé",
+   "cidade_uf": "Santa Helena de Goiás/GO",
+   "tipo": "empresa",
+   "url_original": "https://www.comprerural.com/grupo-santa-fe-pede-recuperacao-judicial-com-divida-de-r-452-milhoes/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T10:50:35-03:00",
    "status": "bloqueada",
    "titulo": null,
    "copia": null,
@@ -1042,6 +1166,20 @@
    "http": 200,
    "detalhe": "161 caracteres de texto extraídos. Possível paywall.",
    "url_final": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-recebe-lorenzo-pazolini-governador-eleito-do-espirito-santo-em-iracemapolis-sp-e-reforca-planos-de-expansao-industrial"
+  },
+  {
+   "empresa": "GWM Aracruz licença",
+   "cidade_uf": "Aracruz/ES",
+   "tipo": "empresa",
+   "url_original": "https://vitoriaemdia.com.br/gwm-pede-licenca-ambiental-para-construir-fabrica-de-carros-em-aracruz/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T10:38:24-03:00",
+   "status": "arquivada",
+   "titulo": "GWM pede licença ambiental para construir fábrica de carros em Aracruz",
+   "copia": "copias/gwm-aracruz-licenca-81bd9d96.md",
+   "http": 200,
+   "detalhe": "1612 caracteres de texto extraídos.",
+   "url_final": "https://vitoriaemdia.com.br/gwm-pede-licenca-ambiental-para-construir-fabrica-de-carros-em-aracruz/"
   },
   {
    "empresa": "GWM Iracemápolis — 1.000 empregos até fim de 2025",
@@ -1466,6 +1604,20 @@
    "url_final": "https://correio-capital.com/2026/12/05/mangels-paralisa-producao-botijoes-disputa-tarifas/"
   },
   {
+   "empresa": "Mariposa Shopping da Bahia",
+   "cidade_uf": "Salvador/BA",
+   "tipo": "empresa",
+   "url_original": "https://aloalobahia.com/noticias/2026/12/01/restaurante-de-salvador-anuncia-fechamento-de-unidade-no-shopping-da-bahia/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-31T10:51:33-03:00",
+   "status": "arquivada",
+   "titulo": "Restaurante de Salvador anuncia fechamento de unidade no Shopping da Bahia | Alô Alô Bahia",
+   "copia": "copias/mariposa-shopping-da-bahia-502a946e.md",
+   "http": 200,
+   "detalhe": "1451 caracteres de texto extraídos.",
+   "url_final": "https://aloalobahia.com/noticias/2026/12/01/restaurante-de-salvador-anuncia-fechamento-de-unidade-no-shopping-da-bahia/"
+  },
+  {
    "empresa": "Maré Mansa (móveis/eletrodomésticos)",
    "cidade_uf": "Currais Novos/RN",
    "tipo": "empresa",
@@ -1598,6 +1750,34 @@
    "copia": null,
    "http": null,
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
+  },
+  {
+   "empresa": "Moto Traxx da Amazônia",
+   "cidade_uf": "Manaus/AM",
+   "tipo": "empresa",
+   "url_original": "https://www.linkedin.com/posts/preservacred_moto-traxx-pede-a-pr%C3%B3pria-fal%C3%AAncia-com-d%C3%ADvida-activity-7538256845832949760-0QTM",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T10:50:32-03:00",
+   "status": "arquivada",
+   "titulo": "Moto Traxx da Amazônia pede falência com dívida de R$ 51,84 milhões | PreservaCred publicou sobre o tópico | LinkedIn",
+   "copia": "copias/moto-traxx-da-amazonia-59fdc66b.md",
+   "http": 200,
+   "detalhe": "5455 caracteres de texto extraídos.",
+   "url_final": "https://www.linkedin.com/posts/preservacred_moto-traxx-pede-a-pr%C3%B3pria-fal%C3%AAncia-com-d%C3%ADvida-activity-7538256845832949760-0QTM"
+  },
+  {
+   "empresa": "MRV (Porto Chardonnay)",
+   "cidade_uf": "Canoas/RS",
+   "tipo": "empresa",
+   "url_original": "https://hubnews.io/rs/canoas/cidade-e-regiao?ordem=destaques&page=3",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-31T13:02:18-03:00",
+   "status": "arquivada",
+   "titulo": "Notícias de Canoas e região hoje | Hub News — página 3",
+   "copia": "copias/mrv-porto-chardonnay-6ea084b7.md",
+   "http": 200,
+   "detalhe": "4166 caracteres de texto extraídos.",
+   "url_final": "https://hubnews.io/rs/canoas/cidade-e-regiao?ordem=destaques&page=3"
   },
   {
    "empresa": "Móveis Três Irmãos",
@@ -1975,6 +2155,20 @@
    "url_final": "https://laitajai.com.br/2026/12/tradicional-restaurante-que-comecou-como-bar-e-atravessou-cinco-decadas-de-transformacoes-anuncia-encerramento-das-atividades-saimos-de-coracao-tranquilo/"
   },
   {
+   "empresa": "Rhodia Brasil (antidumping acetato de butila)",
+   "cidade_uf": "Paulínia/SP",
+   "tipo": "empresa",
+   "url_original": "https://www.f5legis.com.br/dou/circular-secex-133-2026/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-31T13:02:21-03:00",
+   "status": "arquivada",
+   "titulo": "CIRCULAR SECEX Nº 133/2026 — DOU 29/12/2026",
+   "copia": "copias/rhodia-brasil-antidumping-acetato-de-butila-4ec404c6.md",
+   "http": 200,
+   "detalhe": "12000 caracteres de texto extraídos.",
+   "url_final": "https://www.f5legis.com.br/dou/circular-secex-133-2026/"
+  },
+  {
    "empresa": "Rota 2 de Julho",
    "cidade_uf": "Bahia",
    "tipo": "empresa",
@@ -2122,6 +2316,20 @@
    "http": 200,
    "detalhe": "6023 caracteres de texto extraídos.",
    "url_final": "https://www.fecomercio-rs.org.br/noticiadetalhe/2026/12/16/Nova-lei-ameaca-servicos-do-Sesc-e-do-Senac-no-Rio-Grande-do-Sul-e-inviabiliza-parceria-para-recuperacao-do-Teatro-do-IPE/47385e01-e963-44b8-b090-45361e7f293f"
+  },
+  {
+   "empresa": "Siderurgia brasileira (aço importado da China)",
+   "cidade_uf": "Brasil",
+   "tipo": "empresa",
+   "url_original": "https://riopretoeregiao.com/fabricantes-de-aco-no-brasil-se-preparam-para-novo-embate-importacao-de-carros-e-maquinas-da-china/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-31T13:02:24-03:00",
+   "status": "arquivada",
+   "titulo": "Fabricantes de aço no Brasil se preparam para novo embate: importação de carros e máquinas da China – Rio Preto Região",
+   "copia": "copias/siderurgia-brasileira-aco-importado-da-china-1bb725a0.md",
+   "http": 200,
+   "detalhe": "9662 caracteres de texto extraídos.",
+   "url_final": "https://riopretoeregiao.com/fabricantes-de-aco-no-brasil-se-preparam-para-novo-embate-importacao-de-carros-e-maquinas-da-china/"
   },
   {
    "empresa": "Skala Cosméticos (nova fábrica)",
@@ -2385,6 +2593,20 @@
    "detalhe": "Fonte citada só em texto (jornal/rede social), sem link direto registrado. Registrar a URL na próxima atualização para arquivar."
   },
   {
+   "empresa": "Usina Siderúrgica Atlas",
+   "cidade_uf": "Itabira/MG",
+   "tipo": "empresa",
+   "url_original": "https://cidadeseminerais.com.br/siderurgia/usina-atlas-encerra-atividades-itabira/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-29T10:50:17-03:00",
+   "status": "arquivada",
+   "titulo": "Usina Atlas encerra atividades em Itabira após 8 anos e anuncia demissões de trabalhadores | Cidades e Minerais",
+   "copia": "copias/usina-siderurgica-atlas-48950e52.md",
+   "http": 200,
+   "detalhe": "2813 caracteres de texto extraídos.",
+   "url_final": "https://cidadeseminerais.com.br/siderurgia/usina-atlas-encerra-atividades-itabira/"
+  },
+  {
    "empresa": "Vetorial",
    "cidade_uf": "Ribas do Rio Pardo/MS",
    "tipo": "empresa",
@@ -2492,6 +2714,20 @@
    "http": 200,
    "detalhe": "1265 caracteres de texto extraídos.",
    "url_final": "https://nmt-dev.novarismarketing.com.br/2026/12/15/tradicional-em-rondonopolis-celeiro-anuncia-fechamento-e-cita-cenario-economico/"
+  },
+  {
+   "empresa": "Customizei Brechó",
+   "cidade_uf": "Canoas/RS",
+   "tipo": "estabelecimento",
+   "url_original": "https://exclusivo.com.br/comercio/rede-de-brechos-fecha-unidade-no-rio-grande-do-sul/",
+   "fonte_texto": "",
+   "capturado_em": "2026-12-30T10:17:47-03:00",
+   "status": "arquivada",
+   "titulo": "Rede de brechós fecha unidade no Rio Grande do Sul | Exclusivo",
+   "copia": "copias/customizei-brecho-68707868.md",
+   "http": 200,
+   "detalhe": "1366 caracteres de texto extraídos.",
+   "url_final": "https://exclusivo.com.br/comercio/rede-de-brechos-fecha-unidade-no-rio-grande-do-sul/"
   },
   {
    "empresa": "Do'Art Pizzaria",
@@ -2703,10 +2939,10 @@
   }
  ],
  "resumo_status": {
-  "arquivada": 109,
+  "arquivada": 124,
   "sem_url_registrada": 40,
   "parcial": 26,
-  "bloqueada": 17,
-  "erro": 5
+  "bloqueada": 18,
+  "erro": 6
  }
 }

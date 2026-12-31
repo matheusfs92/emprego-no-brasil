@@ -1038,8 +1038,9 @@
       "ibs_detalhe": "0,05% estadual + 0,05% municipal (LC 214/2025, art. 344)",
       "total_padrao_cbs_mais_ibs_pct": 10.5,
       "calculo_tcu_pct": 11.3,
-      "nota": "CBS substitui PIS/Cofins a partir de 01/03/2027, após adiamento homologado por Dias Toffoli em 21/12/2026 com eficácia imediata. O referendo no plenário virtual foi interrompido por pedido de destaque de Flávio Dino em 21/12/2026 e vai ao plenário presencial, ainda sem data; a decisão de Toffoli continua valendo e o adiamento para março está mantido. Em janeiro e fevereiro de 2027 seguem PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS. Regimes com redução e exceções têm conta própria.",
+      "nota": "CBS substitui PIS/Cofins a partir de 01/03/2027, após adiamento homologado por Dias Toffoli em 21/12/2026 com eficácia imediata. O referendo no plenário virtual foi interrompido por pedido de destaque de Flávio Dino em 21/12/2026 e vai ao plenário presencial, ainda sem data; a decisão de Toffoli continua valendo e o adiamento para março está mantido. Em janeiro e fevereiro de 2027 seguem PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS. Regimes com redução e exceções têm conta própria. O Ato Conjunto RFB/CGIBS nº 29, de 29/12/2026 (DOU), confirmou as alíquotas de 2027: CBS padrão cobrada de 10,4% na prática (referência 10,5%) mais IBS de 0,1% (0,05% estadual + 0,05% municipal), sem mudar nenhum número deste site; a cobrança segue começando só em 01/03/2027 pelo adiamento homologado.",
       "fontes": [
+        "Ato Conjunto RFB/CGIBS nº 29, de 29/12/2026 — https://www.in.gov.br/web/dou/-/ato-conjunto-rfb/cgibs-n-29-de-29-de-dezembro-de-2026-753086818",
         "Resolução do Senado Federal nº 61/2026 (DOU 11/12/2026)",
         "LC 214/2025, arts. 14, 344 e 347",
         "https://conjur.com.br/2026-dez-16/toffoli-nega-adiamento-da-reforma-tributaria-e-pede-sessao-extraordinaria/",
@@ -3517,11 +3518,11 @@
         "quem_prometeu": "GWM (Great Wall Motor)",
         "promessa": "Segunda fábrica da GWM no Brasil, em Aracruz/ES: obras previstas para 2027, operação prevista para 2029, 100 mil veículos/ano na 1ª fase (potencial de 200 mil) e até 10 mil empregos diretos+indiretos em plena capacidade segundo a empresa; investimento da unidade de cerca de R$ 4,6 bilhões segundo a cobertura regional (o plano Brasil de R$ 10 bilhões até 2032 não é só Aracruz)",
         "data_promessa": "2026-06-30",
-        "o_que_aconteceu": "Projeto lançado em 30/06/2026 e reforçado pela empresa em dezembro/2026. Até 22/12/2026 é promessa: obras e operação ainda não começaram. A fábrica de Iracemápolis/SP já está em Quem investiu — não duplicar.",
-        "status": "em andamento (projeto anunciado, obras previstas para 2027)",
-        "data_fonte": "2026-12-20",
-        "fonte_nome": "GWM Brasil (comunicado oficial)",
-        "fonte_url": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-recebe-lorenzo-pazolini-governador-eleito-do-espirito-santo-em-iracemapolis-sp-e-reforca-planos-de-expansao-industrial",
+        "o_que_aconteceu": "Projeto lançado em 30/06/2026 e reforçado pela empresa em dezembro/2026. Andamento atualizado em 30/12/2026: na noite de 29/12/2026 a GWM protocolou no Iema (órgão ambiental do ES) os pedidos de Licença Prévia e de Licença de Instalação da fábrica de Aracruz/ES; expectativa relatada de licenciamento concluído até abril/2027, obras a partir de maio/2027 e inauguração em 2029, com investimento citado de cerca de US$ 1 bilhão. Continua promessa: obras e operação ainda não começaram. A fábrica de Iracemápolis/SP já está em Quem investiu — não duplicar.",
+        "status": "em andamento (licenças prévia e de instalação protocoladas no Iema em 29/12/2026; obras previstas para 2027)",
+        "data_fonte": "2026-12-29",
+        "fonte_nome": "Vitória em Dia (protocolo no Iema, 29/12/2026) / GWM Brasil (comunicado oficial)",
+        "fonte_url": "https://vitoriaemdia.com.br/gwm-pede-licenca-ambiental-para-construir-fabrica-de-carros-em-aracruz/",
         "prazo": {
           "data": "2029-12-31",
           "texto": "operação prevista para 2029 (ano sem mês fechado na fonte)"
